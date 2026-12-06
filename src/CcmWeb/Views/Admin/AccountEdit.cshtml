@@ -11,8 +11,9 @@
 </header>
 
 <form method="post" asp-controller="AdminAccounts" asp-action="Edit"
-      asp-route-id="@Model.AccountId" class="card p-5 max-w-2xl">
+      asp-route-id="@Model.AccountId" class="card p-5">
     <div asp-validation-summary="ModelOnly" class="text-sm text-danger-ink mb-4 empty:hidden"></div>
+    <p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
 
     <dl class="grid gap-3 sm:grid-cols-2 mb-4">
         <div>
@@ -35,7 +36,7 @@
 
     <div class="grid gap-4">
         <div>
-            <label asp-for="Role" class="block text-sm font-semibold mb-1"></label>
+            <label asp-for="Role" class="block text-sm font-semibold mb-1 req"></label>
             <select asp-for="Role" class="input" disabled="@Model.IsSelf">
                 @foreach (var role in WorkConstants.Roles.All)
                 {

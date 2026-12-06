@@ -1,0 +1,19 @@
+@model ConversationViewModel
+<header class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div class="min-w-0">
+        <a href="/inbox" class="text-sm text-muted hover:underline">
+            <i class="fa-solid fa-arrow-left"></i> @L["Chat_BackToInbox"]
+        </a>
+        <h1 class="text-2xl font-bold mt-1 truncate">@Model.CustomerName</h1>
+        <div class="flex flex-wrap items-center gap-2 mt-1">
+            <partial name="_Badge" model="BadgeModel.Tier(Model.Tier)" />
+            @if (!string.IsNullOrWhiteSpace(Model.Phone))
+            {
+                <span class="text-sm text-muted"><i class="fa-solid fa-phone"></i> @Model.Phone</span>
+            }
+        </div>
+    </div>
+
+    @* Câu trạng thái do service chọn khoá, chat.js thay chữ khi trạng thái đổi sau mỗi lần hỏi tin mới. *@
+    <span class="badge b-info" data-chat-status>@L[Model.StatusKey]</span>
+</header>

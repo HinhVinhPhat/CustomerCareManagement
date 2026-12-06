@@ -1,0 +1,18 @@
+@model InboxViewModel
+@* Hai tab của hộp thư chung. Con số lấy từ service (đếm toàn bộ, không theo bộ lọc) và được
+   chat.js cập nhật lại mỗi 20 giây qua /inbox/summary. *@
+<div class="flex flex-wrap items-center gap-2 mb-4"
+     data-inbox-poll data-poll-url="/inbox/summary" data-interval="20000"
+     data-new-message="@L["Inbox_NewWaiting"]">
+    <a href="/inbox?tab=@WorkConstants.InboxTabs.Waiting"
+       class="btn @(Model.Tab == WorkConstants.InboxTabs.Waiting ? "btn-primary" : null)">
+        <i class="fa-solid fa-inbox"></i> @L["Inbox_Tab_Waiting"]
+        <span class="badge b-warning" data-tab-count="waiting">@Model.WaitingCount</span>
+    </a>
+
+    <a href="/inbox?tab=@WorkConstants.InboxTabs.Mine"
+       class="btn @(Model.Tab == WorkConstants.InboxTabs.Mine ? "btn-primary" : null)">
+        <i class="fa-solid fa-user-check"></i> @L["Inbox_Tab_Mine"]
+        <span class="badge b-info" data-tab-count="mine">@Model.MineCount</span>
+    </a>
+</div>

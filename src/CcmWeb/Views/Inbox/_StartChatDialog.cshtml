@@ -1,0 +1,34 @@
+@* Nhân viên chủ động mở hội thoại (chăm sóc trước). Khách được tra qua gợi ý của
+   /customers/suggest rồi gửi id trong ô ẩn; sp_StartConversationByStaff kiểm tra lại id đó. *@
+<dialog id="startChatDialog" class="card p-5 w-full max-w-lg">
+    <h2 class="font-semibold">@L["Inbox_StartTitle"]</h2>
+    <p class="text-sm text-muted mt-1">@L["Inbox_StartHint"]</p>
+
+    <form method="post" action="/inbox/start" class="mt-4 space-y-3">
+        @Html.AntiForgeryToken()
+
+        <div class="relative" data-customer-lookup-wrap>
+            <label class="block text-sm font-semibold mb-1 req" for="startCustomerQuery">@L["Inbox_StartCustomer"]</label>
+            <input id="startCustomerQuery" class="input" autocomplete="off" required
+                   placeholder="@L["Inbox_StartCustomerPlaceholder"]"
+                   data-customer-lookup data-suggest-url="/customers/suggest"
+                   data-empty="@L["List_NoMatch"]" />
+            <input type="hidden" name="customerId" data-customer-id value="" />
+            <ul class="suggest-list card absolute z-50 mt-1 w-full hidden max-h-56 overflow-y-auto p-1"
+                data-customer-results></ul>
+        </div>
+
+        <div>
+            <label class="block text-sm font-semibold mb-1 req" for="startBody">@L["Inbox_StartBody"]</label>
+            <textarea id="startBody" name="body" class="input" rows="4"
+                      maxlength="@WorkConstants.Chat.BodyMaxLength" required></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+            <button type="button" class="btn" data-close-start>@L["Common_Cancel"]</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> @L["Inbox_Start"]
+            </button>
+        </div>
+    </form>
+</dialog>

@@ -1,1304 +1,511 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    SharedResource.resx - the NEUTRAL (default) file, written in Vietnamese.
-    The English text of the same keys lives in SharedResource.en.resx; both files must always
-    carry exactly the same key set (a unit test enforces it). See the `ccm-language` skill.
-  -->
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-
-  <!-- Application shell -->
-  <data name="App_Name" xml:space="preserve">
-    <value>Hệ thống chăm sóc khách hàng</value>
-  </data>
-  <data name="Common_Save" xml:space="preserve">
-    <value>Lưu</value>
-  </data>
-  <data name="Common_BackToDashboard" xml:space="preserve">
-    <value>Về trang tổng quan</value>
-  </data>
-
-  <!-- Sidebar -->
-  <data name="Nav_Dashboard" xml:space="preserve">
-    <value>Tổng quan</value>
-  </data>
-  <data name="Nav_Customers" xml:space="preserve">
-    <value>Khách hàng</value>
-  </data>
-  <data name="Nav_Contracts" xml:space="preserve">
-    <value>Hợp đồng</value>
-  </data>
-  <data name="Nav_Contacts" xml:space="preserve">
-    <value>Liên hệ</value>
-  </data>
-  <data name="Nav_Care" xml:space="preserve">
-    <value>Chăm sóc</value>
-  </data>
-  <data name="Nav_Feedback" xml:space="preserve">
-    <value>Phản hồi</value>
-  </data>
-  <data name="Nav_Reports" xml:space="preserve">
-    <value>Báo cáo</value>
-  </data>
-  <data name="Nav_Administration" xml:space="preserve">
-    <value>Quản trị</value>
-  </data>
-  <data name="Nav_Settings" xml:space="preserve">
-    <value>Cài đặt</value>
-  </data>
-  <data name="Nav_ComingSoon" xml:space="preserve">
-    <value>sẽ có ở module sau</value>
-  </data>
-
-  <!-- Topbar -->
-  <data name="Topbar_OpenMenu" xml:space="preserve">
-    <value>Mở menu</value>
-  </data>
-  <data name="Topbar_SearchPlaceholder" xml:space="preserve">
-    <value>Tìm khách hàng theo tên, email hoặc số điện thoại</value>
-  </data>
-  <data name="Topbar_SearchLabel" xml:space="preserve">
-    <value>Tìm khách hàng</value>
-  </data>
-  <data name="Topbar_SignOut" xml:space="preserve">
-    <value>Đăng xuất</value>
-  </data>
-  <data name="Topbar_Language" xml:space="preserve">
-    <value>Ngôn ngữ</value>
-  </data>
-  <data name="Topbar_Theme" xml:space="preserve">
-    <value>Chế độ hiển thị</value>
-  </data>
-
-  <!-- Labels of coded values (see ccm-language section 4) -->
-  <data name="Setting_Language" xml:space="preserve">
-    <value>Ngôn ngữ hiển thị</value>
-  </data>
-  <data name="Setting_Theme" xml:space="preserve">
-    <value>Chế độ hiển thị</value>
-  </data>
-  <data name="Language_vi" xml:space="preserve">
-    <value>Tiếng Việt</value>
-  </data>
-  <data name="Language_en" xml:space="preserve">
-    <value>English</value>
-  </data>
-  <data name="Theme_light" xml:space="preserve">
-    <value>Sáng</value>
-  </data>
-  <data name="Theme_dark" xml:space="preserve">
-    <value>Tối</value>
-  </data>
-  <data name="Role_Manager" xml:space="preserve">
-    <value>Quản lý</value>
-  </data>
-  <data name="Role_Sales" xml:space="preserve">
-    <value>Kinh doanh</value>
-  </data>
-  <data name="Role_Support" xml:space="preserve">
-    <value>Hỗ trợ</value>
-  </data>
-
-  <!-- Sign-in page -->
-  <data name="Login_Title" xml:space="preserve">
-    <value>Đăng nhập</value>
-  </data>
-  <data name="Login_Subtitle" xml:space="preserve">
-    <value>Dùng tài khoản nhân viên của bạn.</value>
-  </data>
-  <data name="Login_Username" xml:space="preserve">
-    <value>Tên đăng nhập</value>
-  </data>
-  <data name="Login_Password" xml:space="preserve">
-    <value>Mật khẩu</value>
-  </data>
-  <data name="Login_ShowPassword" xml:space="preserve">
-    <value>Hiện mật khẩu</value>
-  </data>
-  <data name="Login_Tagline" xml:space="preserve">
-    <value>Biết khách hàng cần gì, trước khi họ phải hỏi.</value>
-  </data>
-  <data name="Login_TaglineDetail" xml:space="preserve">
-    <value>Hợp đồng sắp hết hạn, lịch chăm sóc và phản hồi đang chờ xử lý — tất cả trong một nơi.</value>
-  </data>
-  <data name="Login_ProjectNote" xml:space="preserve">
-    <value>Đồ án môn Cơ sở dữ liệu</value>
-  </data>
-  <data name="Login_DemoAccounts" xml:space="preserve">
-    <value>Tài khoản demo (mật khẩu 123456):</value>
-  </data>
-  <data name="Validation_UsernameRequired" xml:space="preserve">
-    <value>Nhập tên đăng nhập.</value>
-  </data>
-  <data name="Validation_PasswordRequired" xml:space="preserve">
-    <value>Nhập mật khẩu.</value>
-  </data>
-  <data name="Error_InvalidCredentials" xml:space="preserve">
-    <value>Sai tên đăng nhập hoặc mật khẩu.</value>
-  </data>
-  <data name="Error_AccountLocked" xml:space="preserve">
-    <value>Tài khoản đã bị khoá. Vui lòng liên hệ quản trị viên.</value>
-  </data>
-
-  <!-- Notification bell -->
-  <data name="Bell_Notifications" xml:space="preserve">
-    <value>Thông báo</value>
-  </data>
-  <data name="Bell_NeedsAttention" xml:space="preserve">
-    <value>Cần chú ý</value>
-  </data>
-  <data name="Bell_ExpiringContracts" xml:space="preserve">
-    <value>Hợp đồng sắp hết hạn</value>
-  </data>
-  <data name="Bell_OverdueFeedback" xml:space="preserve">
-    <value>Phản hồi quá hạn</value>
-  </data>
-  <data name="Bell_CareDue" xml:space="preserve">
-    <value>Chăm sóc đến hạn hôm nay hoặc quá hạn</value>
-  </data>
-  <data name="Bell_DetailNote" xml:space="preserve">
-    <value>Danh sách chi tiết sẽ có ở module tương ứng.</value>
-  </data>
-
-  <!-- Landing page (replaced by the real dashboard in M05) -->
-  <data name="Dashboard_SignedInAs" xml:space="preserve">
-    <value>Đăng nhập với {0} · {1}</value>
-  </data>
-  <data name="Dashboard_FrameTitle" xml:space="preserve">
-    <value>Khung ứng dụng đã sẵn sàng</value>
-  </data>
-  <data name="Dashboard_FrameBody" xml:space="preserve">
-    <value>Bố cục, kết nối cơ sở dữ liệu, móc ghi nhật ký và đăng nhập theo quyền đã hoạt động. Số liệu, biểu đồ và ba danh sách lấy từ sp_DashboardSummary và được làm ở module M05 cùng các trang báo cáo.</value>
-  </data>
-
-  <!-- Error pages -->
-  <data name="Error_AccessDeniedTitle" xml:space="preserve">
-    <value>Không có quyền truy cập</value>
-  </data>
-  <data name="Error_AccessDeniedBody" xml:space="preserve">
-    <value>Vai trò {0} của bạn không được phép mở trang này. Nếu bạn cho rằng đây là nhầm lẫn, hãy đề nghị quản lý kiểm tra lại tài khoản.</value>
-  </data>
-  <data name="Error_Title" xml:space="preserve">
-    <value>Đã xảy ra lỗi</value>
-  </data>
-  <data name="Error_Body" xml:space="preserve">
-    <value>Thao tác không thực hiện được, dữ liệu chưa được lưu. Vui lòng thử lại và báo cho quản trị viên nếu tình trạng này lặp lại.</value>
-  </data>
-  <data name="Error_Reference" xml:space="preserve">
-    <value>Mã tham chiếu</value>
-  </data>
-
-  <!-- Settings page -->
-  <data name="Settings_SystemTitle" xml:space="preserve">
-    <value>Mặc định của hệ thống</value>
-  </data>
-  <data name="Settings_SystemHint" xml:space="preserve">
-    <value>Áp dụng cho mọi nhân viên chưa tự chọn giá trị riêng.</value>
-  </data>
-  <data name="Settings_Column_Setting" xml:space="preserve">
-    <value>Cài đặt</value>
-  </data>
-  <data name="Settings_Column_Value" xml:space="preserve">
-    <value>Giá trị</value>
-  </data>
-  <data name="Settings_Column_Updated" xml:space="preserve">
-    <value>Cập nhật</value>
-  </data>
-  <data name="Settings_Saved" xml:space="preserve">
-    <value>Đã lưu cài đặt.</value>
-  </data>
-
-  <!-- Business messages (SQL errors and rules); never the raw text from SQL Server -->
-  <data name="Error_UnknownSetting" xml:space="preserve">
-    <value>Cài đặt không tồn tại.</value>
-  </data>
-  <data name="Error_SettingValueInvalid" xml:space="preserve">
-    <value>Giá trị không hợp lệ cho cài đặt này.</value>
-  </data>
-  <data name="Error_SettingAlreadyExists" xml:space="preserve">
-    <value>Cài đặt này đã tồn tại.</value>
-  </data>
-  <data name="Error_ContractHasNoLines" xml:space="preserve">
-    <value>Hợp đồng phải có ít nhất một dòng chi tiết.</value>
-  </data>
-  <data name="Error_FeedbackNotFound" xml:space="preserve">
-    <value>Không tìm thấy phản hồi.</value>
-  </data>
-  <data name="Error_EmployeeNotFound" xml:space="preserve">
-    <value>Không tìm thấy nhân viên.</value>
-  </data>
-  <data name="Error_FeedbackNeedsAssignee" xml:space="preserve">
-    <value>Hãy phân công nhân viên trước khi chuyển phản hồi sang trạng thái đang xử lý.</value>
-  </data>
-  <data name="Error_CustomerHasContracts" xml:space="preserve">
-    <value>Khách hàng còn hợp đồng nên không thể xoá.</value>
-  </data>
-  <data name="Error_CustomerNotActive" xml:space="preserve">
-    <value>Khách hàng không tồn tại hoặc đã ngừng hoạt động.</value>
-  </data>
-  <data name="Error_EmployeeInvalid" xml:space="preserve">
-    <value>Nhân viên không hợp lệ.</value>
-  </data>
-  <data name="Error_ContractDetailInvalid" xml:space="preserve">
-    <value>Dữ liệu chi tiết hợp đồng không hợp lệ.</value>
-  </data>
-  <data name="Error_ProductDuplicated" xml:space="preserve">
-    <value>Sản phẩm bị lặp trong cùng một hợp đồng.</value>
-  </data>
-  <data name="Error_ProductNotFound" xml:space="preserve">
-    <value>Không tìm thấy sản phẩm.</value>
-  </data>
-  <data name="Error_QuantityInvalid" xml:space="preserve">
-    <value>Số lượng không hợp lệ.</value>
-  </data>
-  <data name="Error_FeedbackStatusInvalid" xml:space="preserve">
-    <value>Trạng thái phản hồi không hợp lệ.</value>
-  </data>
-  <data name="Error_ContractNotFound" xml:space="preserve">
-    <value>Không tìm thấy hợp đồng.</value>
-  </data>
-  <data name="Error_ContractStatusForbids" xml:space="preserve">
-    <value>Trạng thái hợp đồng không cho phép thao tác này.</value>
-  </data>
-  <data name="Error_DateInvalid" xml:space="preserve">
-    <value>Ngày không hợp lệ.</value>
-  </data>
-  <data name="Error_BusinessCustomerNoGender" xml:space="preserve">
-    <value>Khách hàng doanh nghiệp không có giới tính và ngày sinh.</value>
-  </data>
-  <data name="Error_CustomerNeedsContact" xml:space="preserve">
-    <value>Nhập ít nhất email hoặc số điện thoại.</value>
-  </data>
-  <data name="Error_SurveyScoreOnly" xml:space="preserve">
-    <value>Điểm hài lòng 1-5 chỉ dùng cho loại chăm sóc Khảo sát.</value>
-  </data>
-  <data name="Error_NextAppointmentBeforeCare" xml:space="preserve">
-    <value>Ngày hẹn kế tiếp không được trước ngày chăm sóc.</value>
-  </data>
-  <data name="Error_RecordReferenced" xml:space="preserve">
-    <value>Bản ghi này vẫn đang được tham chiếu ở nơi khác.</value>
-  </data>
-  <data name="Error_DatabaseRule" xml:space="preserve">
-    <value>Dữ liệu không thoả một ràng buộc của cơ sở dữ liệu.</value>
-  </data>
-  <data name="Error_CustomerEmailTaken" xml:space="preserve">
-    <value>Email này đã thuộc về một khách hàng khác.</value>
-  </data>
-  <data name="Error_DepartmentHasManager" xml:space="preserve">
-    <value>Phòng ban này đã có trưởng phòng.</value>
-  </data>
-  <data name="Error_DuplicateData" xml:space="preserve">
-    <value>Dữ liệu bị trùng (email, số điện thoại, tên...).</value>
-  </data>
-  <data name="Error_Unexpected" xml:space="preserve">
-    <value>Đã xảy ra lỗi, thao tác chưa hoàn tất.</value>
-  </data>
-
-  <!-- ===== M02: dùng chung cho danh sách (M03-M06 tái sử dụng) ===== -->
-  <data name="Common_Search" xml:space="preserve">
-    <value>Tìm</value>
-  </data>
-  <data name="Common_ClearFilters" xml:space="preserve">
-    <value>Xoá bộ lọc</value>
-  </data>
-  <data name="Common_Cancel" xml:space="preserve">
-    <value>Huỷ</value>
-  </data>
-  <data name="Common_Confirm" xml:space="preserve">
-    <value>Xác nhận</value>
-  </data>
-  <data name="Common_Edit" xml:space="preserve">
-    <value>Sửa</value>
-  </data>
-  <data name="Common_View" xml:space="preserve">
-    <value>Xem</value>
-  </data>
-  <data name="Common_ViewAll" xml:space="preserve">
-    <value>Xem tất cả</value>
-  </data>
-  <data name="Common_Actions" xml:space="preserve">
-    <value>Thao tác</value>
-  </data>
-  <data name="Common_TryAgain" xml:space="preserve">
-    <value>Vui lòng thử lại, hoặc báo cho quản trị viên.</value>
-  </data>
-  <data name="Common_FirstPage" xml:space="preserve">
-    <value>Trang đầu</value>
-  </data>
-  <data name="List_ShowingRange" xml:space="preserve">
-    <value>Hiển thị {0}-{1} trong {2} kết quả</value>
-  </data>
-  <data name="List_RowsPerPage" xml:space="preserve">
-    <value>Số dòng mỗi trang</value>
-  </data>
-  <data name="List_Pagination" xml:space="preserve">
-    <value>Phân trang</value>
-  </data>
-  <data name="List_PreviousPage" xml:space="preserve">
-    <value>Trang trước</value>
-  </data>
-  <data name="List_NextPage" xml:space="preserve">
-    <value>Trang sau</value>
-  </data>
-
-  <!-- ===== M02: màn hình khách hàng ===== -->
-  <data name="Customer_Add" xml:space="preserve">
-    <value>Thêm khách hàng</value>
-  </data>
-  <data name="Customer_EditTitle" xml:space="preserve">
-    <value>Sửa khách hàng</value>
-  </data>
-  <data name="Customer_BackToList" xml:space="preserve">
-    <value>Danh sách khách hàng</value>
-  </data>
-  <data name="Customer_BackToDetail" xml:space="preserve">
-    <value>Chi tiết khách hàng</value>
-  </data>
-  <data name="Customer_SearchLabel" xml:space="preserve">
-    <value>Tìm kiếm</value>
-  </data>
-  <data name="Customer_SearchPlaceholder" xml:space="preserve">
-    <value>Tên, email hoặc số điện thoại</value>
-  </data>
-  <data name="Customer_AllTiers" xml:space="preserve">
-    <value>Tất cả các hạng</value>
-  </data>
-  <data name="Customer_AllOwners" xml:space="preserve">
-    <value>Tất cả nhân viên</value>
-  </data>
-  <data name="Customer_OnlyMine" xml:space="preserve">
-    <value>Chỉ khách hàng của tôi</value>
-  </data>
-  <data name="Customer_IncludeInactive" xml:space="preserve">
-    <value>Gồm khách hàng đã ngừng hoạt động</value>
-  </data>
-  <data name="Customer_Field_Name" xml:space="preserve">
-    <value>Tên khách hàng</value>
-  </data>
-  <data name="Customer_Field_Contact" xml:space="preserve">
-    <value>Liên hệ</value>
-  </data>
-  <data name="Customer_Field_Email" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="Customer_Field_Phone" xml:space="preserve">
-    <value>Số điện thoại</value>
-  </data>
-  <data name="Customer_Field_Type" xml:space="preserve">
-    <value>Loại khách hàng</value>
-  </data>
-  <data name="Customer_Field_Gender" xml:space="preserve">
-    <value>Giới tính</value>
-  </data>
-  <data name="Customer_Field_DateOfBirth" xml:space="preserve">
-    <value>Ngày sinh</value>
-  </data>
-  <data name="Customer_Field_Address" xml:space="preserve">
-    <value>Địa chỉ</value>
-  </data>
-  <data name="Customer_Field_Province" xml:space="preserve">
-    <value>Tỉnh/Thành phố</value>
-  </data>
-  <data name="Customer_Field_Ward" xml:space="preserve">
-    <value>Phường/Xã</value>
-  </data>
-  <data name="Customer_Field_AddressDetail" xml:space="preserve">
-    <value>Số nhà, tên đường</value>
-  </data>
-  <data name="Customer_Address_SelectProvince" xml:space="preserve">
-    <value>-- Chọn tỉnh/thành phố --</value>
-  </data>
-  <data name="Customer_Address_SelectWard" xml:space="preserve">
-    <value>-- Chọn phường/xã --</value>
-  </data>
-  <data name="Customer_Address_DetailPlaceholder" xml:space="preserve">
-    <value>Ví dụ: 12 Lê Lợi</value>
-  </data>
-  <data name="Customer_Address_LegacyHint" xml:space="preserve">
-    <value>Địa chỉ cũ được giữ nguyên. Chỉ chọn tỉnh/thành phố và phường/xã khi bạn muốn cập nhật địa chỉ mới.</value>
-  </data>
-  <data name="Customer_Address_LoadError" xml:space="preserve">
-    <value>Không tải được danh sách phường/xã. Vui lòng thử lại.</value>
-  </data>
-  <data name="Customer_Field_Source" xml:space="preserve">
-    <value>Nguồn khách hàng</value>
-  </data>
-  <data name="Customer_Field_Owner" xml:space="preserve">
-    <value>Nhân viên phụ trách</value>
-  </data>
-  <data name="Customer_Field_Tier" xml:space="preserve">
-    <value>Hạng khách hàng</value>
-  </data>
-  <data name="Customer_Field_CreatedDate" xml:space="preserve">
-    <value>Ngày tạo</value>
-  </data>
-  <data name="Customer_Field_TotalValue" xml:space="preserve">
-    <value>Tổng giá trị hợp đồng</value>
-  </data>
-  <data name="Customer_Gender_Unset" xml:space="preserve">
-    <value>Chưa xác định</value>
-  </data>
-  <data name="Customer_Owner_Unset" xml:space="preserve">
-    <value>Chưa phân công</value>
-  </data>
-  <data name="Customer_YearsOld" xml:space="preserve">
-    <value>{0} tuổi</value>
-  </data>
-  <data name="Customer_NoMatch" xml:space="preserve">
-    <value>Không tìm thấy khách hàng nào phù hợp</value>
-  </data>
-  <data name="Customer_NoMatchHint" xml:space="preserve">
-    <value>Thử từ khoá khác, hoặc xoá bớt bộ lọc.</value>
-  </data>
-  <data name="Customer_NoneYet" xml:space="preserve">
-    <value>Chưa có khách hàng nào</value>
-  </data>
-  <data name="Customer_NoneYetHint" xml:space="preserve">
-    <value>Thêm khách hàng đầu tiên để bắt đầu.</value>
-  </data>
-  <data name="Customer_NoPage" xml:space="preserve">
-    <value>Trang này không còn dữ liệu</value>
-  </data>
-  <data name="Customer_NoPageHint" xml:space="preserve">
-    <value>Danh sách có thể đã thay đổi. Quay lại trang đầu để xem.</value>
-  </data>
-  <data name="Customer_Created" xml:space="preserve">
-    <value>Đã thêm khách hàng mới.</value>
-  </data>
-  <data name="Customer_Updated" xml:space="preserve">
-    <value>Đã lưu thay đổi.</value>
-  </data>
-  <data name="Customer_Deactivate" xml:space="preserve">
-    <value>Ngừng hoạt động</value>
-  </data>
-  <data name="Customer_Reactivate" xml:space="preserve">
-    <value>Kích hoạt lại</value>
-  </data>
-  <data name="Customer_DeactivateTitle" xml:space="preserve">
-    <value>Ngừng hoạt động khách hàng này?</value>
-  </data>
-  <data name="Customer_DeactivateBody" xml:space="preserve">
-    <value>Khách hàng sẽ không còn trong danh sách mặc định. Dữ liệu vẫn được giữ và có thể kích hoạt lại.</value>
-  </data>
-  <data name="Customer_ReactivateTitle" xml:space="preserve">
-    <value>Kích hoạt lại khách hàng này?</value>
-  </data>
-  <data name="Customer_ReactivateBody" xml:space="preserve">
-    <value>Khách hàng sẽ trở lại danh sách mặc định.</value>
-  </data>
-  <data name="Customer_Deactivated" xml:space="preserve">
-    <value>Đã ngừng hoạt động khách hàng.</value>
-  </data>
-  <data name="Customer_Reactivated" xml:space="preserve">
-    <value>Đã kích hoạt lại khách hàng.</value>
-  </data>
-  <data name="Customer_Tabs" xml:space="preserve">
-    <value>Thông tin khách hàng</value>
-  </data>
-  <data name="Customer_TabOverview" xml:space="preserve">
-    <value>Tổng quan</value>
-  </data>
-  <data name="Customer_TabContracts" xml:space="preserve">
-    <value>Hợp đồng</value>
-  </data>
-  <data name="Customer_TabHistory" xml:space="preserve">
-    <value>Lịch sử tương tác</value>
-  </data>
-  <data name="Customer_TabFeedback" xml:space="preserve">
-    <value>Phản hồi</value>
-  </data>
-  <data name="Customer_ContractCount" xml:space="preserve">
-    <value>Số hợp đồng</value>
-  </data>
-  <data name="Customer_AverageSatisfaction" xml:space="preserve">
-    <value>Điểm hài lòng trung bình</value>
-  </data>
-  <data name="Customer_NoScore" xml:space="preserve">
-    <value>Chưa có đánh giá</value>
-  </data>
-  <data name="Customer_OpenFeedback" xml:space="preserve">
-    <value>Phản hồi chưa xử lý</value>
-  </data>
-  <data name="Customer_NextAppointment" xml:space="preserve">
-    <value>Lịch hẹn sắp tới</value>
-  </data>
-  <data name="Customer_NoAppointment" xml:space="preserve">
-    <value>Không có lịch hẹn nào trong 7 ngày tới.</value>
-  </data>
-  <data name="Customer_NoContract" xml:space="preserve">
-    <value>Khách hàng này chưa có hợp đồng nào.</value>
-  </data>
-  <data name="Customer_NoInteraction" xml:space="preserve">
-    <value>Chưa ghi nhận tương tác nào.</value>
-  </data>
-  <data name="Customer_NoFeedback" xml:space="preserve">
-    <value>Khách hàng này chưa có phản hồi nào.</value>
-  </data>
-
-  <!-- ===== Cột của hợp đồng và phản hồi (M02 đọc, M03/M04 dùng lại) ===== -->
-  <data name="Contract_Code" xml:space="preserve">
-    <value>Mã hợp đồng</value>
-  </data>
-  <data name="Contract_SignDate" xml:space="preserve">
-    <value>Ngày ký</value>
-  </data>
-  <data name="Contract_EndDate" xml:space="preserve">
-    <value>Ngày kết thúc</value>
-  </data>
-  <data name="Contract_DaysRemaining" xml:space="preserve">
-    <value>còn {0} ngày</value>
-  </data>
-  <data name="Contract_Status" xml:space="preserve">
-    <value>Trạng thái</value>
-  </data>
-  <data name="Contract_Value" xml:space="preserve">
-    <value>Giá trị</value>
-  </data>
-  <data name="Contract_Employee" xml:space="preserve">
-    <value>Nhân viên</value>
-  </data>
-  <data name="Contract_Note" xml:space="preserve">
-    <value>Ghi chú</value>
-  </data>
-  <data name="Feedback_CreatedTime" xml:space="preserve">
-    <value>Thời điểm</value>
-  </data>
-  <data name="Feedback_Type" xml:space="preserve">
-    <value>Loại</value>
-  </data>
-  <data name="Feedback_Content" xml:space="preserve">
-    <value>Nội dung</value>
-  </data>
-  <data name="Feedback_Priority" xml:space="preserve">
-    <value>Ưu tiên</value>
-  </data>
-  <data name="Feedback_Status" xml:space="preserve">
-    <value>Trạng thái</value>
-  </data>
-  <data name="Feedback_DueDate" xml:space="preserve">
-    <value>Hạn xử lý</value>
-  </data>
-  <data name="Feedback_AssignedTo" xml:space="preserve">
-    <value>Người xử lý</value>
-  </data>
-  <data name="Feedback_Unassigned" xml:space="preserve">
-    <value>Chưa phân công</value>
-  </data>
-  <data name="History_Result" xml:space="preserve">
-    <value>Kết quả</value>
-  </data>
-
-  <!-- ===== Nhãn của các giá trị mã hoá (ccm-language mục 4) ===== -->
-  <data name="CustomerType_Individual" xml:space="preserve">
-    <value>Cá nhân</value>
-  </data>
-  <data name="CustomerType_Business" xml:space="preserve">
-    <value>Doanh nghiệp</value>
-  </data>
-  <data name="Customer_Active" xml:space="preserve">
-    <value>Đang hoạt động</value>
-  </data>
-  <data name="Customer_Inactive" xml:space="preserve">
-    <value>Đã ngừng hoạt động</value>
-  </data>
-  <data name="Tier_Standard" xml:space="preserve">
-    <value>Tiêu chuẩn</value>
-  </data>
-  <data name="Tier_Silver" xml:space="preserve">
-    <value>Bạc</value>
-  </data>
-  <data name="Tier_Gold" xml:space="preserve">
-    <value>Vàng</value>
-  </data>
-  <data name="Tier_Diamond" xml:space="preserve">
-    <value>Kim cương</value>
-  </data>
-  <data name="Gender_Male" xml:space="preserve">
-    <value>Nam</value>
-  </data>
-  <data name="Gender_Female" xml:space="preserve">
-    <value>Nữ</value>
-  </data>
-  <data name="Gender_Other" xml:space="preserve">
-    <value>Khác</value>
-  </data>
-  <data name="Contract_Status_Pending" xml:space="preserve">
-    <value>Chờ ký</value>
-  </data>
-  <data name="Contract_Status_Active" xml:space="preserve">
-    <value>Đang hiệu lực</value>
-  </data>
-  <data name="Contract_Status_Expired" xml:space="preserve">
-    <value>Hết hạn</value>
-  </data>
-  <data name="Contract_Status_Cancelled" xml:space="preserve">
-    <value>Đã huỷ</value>
-  </data>
-  <data name="Channel_Phone" xml:space="preserve">
-    <value>Điện thoại</value>
-  </data>
-  <data name="Channel_Email" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="Channel_Zalo" xml:space="preserve">
-    <value>Zalo</value>
-  </data>
-  <data name="Channel_InPerson" xml:space="preserve">
-    <value>Gặp trực tiếp</value>
-  </data>
-  <data name="Channel_Other" xml:space="preserve">
-    <value>Khác</value>
-  </data>
-  <data name="CareType_Renewal" xml:space="preserve">
-    <value>Tái ký</value>
-  </data>
-  <data name="CareType_Upsell" xml:space="preserve">
-    <value>Bán thêm</value>
-  </data>
-  <data name="CareType_Birthday" xml:space="preserve">
-    <value>Sinh nhật</value>
-  </data>
-  <data name="CareType_Survey" xml:space="preserve">
-    <value>Khảo sát</value>
-  </data>
-  <data name="CareType_RenewalReminder" xml:space="preserve">
-    <value>Nhắc gia hạn</value>
-  </data>
-  <data name="CareType_Other" xml:space="preserve">
-    <value>Khác</value>
-  </data>
-  <data name="FeedbackType_Complaint" xml:space="preserve">
-    <value>Khiếu nại</value>
-  </data>
-  <data name="FeedbackType_Suggestion" xml:space="preserve">
-    <value>Đề xuất</value>
-  </data>
-  <data name="FeedbackType_GeneralFeedback" xml:space="preserve">
-    <value>Phản hồi chung</value>
-  </data>
-  <data name="FeedbackType_Compliment" xml:space="preserve">
-    <value>Khen ngợi</value>
-  </data>
-  <data name="FeedbackStatus_New" xml:space="preserve">
-    <value>Mới</value>
-  </data>
-  <data name="FeedbackStatus_InProgress" xml:space="preserve">
-    <value>Đang xử lý</value>
-  </data>
-  <data name="FeedbackStatus_Resolved" xml:space="preserve">
-    <value>Đã xử lý</value>
-  </data>
-  <data name="FeedbackStatus_Closed" xml:space="preserve">
-    <value>Đã đóng</value>
-  </data>
-  <data name="Priority_1" xml:space="preserve">
-    <value>Cao</value>
-  </data>
-  <data name="Priority_2" xml:space="preserve">
-    <value>Trung bình</value>
-  </data>
-  <data name="Priority_3" xml:space="preserve">
-    <value>Thấp</value>
-  </data>
-  <data name="ScheduleStatus_Overdue" xml:space="preserve">
-    <value>Quá hạn</value>
-  </data>
-  <data name="ScheduleStatus_Today" xml:space="preserve">
-    <value>Hôm nay</value>
-  </data>
-  <data name="ScheduleStatus_Upcoming" xml:space="preserve">
-    <value>Sắp tới</value>
-  </data>
-  <data name="HistoryCategory_Contact" xml:space="preserve">
-    <value>Liên hệ</value>
-  </data>
-  <data name="HistoryCategory_Care" xml:space="preserve">
-    <value>Chăm sóc</value>
-  </data>
-  <data name="HistoryCategory_Feedback" xml:space="preserve">
-    <value>Phản hồi</value>
-  </data>
-  <data name="Setting_PageSize" xml:space="preserve">
-    <value>Số dòng mỗi trang</value>
-  </data>
-
-  <!-- ===== M02: kiểm tra dữ liệu và lỗi nghiệp vụ ===== -->
-  <data name="Validation_CustomerNameRequired" xml:space="preserve">
-    <value>Nhập tên khách hàng.</value>
-  </data>
-  <data name="Validation_CustomerNameTooLong" xml:space="preserve">
-    <value>Tên khách hàng tối đa 100 ký tự.</value>
-  </data>
-  <data name="Validation_CustomerEmailFormat" xml:space="preserve">
-    <value>Email không hợp lệ.</value>
-  </data>
-  <data name="Validation_CustomerEmailTooLong" xml:space="preserve">
-    <value>Email tối đa 100 ký tự.</value>
-  </data>
-  <data name="Validation_CustomerPhoneTooLong" xml:space="preserve">
-    <value>Số điện thoại tối đa 15 ký tự.</value>
-  </data>
-  <data name="Validation_CustomerAddressTooLong" xml:space="preserve">
-    <value>Địa chỉ tối đa 255 ký tự.</value>
-  </data>
-  <data name="Validation_CustomerWardRequiresProvince" xml:space="preserve">
-    <value>Phải chọn tỉnh/thành phố trước khi chọn phường/xã.</value>
-  </data>
-  <data name="Error_CustomerProvinceInvalid" xml:space="preserve">
-    <value>Tỉnh/thành phố không hợp lệ.</value>
-  </data>
-  <data name="Error_CustomerWardInvalid" xml:space="preserve">
-    <value>Phường/xã không thuộc tỉnh/thành phố đã chọn.</value>
-  </data>
-  <data name="Validation_CustomerSourceTooLong" xml:space="preserve">
-    <value>Nguồn khách hàng tối đa 50 ký tự.</value>
-  </data>
-  <data name="Validation_CustomerTypeInvalid" xml:space="preserve">
-    <value>Loại khách hàng không hợp lệ.</value>
-  </data>
-  <data name="Validation_CustomerGenderInvalid" xml:space="preserve">
-    <value>Giới tính không hợp lệ.</value>
-  </data>
-  <data name="Validation_CustomerOwnerInvalid" xml:space="preserve">
-    <value>Nhân viên phụ trách không hợp lệ.</value>
-  </data>
-  <data name="Error_CustomerEmailInvalid" xml:space="preserve">
-    <value>Email không hợp lệ.</value>
-  </data>
-  <data name="Error_CustomerPhoneInvalid" xml:space="preserve">
-    <value>Số điện thoại phải gồm 9-11 chữ số.</value>
-  </data>
-  <data name="Error_CustomerBirthDateInvalid" xml:space="preserve">
-    <value>Ngày sinh phải trước ngày hôm nay.</value>
-  </data>
-  <data name="Error_CustomerNotFound" xml:space="preserve">
-    <value>Không tìm thấy khách hàng này.</value>
-  </data>
-
-  <!-- ===== M03: hợp đồng ===== -->
-  <data name="Contract_Add" xml:space="preserve">
-    <value>Thêm hợp đồng</value>
-  </data>
-  <data name="Contract_BackToList" xml:space="preserve">
-    <value>Danh sách hợp đồng</value>
-  </data>
-  <data name="Contract_SearchPlaceholder" xml:space="preserve">
-    <value>Tên khách hàng</value>
-  </data>
-  <data name="Contract_AllStatuses" xml:space="preserve">
-    <value>Tất cả trạng thái</value>
-  </data>
-  <data name="Contract_AllStaff" xml:space="preserve">
-    <value>Tất cả nhân viên</value>
-  </data>
-  <data name="Contract_SignFrom" xml:space="preserve">
-    <value>Ký từ ngày</value>
-  </data>
-  <data name="Contract_SignTo" xml:space="preserve">
-    <value>Ký đến ngày</value>
-  </data>
-  <data name="Contract_ExpiringSoon" xml:space="preserve">
-    <value>Sắp hết hạn (30 ngày)</value>
-  </data>
-  <data name="Contract_NoMatch" xml:space="preserve">
-    <value>Không tìm thấy hợp đồng nào phù hợp</value>
-  </data>
-  <data name="Contract_NoMatchHint" xml:space="preserve">
-    <value>Thử từ khoá khác, hoặc xoá bớt bộ lọc.</value>
-  </data>
-  <data name="Contract_NoneYet" xml:space="preserve">
-    <value>Chưa có hợp đồng nào</value>
-  </data>
-  <data name="Contract_NoneYetHint" xml:space="preserve">
-    <value>Thêm hợp đồng đầu tiên để bắt đầu.</value>
-  </data>
-  <data name="Contract_Created" xml:space="preserve">
-    <value>Đã thêm hợp đồng mới.</value>
-  </data>
-  <data name="Contract_Signed" xml:space="preserve">
-    <value>Đã ký hợp đồng.</value>
-  </data>
-  <data name="Contract_Renewed" xml:space="preserve">
-    <value>Đã gia hạn hợp đồng.</value>
-  </data>
-  <data name="Contract_Cancelled" xml:space="preserve">
-    <value>Đã huỷ hợp đồng.</value>
-  </data>
-  <data name="Contract_Customer" xml:space="preserve">
-    <value>Khách hàng</value>
-  </data>
-  <data name="Contract_CustomerUnset" xml:space="preserve">
-    <value>Chọn khách hàng</value>
-  </data>
-  <data name="Contract_Staff" xml:space="preserve">
-    <value>Nhân viên phụ trách</value>
-  </data>
-  <data name="Contract_StaffUnset" xml:space="preserve">
-    <value>Chọn nhân viên</value>
-  </data>
-      <data name="Contract_NewEndDate" xml:space="preserve">
-    <value>Ngày kết thúc mới</value>
-  </data>
-        <data name="Contract_TotalValue" xml:space="preserve">
-    <value>Tổng giá trị</value>
-  </data>
-  <data name="Contract_Lines" xml:space="preserve">
-    <value>Chi tiết sản phẩm / dịch vụ</value>
-  </data>
-  <data name="Contract_Product" xml:space="preserve">
-    <value>Sản phẩm / dịch vụ</value>
-  </data>
-  <data name="Contract_Quantity" xml:space="preserve">
-    <value>Số lượng</value>
-  </data>
-  <data name="Contract_UnitPrice" xml:space="preserve">
-    <value>Đơn giá</value>
-  </data>
-  <data name="Contract_LineTotal" xml:space="preserve">
-    <value>Thành tiền</value>
-  </data>
-  <data name="Contract_AddLine" xml:space="preserve">
-    <value>Thêm dòng</value>
-  </data>
-  <data name="Contract_GeneralInfo" xml:space="preserve">
-    <value>Thông tin chung</value>
-  </data>
-    <data name="Contract_Type" xml:space="preserve">
-    <value>Loại</value>
-  </data>
-  <data name="Contract_ChangeHistory" xml:space="preserve">
-    <value>Lịch sử thay đổi</value>
-  </data>
-  <data name="Contract_DetailTitle" xml:space="preserve">
-    <value>Hợp đồng #{0}</value>
-  </data>
-    <data name="Contract_Sign" xml:space="preserve">
-    <value>Ký hợp đồng</value>
-  </data>
-  <data name="Contract_Renew" xml:space="preserve">
-    <value>Gia hạn</value>
-  </data>
-  <data name="Contract_RenewTitle" xml:space="preserve">
-    <value>Gia hạn hợp đồng này?</value>
-  </data>
-  <data name="Contract_RenewBody" xml:space="preserve">
-    <value>Chọn ngày kết thúc mới. Hợp đồng sẽ trở lại trạng thái đang hiệu lực.</value>
-  </data>
-  <data name="Contract_Cancel" xml:space="preserve">
-    <value>Huỷ hợp đồng</value>
-  </data>
-  <data name="Contract_CancelTitle" xml:space="preserve">
-    <value>Huỷ hợp đồng này?</value>
-  </data>
-  <data name="Contract_CancelBody" xml:space="preserve">
-    <value>Hợp đồng sẽ chuyển sang trạng thái đã huỷ và không thể khôi phục.</value>
-  </data>
-  <data name="Contract_CancelReason" xml:space="preserve">
-    <value>Lý do huỷ (không bắt buộc)</value>
-  </data>
-  <data name="AuditAction_Insert" xml:space="preserve">
-    <value>Tạo mới</value>
-  </data>
-  <data name="AuditAction_StatusChange" xml:space="preserve">
-    <value>Đổi trạng thái</value>
-  </data>
-  <data name="AuditAction_Delete" xml:space="preserve">
-    <value>Xoá</value>
-  </data>
-  <data name="AuditAction_Assign" xml:space="preserve">
-    <value>Phân công</value>
-  </data>
-  <data name="ProductType_Product" xml:space="preserve">
-    <value>Sản phẩm</value>
-  </data>
-  <data name="ProductType_Service" xml:space="preserve">
-    <value>Dịch vụ</value>
-  </data>
-  <data name="Validation_ContractCustomerRequired" xml:space="preserve">
-    <value>Chọn khách hàng.</value>
-  </data>
-  <data name="Validation_ContractStaffRequired" xml:space="preserve">
-    <value>Chọn nhân viên phụ trách.</value>
-  </data>
-  <data name="Validation_ContractEndDateRequired" xml:space="preserve">
-    <value>Nhập ngày kết thúc.</value>
-  </data>
-  <data name="Validation_ContractNoteTooLong" xml:space="preserve">
-    <value>Ghi chú tối đa 500 ký tự.</value>
-  </data>
-  <!-- M04: contacts, care, feedback -->
-  <data name="Common_Customer" xml:space="preserve">
-    <value>Khách hàng</value>
-  </data>
-  <data name="Common_Staff" xml:space="preserve">
-    <value>Nhân viên</value>
-  </data>
-  <data name="Common_Content" xml:space="preserve">
-    <value>Nội dung</value>
-  </data>
-  <data name="Common_Result" xml:space="preserve">
-    <value>Kết quả</value>
-  </data>
-  <data name="Common_FromDate" xml:space="preserve">
-    <value>Từ ngày</value>
-  </data>
-  <data name="Common_ToDate" xml:space="preserve">
-    <value>Đến ngày</value>
-  </data>
-  <data name="Contact_Subtitle" xml:space="preserve">
-    <value>Ghi lại mọi cuộc gọi, email và buổi gặp với khách hàng.</value>
-  </data>
-  <data name="Contact_Add" xml:space="preserve">
-    <value>Ghi nhận liên hệ</value>
-  </data>
-  <data name="Contact_SearchLabel" xml:space="preserve">
-    <value>Khách hàng</value>
-  </data>
-  <data name="Contact_SearchPlaceholder" xml:space="preserve">
-    <value>Tìm theo tên khách hàng</value>
-  </data>
-  <data name="Contact_AllStaff" xml:space="preserve">
-    <value>Tất cả nhân viên</value>
-  </data>
-  <data name="Contact_Channel" xml:space="preserve">
-    <value>Kênh liên hệ</value>
-  </data>
-  <data name="Contact_AllChannels" xml:space="preserve">
-    <value>Tất cả kênh</value>
-  </data>
-  <data name="Contact_Time" xml:space="preserve">
-    <value>Thời gian</value>
-  </data>
-  <data name="Contact_NoPage" xml:space="preserve">
-    <value>Trang này không có liên hệ nào</value>
-  </data>
-  <data name="Contact_NoPageHint" xml:space="preserve">
-    <value>Các liên hệ vẫn còn ở trang trước.</value>
-  </data>
-  <data name="Contact_NoMatch" xml:space="preserve">
-    <value>Không tìm thấy liên hệ nào</value>
-  </data>
-  <data name="Contact_NoMatchHint" xml:space="preserve">
-    <value>Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</value>
-  </data>
-  <data name="Contact_NoneYet" xml:space="preserve">
-    <value>Chưa có liên hệ nào</value>
-  </data>
-  <data name="Contact_NoneYetHint" xml:space="preserve">
-    <value>Ghi lại cuộc gọi, email hoặc buổi gặp đầu tiên với khách hàng.</value>
-  </data>
-  <data name="Contact_AddHint" xml:space="preserve">
-    <value>Nhân viên và thời gian được ghi tự động theo phiên đăng nhập.</value>
-  </data>
-  <data name="Contact_ChooseCustomer" xml:space="preserve">
-    <value>Chọn khách hàng</value>
-  </data>
-  <data name="Contact_ChooseChannel" xml:space="preserve">
-    <value>Chọn kênh</value>
-  </data>
-  <data name="Contact_Recorded" xml:space="preserve">
-    <value>Đã ghi nhận liên hệ.</value>
-  </data>
-  <data name="Validation_ContactCustomerRequired" xml:space="preserve">
-    <value>Chọn khách hàng.</value>
-  </data>
-  <data name="Validation_ContactChannelRequired" xml:space="preserve">
-    <value>Chọn kênh liên hệ.</value>
-  </data>
-  <data name="Validation_ContactChannelInvalid" xml:space="preserve">
-    <value>Kênh liên hệ không hợp lệ.</value>
-  </data>
-  <data name="Validation_ContentTooLong" xml:space="preserve">
-    <value>Nội dung tối đa 1000 ký tự.</value>
-  </data>
-  <data name="Validation_ResultTooLong" xml:space="preserve">
-    <value>Kết quả tối đa 200 ký tự.</value>
-  </data>
-  <data name="Care_Subtitle" xml:space="preserve">
-    <value>Lịch cần chăm sóc và nhật ký chăm sóc khách hàng.</value>
-  </data>
-  <data name="Care_Add" xml:space="preserve">
-    <value>Thêm chăm sóc</value>
-  </data>
-  <data name="Care_Tabs" xml:space="preserve">
-    <value>Chăm sóc khách hàng</value>
-  </data>
-  <data name="Care_ScheduleTab" xml:space="preserve">
-    <value>Lịch cần chăm sóc</value>
-  </data>
-  <data name="Care_LogTab" xml:space="preserve">
-    <value>Nhật ký chăm sóc</value>
-  </data>
-  <data name="Care_GroupCount" xml:space="preserve">
-    <value>{0} khách hàng</value>
-  </data>
-  <data name="Care_Overdue" xml:space="preserve">
-    <value>Quá hạn</value>
-  </data>
-  <data name="Care_Today" xml:space="preserve">
-    <value>Hôm nay</value>
-  </data>
-  <data name="Care_Upcoming" xml:space="preserve">
-    <value>7 ngày tới</value>
-  </data>
-  <data name="Care_EmptySchedule" xml:space="preserve">
-    <value>Không có lịch chăm sóc nào</value>
-  </data>
-  <data name="Care_EmptyScheduleHint" xml:space="preserve">
-    <value>Không có khách hàng nào cần chăm sóc trong 7 ngày tới.</value>
-  </data>
-  <data name="Care_SearchLabel" xml:space="preserve">
-    <value>Khách hàng</value>
-  </data>
-  <data name="Care_SearchPlaceholder" xml:space="preserve">
-    <value>Tìm theo tên khách hàng</value>
-  </data>
-  <data name="Care_AllStaff" xml:space="preserve">
-    <value>Tất cả nhân viên</value>
-  </data>
-  <data name="Care_AllTypes" xml:space="preserve">
-    <value>Tất cả loại</value>
-  </data>
-  <data name="Care_Type" xml:space="preserve">
-    <value>Loại chăm sóc</value>
-  </data>
-  <data name="Care_NextAppointment" xml:space="preserve">
-    <value>Hẹn tiếp theo</value>
-  </data>
-  <data name="Care_MarkCared" xml:space="preserve">
-    <value>Đã chăm sóc</value>
-  </data>
-  <data name="Care_Date" xml:space="preserve">
-    <value>Ngày chăm sóc</value>
-  </data>
-  <data name="Care_DateHint" xml:space="preserve">
-    <value>Ngày chăm sóc là hôm nay; lần chăm sóc trước vẫn còn trong nhật ký.</value>
-  </data>
-  <data name="Care_Score" xml:space="preserve">
-    <value>Điểm hài lòng</value>
-  </data>
-  <data name="Care_ScoreHint" xml:space="preserve">
-    <value>Chỉ dùng cho loại Khảo sát, từ 1 đến 5.</value>
-  </data>
-  <data name="Care_GeneralInfo" xml:space="preserve">
-    <value>Thông tin chăm sóc</value>
-  </data>
-  <data name="Care_ChooseCustomer" xml:space="preserve">
-    <value>Chọn khách hàng</value>
-  </data>
-  <data name="Care_ChooseType" xml:space="preserve">
-    <value>Chọn loại chăm sóc</value>
-  </data>
-  <data name="Care_Back" xml:space="preserve">
-    <value>Quay lại chăm sóc</value>
-  </data>
-  <data name="Care_Created" xml:space="preserve">
-    <value>Đã ghi nhận lần chăm sóc.</value>
-  </data>
-  <data name="Care_NoPage" xml:space="preserve">
-    <value>Trang này không có lần chăm sóc nào</value>
-  </data>
-  <data name="Care_NoPageHint" xml:space="preserve">
-    <value>Các lần chăm sóc vẫn còn ở trang trước.</value>
-  </data>
-  <data name="Care_NoMatch" xml:space="preserve">
-    <value>Không tìm thấy lần chăm sóc nào</value>
-  </data>
-  <data name="Care_NoMatchHint" xml:space="preserve">
-    <value>Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</value>
-  </data>
-  <data name="Care_NoneYet" xml:space="preserve">
-    <value>Chưa có lần chăm sóc nào</value>
-  </data>
-  <data name="Care_NoneYetHint" xml:space="preserve">
-    <value>Ghi lại lần chăm sóc đầu tiên để theo dõi khách hàng.</value>
-  </data>
-  <data name="Validation_CareCustomerRequired" xml:space="preserve">
-    <value>Chọn khách hàng.</value>
-  </data>
-  <data name="Validation_CareTypeRequired" xml:space="preserve">
-    <value>Chọn loại chăm sóc.</value>
-  </data>
-  <data name="Validation_CareTypeInvalid" xml:space="preserve">
-    <value>Loại chăm sóc không hợp lệ.</value>
-  </data>
-  <data name="Validation_SurveyScoreInvalid" xml:space="preserve">
-    <value>Điểm hài lòng phải từ 1 đến 5 và chỉ dùng cho Khảo sát.</value>
-  </data>
-  <data name="Feedback_Subtitle" xml:space="preserve">
-    <value>Tiếp nhận, phân công và xử lý phản hồi của khách hàng.</value>
-  </data>
-  <data name="Feedback_Add" xml:space="preserve">
-    <value>Thêm phản hồi</value>
-  </data>
-  <data name="Feedback_Back" xml:space="preserve">
-    <value>Quay lại danh sách phản hồi</value>
-  </data>
-  <data name="Feedback_CountNew" xml:space="preserve">
-    <value>Mới</value>
-  </data>
-  <data name="Feedback_CountInProgress" xml:space="preserve">
-    <value>Đang xử lý</value>
-  </data>
-  <data name="Feedback_CountOverdue" xml:space="preserve">
-    <value>Quá hạn</value>
-  </data>
-  <data name="Feedback_SearchLabel" xml:space="preserve">
-    <value>Khách hàng</value>
-  </data>
-  <data name="Feedback_SearchPlaceholder" xml:space="preserve">
-    <value>Tìm theo tên khách hàng</value>
-  </data>
-  <data name="Feedback_Open" xml:space="preserve">
-    <value>Chưa xử lý</value>
-  </data>
-  <data name="Feedback_AllPriorities" xml:space="preserve">
-    <value>Tất cả ưu tiên</value>
-  </data>
-  <data name="Feedback_AllTypes" xml:space="preserve">
-    <value>Tất cả loại</value>
-  </data>
-  <data name="Feedback_OverdueOnly" xml:space="preserve">
-    <value>Chỉ quá hạn</value>
-  </data>
-  <data name="Feedback_Assign" xml:space="preserve">
-    <value>Gán xử lý</value>
-  </data>
-  <data name="Feedback_Reassign" xml:space="preserve">
-    <value>Đổi người xử lý</value>
-  </data>
-  <data name="Feedback_AssignTitle" xml:space="preserve">
-    <value>Gán nhân viên xử lý</value>
-  </data>
-  <data name="Feedback_AssignHint" xml:space="preserve">
-    <value>Chọn nhân viên sẽ tiếp nhận phản hồi này.</value>
-  </data>
-  <data name="Feedback_Assigned" xml:space="preserve">
-    <value>Đã gán phản hồi.</value>
-  </data>
-  <data name="Feedback_StatusTitle" xml:space="preserve">
-    <value>Cập nhật trạng thái</value>
-  </data>
-  <data name="Feedback_UpdateStatus" xml:space="preserve">
-    <value>Cập nhật</value>
-  </data>
-  <data name="Feedback_StatusUpdated" xml:space="preserve">
-    <value>Đã cập nhật trạng thái phản hồi.</value>
-  </data>
-  <data name="Feedback_Note" xml:space="preserve">
-    <value>Ghi chú</value>
-  </data>
-  <data name="Feedback_NoteOptional" xml:space="preserve">
-    <value>Ghi chú (không bắt buộc)</value>
-  </data>
-  <data name="Feedback_AddNote" xml:space="preserve">
-    <value>Thêm ghi chú</value>
-  </data>
-  <data name="Feedback_NoteAdded" xml:space="preserve">
-    <value>Đã thêm ghi chú.</value>
-  </data>
-  <data name="Feedback_NoteAppendHint" xml:space="preserve">
-    <value>Ghi chú mới được nối vào ghi chú cũ, tối đa 500 ký tự.</value>
-  </data>
-  <data name="Feedback_ResolvedDate" xml:space="preserve">
-    <value>Ngày hoàn tất</value>
-  </data>
-  <data name="Feedback_ChooseAssignee" xml:space="preserve">
-    <value>Chọn nhân viên</value>
-  </data>
-  <data name="Feedback_ChooseCustomer" xml:space="preserve">
-    <value>Chọn khách hàng</value>
-  </data>
-  <data name="Feedback_ChooseType" xml:space="preserve">
-    <value>Chọn loại phản hồi</value>
-  </data>
-  <data name="Feedback_GeneralInfo" xml:space="preserve">
-    <value>Thông tin phản hồi</value>
-  </data>
-  <data name="Feedback_DueDateHint" xml:space="preserve">
-    <value>Không trước ngày tạo phản hồi.</value>
-  </data>
-  <data name="Feedback_Created" xml:space="preserve">
-    <value>Đã ghi nhận phản hồi.</value>
-  </data>
-  <data name="Feedback_DetailTitle" xml:space="preserve">
-    <value>Phản hồi #{0}</value>
-  </data>
-  <data name="Feedback_NeedsAssigneeHint" xml:space="preserve">
-    <value>Phải gán nhân viên trước khi chuyển sang trạng thái khác Mới.</value>
-  </data>
-  <data name="Feedback_NoPage" xml:space="preserve">
-    <value>Trang này không có phản hồi nào</value>
-  </data>
-  <data name="Feedback_NoPageHint" xml:space="preserve">
-    <value>Các phản hồi vẫn còn ở trang trước.</value>
-  </data>
-  <data name="Feedback_NoMatch" xml:space="preserve">
-    <value>Không tìm thấy phản hồi nào</value>
-  </data>
-  <data name="Feedback_NoMatchHint" xml:space="preserve">
-    <value>Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</value>
-  </data>
-  <data name="Feedback_NoneYet" xml:space="preserve">
-    <value>Chưa có phản hồi nào</value>
-  </data>
-  <data name="Feedback_NoneYetHint" xml:space="preserve">
-    <value>Ghi nhận phản hồi đầu tiên để bắt đầu theo dõi.</value>
-  </data>
-  <data name="Validation_FeedbackCustomerRequired" xml:space="preserve">
-    <value>Chọn khách hàng.</value>
-  </data>
-  <data name="Validation_FeedbackTypeRequired" xml:space="preserve">
-    <value>Chọn loại phản hồi.</value>
-  </data>
-  <data name="Validation_FeedbackTypeInvalid" xml:space="preserve">
-    <value>Loại phản hồi không hợp lệ.</value>
-  </data>
-  <data name="Validation_FeedbackPriorityInvalid" xml:space="preserve">
-    <value>Mức ưu tiên không hợp lệ.</value>
-  </data>
-  <data name="Validation_FeedbackContentTooLong" xml:space="preserve">
-    <value>Nội dung tối đa 2000 ký tự.</value>
-  </data>
-  <data name="Validation_FeedbackDueDateInvalid" xml:space="preserve">
-    <value>Hạn xử lý không được trước ngày tạo.</value>
-  </data>
-  <data name="Validation_FeedbackNoteRequired" xml:space="preserve">
-    <value>Nhập nội dung ghi chú.</value>
-  </data>
-  <data name="Error_FeedbackDueDateInvalid" xml:space="preserve">
-    <value>Hạn xử lý không được trước ngày tạo phản hồi.</value>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_Add" xml:space="preserve"><value>Thêm tài khoản</value></data>
+  <data name="Account_AllEmployeesHaveAccount" xml:space="preserve"><value>Mọi nhân viên đều đã có tài khoản</value></data>
+  <data name="Account_AllEmployeesHaveAccountHint" xml:space="preserve"><value>Mỗi nhân viên chỉ có một tài khoản. Hãy thêm nhân viên mới nếu cần cấp thêm tài khoản.</value></data>
+  <data name="Account_AllRoles" xml:space="preserve"><value>Tất cả vai trò</value></data>
+  <data name="Account_AllStates" xml:space="preserve"><value>Tất cả trạng thái</value></data>
+  <data name="Account_BackToList" xml:space="preserve"><value>Quay lại danh sách tài khoản</value></data>
+  <data name="Account_Created" xml:space="preserve"><value>Đã tạo tài khoản.</value></data>
+  <data name="Account_Edit" xml:space="preserve"><value>Sửa tài khoản</value></data>
+  <data name="Account_Employee" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Account_Employee_Unset" xml:space="preserve"><value>— Chọn nhân viên —</value></data>
+  <data name="Account_IsActive" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Account_IsActiveHint" xml:space="preserve"><value>Bỏ chọn để khoá tài khoản. Tài khoản bị khoá không đăng nhập được nhưng dữ liệu vẫn giữ nguyên.</value></data>
+  <data name="Account_PasswordReset" xml:space="preserve"><value>Đã đặt lại mật khẩu.</value></data>
+  <data name="Account_ResetPassword" xml:space="preserve"><value>Đặt lại mật khẩu</value></data>
+  <data name="Account_ResetPasswordFor" xml:space="preserve"><value>Đặt mật khẩu mới cho {0} ({1}).</value></data>
+  <data name="Account_Role" xml:space="preserve"><value>Vai trò</value></data>
+  <data name="Account_Role_Unset" xml:space="preserve"><value>— Chọn vai trò —</value></data>
+  <data name="Account_Saved" xml:space="preserve"><value>Đã lưu tài khoản.</value></data>
+  <data name="Account_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên đăng nhập hoặc nhân viên</value></data>
+  <data name="Account_SelfHint" xml:space="preserve"><value>Đây là tài khoản bạn đang đăng nhập, nên không thể tự khoá hay tự đổi vai trò.</value></data>
+  <data name="Account_State" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Account_Subtitle" xml:space="preserve"><value>Tài khoản đăng nhập và vai trò của từng nhân viên</value></data>
+  <data name="Account_ThisIsYou" xml:space="preserve"><value>Tài khoản của bạn</value></data>
+  <data name="Account_Title" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="Account_Username" xml:space="preserve"><value>Tên đăng nhập</value></data>
+  <data name="Account_UsernameHint" xml:space="preserve"><value>Chỉ dùng chữ, số và các dấu . _ -</value></data>
+  <data name="AccountState_Active" xml:space="preserve"><value>Hoạt động</value></data>
+  <data name="AccountState_Locked" xml:space="preserve"><value>Đã khoá</value></data>
+  <data name="Admin_Tabs" xml:space="preserve"><value>Khu vực quản trị</value></data>
+  <data name="App_Name" xml:space="preserve"><value>Hệ thống chăm sóc khách hàng</value></data>
+  <data name="Audit_Action" xml:space="preserve"><value>Hành động</value></data>
+  <data name="Audit_AllActions" xml:space="preserve"><value>Tất cả hành động</value></data>
+  <data name="Audit_AllEmployees" xml:space="preserve"><value>Tất cả nhân viên</value></data>
+  <data name="Audit_AllTables" xml:space="preserve"><value>Tất cả bảng</value></data>
+  <data name="Audit_Detail" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="Audit_Employee" xml:space="preserve"><value>Người thực hiện</value></data>
+  <data name="Audit_RecordId" xml:space="preserve"><value>Mã bản ghi</value></data>
+  <data name="Audit_Subtitle" xml:space="preserve"><value>Nhật ký do cơ sở dữ liệu ghi lại, chỉ đọc</value></data>
+  <data name="Audit_SystemActor" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Audit_Table" xml:space="preserve"><value>Bảng</value></data>
+  <data name="Audit_Time" xml:space="preserve"><value>Thời điểm</value></data>
+  <data name="AuditAction_Assign" xml:space="preserve"><value>Phân công</value></data>
+  <data name="AuditAction_Delete" xml:space="preserve"><value>Xoá</value></data>
+  <data name="AuditAction_Insert" xml:space="preserve"><value>Tạo mới</value></data>
+  <data name="AuditAction_StatusChange" xml:space="preserve"><value>Đổi trạng thái</value></data>
+  <data name="AuditAction_Update" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Bell_CareDue" xml:space="preserve"><value>Chăm sóc đến hạn hôm nay hoặc quá hạn</value></data>
+  <data name="Bell_ChatWaiting" xml:space="preserve"><value>Tin nhắn chờ trả lời</value></data>
+  <data name="Bell_Detail_MyCareOverdue" xml:space="preserve"><value>Việc chăm sóc của bạn</value></data>
+  <data name="Bell_DetailNote" xml:space="preserve"><value>Danh sách chi tiết sẽ có ở module tương ứng.</value></data>
   <data name="Bell_Empty" xml:space="preserve"><value>Không có việc nào cần chú ý.</value></data>
+  <data name="Bell_ExpiringContracts" xml:space="preserve"><value>Hợp đồng sắp hết hạn</value></data>
   <data name="Bell_Item_Care" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Bell_Item_ChatLate" xml:space="preserve"><value>Quá hạn - chờ {0} phút</value></data>
+  <data name="Bell_Item_ChatWaiting" xml:space="preserve"><value>Chờ {0} phút</value></data>
   <data name="Bell_Item_Expiring" xml:space="preserve"><value>Hết hạn {0} · còn {1} ngày</value></data>
   <data name="Bell_Item_FeedbackOverdue" xml:space="preserve"><value>Hạn {0}</value></data>
+  <data name="Bell_Item_MyCareOverdue" xml:space="preserve"><value>Quá hạn từ {0}</value></data>
+  <data name="Bell_Item_ServiceRequest" xml:space="preserve"><value>{0} · gửi {1}</value></data>
+  <data name="Bell_MyCareOverdue" xml:space="preserve"><value>Việc chăm sóc quá hạn</value></data>
+  <data name="Bell_NeedsAttention" xml:space="preserve"><value>Cần chú ý</value></data>
   <data name="Bell_None" xml:space="preserve"><value>Không có mục nào.</value></data>
+  <data name="Bell_Notifications" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="Bell_OverdueFeedback" xml:space="preserve"><value>Phản hồi quá hạn</value></data>
+  <data name="Bell_ServiceRequests" xml:space="preserve"><value>Yêu cầu dịch vụ mới</value></data>
+  <data name="Care_Add" xml:space="preserve"><value>Thêm chăm sóc</value></data>
+  <data name="Care_AddHint" xml:space="preserve"><value>Ghi lại một việc chăm sóc cho khách và giao cho nhân viên phụ trách.</value></data>
+  <data name="Care_AllStaff" xml:space="preserve"><value>Tất cả nhân viên</value></data>
+  <data name="Care_AllTypes" xml:space="preserve"><value>Tất cả loại</value></data>
+  <data name="Care_Back" xml:space="preserve"><value>Quay lại chăm sóc</value></data>
+  <data name="Care_Birthday_Age" xml:space="preserve"><value>{0} tuổi</value></data>
+  <data name="Care_Birthday_Hint" xml:space="preserve"><value>Gửi lời chúc và ghi lại một lần chăm sóc cho khách sắp tới ngày sinh.</value></data>
+  <data name="Care_Birthday_InDays" xml:space="preserve"><value>Còn {0} ngày</value></data>
+  <data name="Care_Birthday_Title" xml:space="preserve"><value>Sinh nhật khách hàng tháng này</value></data>
+  <data name="Care_Birthday_Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="Care_CancelReason" xml:space="preserve"><value>Lý do huỷ</value></data>
+  <data name="Care_ChooseAssignee" xml:space="preserve"><value>Chọn nhân viên</value></data>
+  <data name="Care_ChooseCustomer" xml:space="preserve"><value>Chọn khách hàng</value></data>
+  <data name="Care_ChooseType" xml:space="preserve"><value>Chọn loại chăm sóc</value></data>
+  <data name="Care_ContactPersonHint" xml:space="preserve"><value>Người đầu mối sẽ được liên hệ cho việc này (không bắt buộc).</value></data>
+  <data name="Care_Created" xml:space="preserve"><value>Đã ghi nhận lần chăm sóc.</value></data>
+  <data name="Care_Date" xml:space="preserve"><value>Ngày chăm sóc</value></data>
+  <data name="Care_DateHint" xml:space="preserve"><value>Ngày chăm sóc là hôm nay; lần chăm sóc trước vẫn còn trong nhật ký.</value></data>
+  <data name="Care_DaysSince" xml:space="preserve"><value>Số ngày từ lần liên lạc cuối</value></data>
+  <data name="Care_EmptySchedule" xml:space="preserve"><value>Không có lịch chăm sóc nào</value></data>
+  <data name="Care_EmptyScheduleHint" xml:space="preserve"><value>Không có khách hàng nào cần chăm sóc trong 7 ngày tới.</value></data>
+  <data name="Care_GeneralInfo" xml:space="preserve"><value>Thông tin chăm sóc</value></data>
+  <data name="Care_GroupCount" xml:space="preserve"><value>{0} khách hàng</value></data>
+  <data name="Care_Health" xml:space="preserve"><value>Điểm chăm sóc khách hàng</value></data>
+  <data name="Care_Health_AtRisk" xml:space="preserve"><value>Có nguy cơ</value></data>
+  <data name="Care_Health_Good" xml:space="preserve"><value>Tốt</value></data>
+  <data name="Care_Health_Watch" xml:space="preserve"><value>Cần theo dõi</value></data>
+  <data name="Care_HealthBreakdown" xml:space="preserve"><value>Gần đây {0} · Hài lòng {1} · Phản hồi {2} · Hợp đồng {3}</value></data>
+  <data name="Care_HealthParts" xml:space="preserve"><value>Chi tiết điểm</value></data>
+  <data name="Care_HealthScore" xml:space="preserve"><value>Điểm chăm sóc</value></data>
+  <data name="Care_HealthStatus" xml:space="preserve"><value>Mức chăm sóc</value></data>
+  <data name="Care_Insights" xml:space="preserve"><value>Góc nhìn chăm sóc</value></data>
+  <data name="Care_InsightsHint" xml:space="preserve"><value>Khách bị bỏ quên và điểm chăm sóc, giúp ưu tiên đúng người.</value></data>
+  <data name="Care_LastCare" xml:space="preserve"><value>Liên lạc gần nhất</value></data>
+  <data name="Care_LogTab" xml:space="preserve"><value>Nhật ký chăm sóc</value></data>
+  <data name="Care_MarkCared" xml:space="preserve"><value>Đã chăm sóc</value></data>
+  <data name="Care_MyTasksTab" xml:space="preserve"><value>Việc của tôi</value></data>
+  <data name="Care_Neglected" xml:space="preserve"><value>Khách bị bỏ quên</value></data>
+  <data name="Care_NextAppointment" xml:space="preserve"><value>Hẹn tiếp theo</value></data>
+  <data name="Care_NoContactPerson" xml:space="preserve"><value>Không có người đầu mối</value></data>
+  <data name="Care_NoHealth" xml:space="preserve"><value>Chưa có dữ liệu chăm sóc.</value></data>
+  <data name="Care_NoMatch" xml:space="preserve"><value>Không tìm thấy lần chăm sóc nào</value></data>
+  <data name="Care_NoMatchHint" xml:space="preserve"><value>Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</value></data>
+  <data name="Care_NoNeglected" xml:space="preserve"><value>Không có khách nào bị bỏ quên.</value></data>
+  <data name="Care_NoneYet" xml:space="preserve"><value>Chưa có lần chăm sóc nào</value></data>
+  <data name="Care_NoneYetHint" xml:space="preserve"><value>Ghi lại lần chăm sóc đầu tiên để theo dõi khách hàng.</value></data>
+  <data name="Care_NoOpenTasks" xml:space="preserve"><value>Không có việc nào đang mở.</value></data>
+  <data name="Care_NoOpenTasksHint" xml:space="preserve"><value>Các việc đã hoàn tất hoặc đã huỷ nằm ở tab Lịch sử.</value></data>
+  <data name="Care_NoPage" xml:space="preserve"><value>Trang này không có lần chăm sóc nào</value></data>
+  <data name="Care_NoPageHint" xml:space="preserve"><value>Các lần chăm sóc vẫn còn ở trang trước.</value></data>
+  <data name="Care_NoScore" xml:space="preserve"><value>Không nhập điểm</value></data>
+  <data name="Care_OnlyMine" xml:space="preserve"><value>Chỉ việc của tôi</value></data>
+  <data name="Care_Overdue" xml:space="preserve"><value>Quá hạn</value></data>
+  <data name="Care_OverLimit" xml:space="preserve"><value>Quá hạn mức</value></data>
+  <data name="Care_Owner" xml:space="preserve"><value>Người phụ trách</value></data>
+  <data name="Care_ScheduleTab" xml:space="preserve"><value>Lịch cần chăm sóc</value></data>
+  <data name="Care_Score" xml:space="preserve"><value>Điểm hài lòng</value></data>
+  <data name="Care_ScoreHint" xml:space="preserve"><value>Chỉ dùng cho loại Khảo sát, từ 1 đến 5.</value></data>
+  <data name="Care_SearchLabel" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Care_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên khách hàng</value></data>
+  <data name="Care_Status_Cancelled" xml:space="preserve"><value>Đã huỷ</value></data>
+  <data name="Care_Status_Done" xml:space="preserve"><value>Đã xong</value></data>
+  <data name="Care_Status_Planned" xml:space="preserve"><value>Đã lên lịch</value></data>
+  <data name="Care_Subtitle" xml:space="preserve"><value>Lịch cần chăm sóc và nhật ký chăm sóc khách hàng.</value></data>
+  <data name="Care_Tabs" xml:space="preserve"><value>Chăm sóc khách hàng</value></data>
+  <data name="Care_Task_Assignee" xml:space="preserve"><value>Nhân viên phụ trách</value></data>
+  <data name="Care_Task_Cancel" xml:space="preserve"><value>Huỷ việc</value></data>
+  <data name="Care_Task_CancelBody" xml:space="preserve"><value>Việc đã huỷ sẽ không thể hoàn tất. Bạn chắc chắn?</value></data>
+  <data name="Care_Task_CancelHint" xml:space="preserve"><value>Huỷ khi việc không còn cần thực hiện.</value></data>
+  <data name="Care_Task_CancelTitle" xml:space="preserve"><value>Huỷ việc chăm sóc</value></data>
+  <data name="Care_Task_Complete" xml:space="preserve"><value>Hoàn tất việc</value></data>
+  <data name="Care_Task_CompleteHint" xml:space="preserve"><value>Ghi kết quả, điểm hài lòng và lịch hẹn tiếp theo nếu có.</value></data>
+  <data name="Care_Task_CompleteTitle" xml:space="preserve"><value>Hoàn tất</value></data>
+  <data name="Care_Task_ContactPerson" xml:space="preserve"><value>Người đầu mối</value></data>
+  <data name="Care_Task_Contract" xml:space="preserve"><value>Hợp đồng liên quan</value></data>
+  <data name="Care_Task_Details" xml:space="preserve"><value>Chi tiết việc chăm sóc</value></data>
+  <data name="Care_Task_Feedback" xml:space="preserve"><value>Phản hồi liên quan</value></data>
+  <data name="Care_Task_Info" xml:space="preserve"><value>Thông tin việc</value></data>
+  <data name="Care_Task_Open" xml:space="preserve"><value>Mở việc</value></data>
+  <data name="Care_Task_Reschedule" xml:space="preserve"><value>Dời lịch</value></data>
+  <data name="Care_Task_RescheduleHint" xml:space="preserve"><value>Chọn ngày mới và có thể đổi người phụ trách.</value></data>
+  <data name="Care_Task_RescheduleTitle" xml:space="preserve"><value>Dời lịch việc</value></data>
+  <data name="Care_Task_ScheduledDate" xml:space="preserve"><value>Ngày hẹn</value></data>
+  <data name="Care_Task_Source" xml:space="preserve"><value>Nguồn việc</value></data>
+  <data name="Care_Task_SourceManual" xml:space="preserve"><value>Tạo thủ công</value></data>
+  <data name="Care_TaskCancelled" xml:space="preserve"><value>Đã huỷ việc chăm sóc.</value></data>
+  <data name="Care_TaskCompleted" xml:space="preserve"><value>Đã hoàn tất việc chăm sóc.</value></data>
+  <data name="Care_TaskCompletedNext" xml:space="preserve"><value>Đã hoàn tất và tạo việc tiếp theo.</value></data>
+  <data name="Care_TaskCreated" xml:space="preserve"><value>Đã tạo việc chăm sóc.</value></data>
+  <data name="Care_TaskRescheduled" xml:space="preserve"><value>Đã dời lịch việc chăm sóc.</value></data>
+  <data name="Care_Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="Care_Type" xml:space="preserve"><value>Loại chăm sóc</value></data>
+  <data name="Care_Upcoming" xml:space="preserve"><value>7 ngày tới</value></data>
+  <data name="Care_WholeTeam" xml:space="preserve"><value>Cả đội</value></data>
+  <data name="CareType_Add" xml:space="preserve"><value>Thêm loại chăm sóc</value></data>
+  <data name="CareType_AfterSales" xml:space="preserve"><value>Chăm sóc sau bán</value></data>
+  <data name="CareType_Birthday" xml:space="preserve"><value>Sinh nhật</value></data>
+  <data name="CareType_Created" xml:space="preserve"><value>Đã thêm loại chăm sóc.</value></data>
+  <data name="CareType_Edit" xml:space="preserve"><value>Sửa loại chăm sóc</value></data>
+  <data name="CareType_FollowUp" xml:space="preserve"><value>Theo dõi sau phản hồi</value></data>
+  <data name="CareType_Lock" xml:space="preserve"><value>Khoá</value></data>
+  <data name="CareType_LockBody" xml:space="preserve"><value>Loại bị khoá sẽ không còn trong form chăm sóc; các bản ghi cũ vẫn giữ nguyên.</value></data>
+  <data name="CareType_Locked" xml:space="preserve"><value>Đã khoá loại chăm sóc.</value></data>
+  <data name="CareType_LockTitle" xml:space="preserve"><value>Khoá loại chăm sóc</value></data>
+  <data name="CareType_Name" xml:space="preserve"><value>Tên loại</value></data>
+  <data name="CareType_NameHint" xml:space="preserve"><value>Mã lưu trong dữ liệu, nên đặt bằng tiếng Anh không dấu (ví dụ Onboarding).</value></data>
+  <data name="CareType_NoTypes" xml:space="preserve"><value>Chưa có loại chăm sóc nào.</value></data>
+  <data name="CareType_NoTypesHint" xml:space="preserve"><value>Thêm ít nhất một loại để form chăm sóc có thể chọn.</value></data>
+  <data name="CareType_Order" xml:space="preserve"><value>Thứ tự</value></data>
+  <data name="CareType_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="CareType_PeriodicCheck" xml:space="preserve"><value>Kiểm tra định kỳ</value></data>
+  <data name="CareType_Renewal" xml:space="preserve"><value>Tái ký</value></data>
+  <data name="CareType_RenewalReminder" xml:space="preserve"><value>Nhắc gia hạn</value></data>
+  <data name="CareType_RequiresSurvey" xml:space="preserve"><value>Bắt buộc khảo sát</value></data>
+  <data name="CareType_RequiresSurveyHint" xml:space="preserve"><value>Loại này cho phép nhập điểm hài lòng 1-5.</value></data>
+  <data name="CareType_Saved" xml:space="preserve"><value>Đã cập nhật loại chăm sóc.</value></data>
+  <data name="CareType_SortOrder" xml:space="preserve"><value>Thứ tự hiển thị</value></data>
+  <data name="CareType_Subtitle" xml:space="preserve"><value>Danh mục loại chăm sóc mà form chăm sóc và bộ lọc dùng để chọn.</value></data>
+  <data name="CareType_Survey" xml:space="preserve"><value>Khảo sát</value></data>
+  <data name="CareType_SurveyShort" xml:space="preserve"><value>Điểm 1-5</value></data>
+  <data name="CareType_Unlock" xml:space="preserve"><value>Mở khoá</value></data>
+  <data name="CareType_UnlockBody" xml:space="preserve"><value>Bật lại loại này để chọn được trong form chăm sóc.</value></data>
+  <data name="CareType_Unlocked" xml:space="preserve"><value>Đã mở khoá loại chăm sóc.</value></data>
+  <data name="CareType_UnlockTitle" xml:space="preserve"><value>Mở khoá loại chăm sóc</value></data>
+  <data name="CareType_Upsell" xml:space="preserve"><value>Bán thêm</value></data>
+  <data name="CareType_Usage" xml:space="preserve"><value>Đã dùng</value></data>
+  <data name="CareType_Welcome" xml:space="preserve"><value>Chào mừng khách mới</value></data>
+  <data name="Channel_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Channel_InPerson" xml:space="preserve"><value>Gặp trực tiếp</value></data>
+  <data name="Channel_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Channel_Phone" xml:space="preserve"><value>Điện thoại</value></data>
+  <data name="Channel_Zalo" xml:space="preserve"><value>Zalo</value></data>
+  <data name="Chart_MoneyUnit" xml:space="preserve"><value>tr</value></data>
+  <data name="Chat_Assign" xml:space="preserve"><value>Giao hội thoại</value></data>
+  <data name="Chat_AssignDone" xml:space="preserve"><value>Đã giao hội thoại.</value></data>
+  <data name="Chat_Assigned" xml:space="preserve"><value>Người nhận hội thoại</value></data>
+  <data name="Chat_AssignHint" xml:space="preserve"><value>Chỉ quản lý được chuyển hội thoại cho người khác.</value></data>
+  <data name="Chat_AssignTitle" xml:space="preserve"><value>Chuyển người phụ trách</value></data>
+  <data name="Chat_AssignTo" xml:space="preserve"><value>Chọn nhân viên</value></data>
+  <data name="Chat_BackToInbox" xml:space="preserve"><value>Về hộp thư</value></data>
+  <data name="Chat_Close" xml:space="preserve"><value>Đóng hội thoại</value></data>
+  <data name="Chat_CloseConfirm" xml:space="preserve"><value>Đóng hội thoại này? Sau khi đóng, tin nhắn mới của khách sẽ mở một hội thoại khác.</value></data>
+  <data name="Chat_Closed" xml:space="preserve"><value>Đã đóng hội thoại.</value></data>
+  <data name="Chat_ClosedHint" xml:space="preserve"><value>Hội thoại đã đóng. Khách nhắn lại sẽ mở hội thoại mới.</value></data>
+  <data name="Chat_CloseHint" xml:space="preserve"><value>Đóng khi đã giải đáp xong. Khách nhắn lại sẽ mở hội thoại mới.</value></data>
+  <data name="Chat_CloseTitle" xml:space="preserve"><value>Đóng hội thoại</value></data>
+  <data name="Chat_CustomerInfo" xml:space="preserve"><value>Thông tin hội thoại</value></data>
+  <data name="Chat_EmptyMine" xml:space="preserve"><value>Bạn chưa phụ trách hội thoại nào</value></data>
+  <data name="Chat_EmptyMineHint" xml:space="preserve"><value>Nhận một hội thoại ở tab "Chờ trả lời" bằng cách trả lời khách.</value></data>
+  <data name="Chat_EmptyWaiting" xml:space="preserve"><value>Không còn hội thoại nào chờ trả lời</value></data>
+  <data name="Chat_EmptyWaitingHint" xml:space="preserve"><value>Mọi tin nhắn của khách đều đã có người phản hồi.</value></data>
+  <data name="Chat_Escalation1" xml:space="preserve"><value>Quá hạn phản hồi</value></data>
+  <data name="Chat_Escalation2" xml:space="preserve"><value>Leo thang cấp 2</value></data>
+  <data name="Chat_FirstResponse" xml:space="preserve"><value>Phản hồi đầu tiên</value></data>
+  <data name="Chat_NewMessage" xml:space="preserve"><value>Khách vừa gửi tin nhắn mới.</value></data>
+  <data name="Chat_NoFirstResponse" xml:space="preserve"><value>Chưa trả lời</value></data>
+  <data name="Chat_NoMessages" xml:space="preserve"><value>Chưa có tin nhắn nào. Hãy gửi lời chào đầu tiên.</value></data>
+  <data name="Chat_NoOwner" xml:space="preserve"><value>Chưa phân công</value></data>
+  <data name="Chat_NotAssigneeHint" xml:space="preserve"><value>Hội thoại đã có người phụ trách. Chỉ người đó hoặc quản lý mới trả lời được.</value></data>
+  <data name="Chat_Opened" xml:space="preserve"><value>Mở lúc</value></data>
+  <data name="Chat_Owner" xml:space="preserve"><value>Người phụ trách khách</value></data>
+  <data name="Chat_ReplyLabel" xml:space="preserve"><value>Nội dung trả lời</value></data>
+  <data name="Chat_ReplyPlaceholder" xml:space="preserve"><value>Nhập nội dung trả lời khách…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Gửi</value></data>
+  <data name="Chat_Sla" xml:space="preserve"><value>Thời gian chờ</value></data>
+  <data name="Chat_Started" xml:space="preserve"><value>Đã bắt đầu hội thoại.</value></data>
+  <data name="Chat_Status_Closed" xml:space="preserve"><value>Đã đóng</value></data>
+  <data name="Chat_Status_New" xml:space="preserve"><value>Chưa có tin nhắn</value></data>
+  <data name="Chat_Status_WaitingCustomer" xml:space="preserve"><value>Đang chờ khách trả lời</value></data>
+  <data name="Chat_Status_WaitingStaff" xml:space="preserve"><value>Đang chờ nhân viên trả lời</value></data>
+  <data name="Chat_Title" xml:space="preserve"><value>Hội thoại</value></data>
+  <data name="Chat_Unassigned" xml:space="preserve"><value>Chưa có ai nhận</value></data>
+  <data name="Chat_WaitHours" xml:space="preserve"><value>{0} giờ</value></data>
+  <data name="Chat_WaitMinutes" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Chat_WithinSla" xml:space="preserve"><value>Trong hạn</value></data>
+  <data name="Common_Actions" xml:space="preserve"><value>Thao tác</value></data>
+  <data name="Common_BackToDashboard" xml:space="preserve"><value>Về trang tổng quan</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Huỷ</value></data>
+  <data name="Common_ClearFilters" xml:space="preserve"><value>Xoá bộ lọc</value></data>
+  <data name="Common_Confirm" xml:space="preserve"><value>Xác nhận</value></data>
+  <data name="Common_Content" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="Common_Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Xoá</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="Common_FirstPage" xml:space="preserve"><value>Trang đầu</value></data>
+  <data name="Common_FromDate" xml:space="preserve"><value>Từ ngày</value></data>
+  <data name="Common_No" xml:space="preserve"><value>Không</value></data>
+  <data name="Common_RequiredHint" xml:space="preserve"><value>Trường có dấu * là bắt buộc</value></data>
+  <data name="Common_Result" xml:space="preserve"><value>Kết quả</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Tìm</value></data>
+  <data name="Common_Staff" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Common_Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Common_ToDate" xml:space="preserve"><value>Đến ngày</value></data>
+  <data name="Common_TryAgain" xml:space="preserve"><value>Vui lòng thử lại, hoặc báo cho quản trị viên.</value></data>
+  <data name="Common_View" xml:space="preserve"><value>Xem</value></data>
+  <data name="Common_ViewAll" xml:space="preserve"><value>Xem tất cả</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Có</value></data>
+  <data name="Contact_Add" xml:space="preserve"><value>Ghi nhận liên hệ</value></data>
+  <data name="Contact_AddHint" xml:space="preserve"><value>Nhân viên và thời gian được ghi tự động theo phiên đăng nhập.</value></data>
+  <data name="Contact_AllChannels" xml:space="preserve"><value>Tất cả kênh</value></data>
+  <data name="Contact_AllStaff" xml:space="preserve"><value>Tất cả nhân viên</value></data>
+  <data name="Contact_Channel" xml:space="preserve"><value>Kênh liên hệ</value></data>
+  <data name="Contact_ChooseChannel" xml:space="preserve"><value>Chọn kênh</value></data>
+  <data name="Contact_ChooseCustomer" xml:space="preserve"><value>Chọn khách hàng</value></data>
+  <data name="Contact_Direction_Inbound" xml:space="preserve"><value>Khách liên hệ</value></data>
+  <data name="Contact_Direction_Outbound" xml:space="preserve"><value>Ta liên hệ</value></data>
+  <data name="Contact_NoMatch" xml:space="preserve"><value>Không tìm thấy liên hệ nào</value></data>
+  <data name="Contact_NoMatchHint" xml:space="preserve"><value>Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</value></data>
+  <data name="Contact_NoneYet" xml:space="preserve"><value>Chưa có liên hệ nào</value></data>
+  <data name="Contact_NoneYetHint" xml:space="preserve"><value>Ghi lại cuộc gọi, email hoặc buổi gặp đầu tiên với khách hàng.</value></data>
+  <data name="Contact_NoPage" xml:space="preserve"><value>Trang này không có liên hệ nào</value></data>
+  <data name="Contact_NoPageHint" xml:space="preserve"><value>Các liên hệ vẫn còn ở trang trước.</value></data>
+  <data name="Contact_Recorded" xml:space="preserve"><value>Đã ghi nhận liên hệ.</value></data>
+  <data name="Contact_SearchLabel" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Contact_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên khách hàng</value></data>
+  <data name="Contact_Subtitle" xml:space="preserve"><value>Ghi lại mọi cuộc gọi, email và buổi gặp với khách hàng.</value></data>
+  <data name="Contact_Time" xml:space="preserve"><value>Thời gian</value></data>
+  <data name="ContactPerson_ActivateBody" xml:space="preserve"><value>Bật lại người đầu mối này để dùng trong việc chăm sóc?</value></data>
+  <data name="ContactPerson_Activated" xml:space="preserve"><value>Đã bật lại người đầu mối.</value></data>
+  <data name="ContactPerson_ActivateTitle" xml:space="preserve"><value>Bật lại người đầu mối</value></data>
+  <data name="ContactPerson_Add" xml:space="preserve"><value>Thêm người đầu mối</value></data>
+  <data name="ContactPerson_ContactHint" xml:space="preserve"><value>Cần ít nhất email hoặc số điện thoại.</value></data>
+  <data name="ContactPerson_Created" xml:space="preserve"><value>Đã thêm người đầu mối.</value></data>
+  <data name="ContactPerson_DeactivateBody" xml:space="preserve"><value>Tắt người đầu mối này? Các việc cũ vẫn giữ nguyên.</value></data>
+  <data name="ContactPerson_Deactivated" xml:space="preserve"><value>Đã tắt người đầu mối.</value></data>
+  <data name="ContactPerson_DeactivateTitle" xml:space="preserve"><value>Tắt người đầu mối</value></data>
+  <data name="ContactPerson_Edit" xml:space="preserve"><value>Sửa người đầu mối</value></data>
+  <data name="ContactPerson_Empty" xml:space="preserve"><value>Khách chưa có người đầu mối nào.</value></data>
+  <data name="ContactPerson_Info" xml:space="preserve"><value>Thông tin người đầu mối</value></data>
+  <data name="ContactPerson_IsPrimary" xml:space="preserve"><value>Là người chính</value></data>
+  <data name="ContactPerson_Name" xml:space="preserve"><value>Họ tên</value></data>
+  <data name="ContactPerson_Position" xml:space="preserve"><value>Chức vụ</value></data>
+  <data name="ContactPerson_Primary" xml:space="preserve"><value>Chính</value></data>
+  <data name="ContactPerson_Role_Accounting" xml:space="preserve"><value>Kế toán</value></data>
+  <data name="ContactPerson_Role_Decision" xml:space="preserve"><value>Người quyết định</value></data>
+  <data name="ContactPerson_Role_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="ContactPerson_Role_Technical" xml:space="preserve"><value>Kỹ thuật</value></data>
+  <data name="ContactPerson_Updated" xml:space="preserve"><value>Đã cập nhật người đầu mối.</value></data>
+  <data name="Contract_Actor_Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Contract_Actor_Employee" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Contract_Actor_System" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Contract_Add" xml:space="preserve"><value>Thêm hợp đồng</value></data>
+  <data name="Contract_AddLine" xml:space="preserve"><value>Thêm dòng</value></data>
+  <data name="Contract_AllStaff" xml:space="preserve"><value>Tất cả nhân viên</value></data>
+  <data name="Contract_AllStatuses" xml:space="preserve"><value>Tất cả trạng thái</value></data>
+  <data name="Contract_BackToList" xml:space="preserve"><value>Danh sách hợp đồng</value></data>
+  <data name="Contract_Cancel" xml:space="preserve"><value>Huỷ hợp đồng</value></data>
+  <data name="Contract_CancelBody" xml:space="preserve"><value>Hợp đồng sẽ chuyển sang trạng thái đã huỷ và không thể khôi phục.</value></data>
+  <data name="Contract_Cancelled" xml:space="preserve"><value>Đã huỷ hợp đồng.</value></data>
+  <data name="Contract_CancelReason" xml:space="preserve"><value>Lý do huỷ (không bắt buộc)</value></data>
+  <data name="Contract_CancelTitle" xml:space="preserve"><value>Huỷ hợp đồng này?</value></data>
+  <data name="Contract_ChangeHistory" xml:space="preserve"><value>Lịch sử thay đổi</value></data>
+  <data name="Contract_Code" xml:space="preserve"><value>Mã hợp đồng</value></data>
+  <data name="Contract_ConfirmPayment" xml:space="preserve"><value>Xác nhận thanh toán</value></data>
+  <data name="Contract_ConfirmPaymentBody" xml:space="preserve"><value>Hợp đồng chuyển sang Đang hiệu lực, hóa đơn chuyển sang Đã thanh toán.</value></data>
+  <data name="Contract_ConfirmPaymentTitle" xml:space="preserve"><value>Xác nhận đã nhận tiền?</value></data>
+  <data name="Contract_Created" xml:space="preserve"><value>Đã thêm hợp đồng mới.</value></data>
+  <data name="Contract_Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Contract_CustomerUnset" xml:space="preserve"><value>Chọn khách hàng</value></data>
+  <data name="Contract_DaysRemaining" xml:space="preserve"><value>còn {0} ngày</value></data>
+  <data name="Contract_DetailTitle" xml:space="preserve"><value>Hợp đồng #{0}</value></data>
+  <data name="Contract_Employee" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Contract_EndDate" xml:space="preserve"><value>Ngày kết thúc</value></data>
+  <data name="Contract_Event_Accepted" xml:space="preserve"><value>Khách đồng ý</value></data>
+  <data name="Contract_Event_Cancelled" xml:space="preserve"><value>Huỷ hợp đồng</value></data>
+  <data name="Contract_Event_Created" xml:space="preserve"><value>Tạo hợp đồng</value></data>
+  <data name="Contract_Event_Expired" xml:space="preserve"><value>Hết hạn</value></data>
+  <data name="Contract_Event_InvoiceIssued" xml:space="preserve"><value>Phát hành hóa đơn</value></data>
+  <data name="Contract_Event_PaymentConfirmed" xml:space="preserve"><value>Xác nhận thanh toán</value></data>
+  <data name="Contract_Event_PaymentRejected" xml:space="preserve"><value>Từ chối thanh toán</value></data>
+  <data name="Contract_Event_PaymentSubmitted" xml:space="preserve"><value>Khách gửi minh chứng</value></data>
+  <data name="Contract_Event_Rejected" xml:space="preserve"><value>Khách từ chối</value></data>
+  <data name="Contract_Event_Renewed" xml:space="preserve"><value>Gia hạn</value></data>
+  <data name="Contract_Event_Sent" xml:space="preserve"><value>Gửi khách</value></data>
+  <data name="Contract_EventTimeline" xml:space="preserve"><value>Lịch sử xử lý hợp đồng</value></data>
+  <data name="Contract_ExpiringSoon" xml:space="preserve"><value>Sắp hết hạn (30 ngày)</value></data>
+  <data name="Contract_GeneralInfo" xml:space="preserve"><value>Thông tin chung</value></data>
+  <data name="Contract_Invoice" xml:space="preserve"><value>Hóa đơn</value></data>
+  <data name="Contract_InvoiceDueDate" xml:space="preserve"><value>Hạn thanh toán</value></data>
+  <data name="Contract_InvoiceIssued" xml:space="preserve"><value>Đã phát hành hóa đơn.</value></data>
+  <data name="Contract_InvoiceIssuedDate" xml:space="preserve"><value>Ngày phát hành</value></data>
+  <data name="Contract_InvoiceNo" xml:space="preserve"><value>Số hóa đơn</value></data>
+  <data name="Contract_InvoiceTotal" xml:space="preserve"><value>Tổng tiền</value></data>
+  <data name="Contract_IssueInvoice" xml:space="preserve"><value>Phát hành hóa đơn</value></data>
+  <data name="Contract_IssueInvoiceBody" xml:space="preserve"><value>Hóa đơn được tạo từ tạm tính và thuế của hợp đồng, kèm mã QR để khách chuyển khoản.</value></data>
+  <data name="Contract_IssueInvoiceTitle" xml:space="preserve"><value>Phát hành hóa đơn cho hợp đồng này?</value></data>
+  <data name="Contract_Lines" xml:space="preserve"><value>Chi tiết sản phẩm / dịch vụ</value></data>
+  <data name="Contract_LinesRequiredHint" xml:space="preserve"><value>Bắt buộc có ít nhất một dòng sản phẩm / dịch vụ</value></data>
+  <data name="Contract_LineTotal" xml:space="preserve"><value>Thành tiền</value></data>
+  <data name="Contract_NewEndDate" xml:space="preserve"><value>Ngày kết thúc mới</value></data>
+  <data name="Contract_NoMatch" xml:space="preserve"><value>Không tìm thấy hợp đồng nào phù hợp</value></data>
+  <data name="Contract_NoMatchHint" xml:space="preserve"><value>Thử từ khoá khác, hoặc xoá bớt bộ lọc.</value></data>
+  <data name="Contract_NoneYet" xml:space="preserve"><value>Chưa có hợp đồng nào</value></data>
+  <data name="Contract_NoneYetHint" xml:space="preserve"><value>Thêm hợp đồng đầu tiên để bắt đầu.</value></data>
+  <data name="Contract_NoPaymentYet" xml:space="preserve"><value>Chưa có thanh toán</value></data>
+  <data name="Contract_Note" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="Contract_PaymentConfirmed" xml:space="preserve"><value>Đã xác nhận thanh toán.</value></data>
+  <data name="Contract_PaymentRejected" xml:space="preserve"><value>Đã từ chối thanh toán.</value></data>
+  <data name="Contract_PaymentStatus" xml:space="preserve"><value>Trạng thái thanh toán</value></data>
+  <data name="Contract_Product" xml:space="preserve"><value>Sản phẩm / dịch vụ</value></data>
+  <data name="Contract_Quantity" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="Contract_RejectPayment" xml:space="preserve"><value>Từ chối thanh toán</value></data>
+  <data name="Contract_RejectPaymentBody" xml:space="preserve"><value>Hợp đồng quay lại Chờ thanh toán để khách gửi minh chứng khác.</value></data>
+  <data name="Contract_RejectPaymentReason" xml:space="preserve"><value>Lý do từ chối (bắt buộc)</value></data>
+  <data name="Contract_RejectPaymentTitle" xml:space="preserve"><value>Từ chối minh chứng thanh toán?</value></data>
+  <data name="Contract_RejectReason" xml:space="preserve"><value>Lý do khách từ chối</value></data>
+  <data name="Contract_Renew" xml:space="preserve"><value>Gia hạn</value></data>
+  <data name="Contract_RenewBody" xml:space="preserve"><value>Chọn ngày kết thúc mới. Hợp đồng sẽ trở lại trạng thái đang hiệu lực.</value></data>
+  <data name="Contract_Renewed" xml:space="preserve"><value>Đã gia hạn hợp đồng.</value></data>
+  <data name="Contract_RenewTitle" xml:space="preserve"><value>Gia hạn hợp đồng này?</value></data>
+  <data name="Contract_SearchPlaceholder" xml:space="preserve"><value>Tên khách hàng</value></data>
+  <data name="Contract_Send" xml:space="preserve"><value>Gửi khách</value></data>
+  <data name="Contract_SendBody" xml:space="preserve"><value>Hợp đồng chuyển sang trạng thái Đã gửi khách để khách đồng ý hoặc từ chối trong cổng khách hàng.</value></data>
+  <data name="Contract_SendTitle" xml:space="preserve"><value>Gửi hợp đồng cho khách?</value></data>
+  <data name="Contract_Sent" xml:space="preserve"><value>Đã gửi hợp đồng cho khách.</value></data>
+  <data name="Contract_SentDate" xml:space="preserve"><value>Ngày gửi khách</value></data>
+  <data name="Contract_Sign" xml:space="preserve"><value>Ký hợp đồng</value></data>
+  <data name="Contract_SignDate" xml:space="preserve"><value>Ngày ký</value></data>
+  <data name="Contract_Signed" xml:space="preserve"><value>Đã ký hợp đồng.</value></data>
+  <data name="Contract_SignFrom" xml:space="preserve"><value>Ký từ ngày</value></data>
+  <data name="Contract_SignTo" xml:space="preserve"><value>Ký đến ngày</value></data>
+  <data name="Contract_Staff" xml:space="preserve"><value>Nhân viên phụ trách</value></data>
+  <data name="Contract_StaffUnset" xml:space="preserve"><value>Chọn nhân viên</value></data>
+  <data name="Contract_Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Contract_Status_Active" xml:space="preserve"><value>Đang hiệu lực</value></data>
+  <data name="Contract_Status_AwaitingPayment" xml:space="preserve"><value>Chờ thanh toán</value></data>
+  <data name="Contract_Status_Cancelled" xml:space="preserve"><value>Đã huỷ</value></data>
+  <data name="Contract_Status_Draft" xml:space="preserve"><value>Bản nháp</value></data>
+  <data name="Contract_Status_Expired" xml:space="preserve"><value>Hết hạn</value></data>
+  <data name="Contract_Status_PaymentSubmitted" xml:space="preserve"><value>Chờ xác nhận thanh toán</value></data>
+  <data name="Contract_Status_Rejected" xml:space="preserve"><value>Khách từ chối</value></data>
+  <data name="Contract_Status_Sent" xml:space="preserve"><value>Đã gửi khách</value></data>
+  <data name="Contract_SubTotal" xml:space="preserve"><value>Tạm tính (chưa thuế)</value></data>
+  <data name="Contract_TaxAmount" xml:space="preserve"><value>Thuế VAT</value></data>
+  <data name="Contract_TaxRate" xml:space="preserve"><value>Thuế suất</value></data>
+  <data name="Contract_TotalValue" xml:space="preserve"><value>Tổng tiền</value></data>
+  <data name="Contract_Type" xml:space="preserve"><value>Loại</value></data>
+  <data name="Contract_UnitPrice" xml:space="preserve"><value>Đơn giá</value></data>
+  <data name="Contract_Value" xml:space="preserve"><value>Giá trị</value></data>
+  <data name="Customer_Active" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Customer_Add" xml:space="preserve"><value>Thêm khách hàng</value></data>
+  <data name="Customer_Address_DetailPlaceholder" xml:space="preserve"><value>Ví dụ: 12 Lê Lợi</value></data>
+  <data name="Customer_Address_LegacyHint" xml:space="preserve"><value>Địa chỉ cũ được giữ nguyên. Chỉ chọn tỉnh/thành phố và phường/xã khi bạn muốn cập nhật địa chỉ mới.</value></data>
+  <data name="Customer_Address_LoadError" xml:space="preserve"><value>Không tải được danh sách phường/xã. Vui lòng thử lại.</value></data>
+  <data name="Customer_Address_SelectProvince" xml:space="preserve"><value>-- Chọn tỉnh/thành phố --</value></data>
+  <data name="Customer_Address_SelectWard" xml:space="preserve"><value>-- Chọn phường/xã --</value></data>
+  <data name="Customer_AllOwners" xml:space="preserve"><value>Tất cả nhân viên</value></data>
+  <data name="Customer_AllTiers" xml:space="preserve"><value>Tất cả các hạng</value></data>
+  <data name="Customer_AverageSatisfaction" xml:space="preserve"><value>Điểm hài lòng trung bình</value></data>
+  <data name="Customer_BackToDetail" xml:space="preserve"><value>Chi tiết khách hàng</value></data>
+  <data name="Customer_BackToList" xml:space="preserve"><value>Danh sách khách hàng</value></data>
+  <data name="Customer_ContactRequiredHint" xml:space="preserve"><value>Nhập ít nhất một trong Email hoặc Số điện thoại</value></data>
+  <data name="Customer_ContractCount" xml:space="preserve"><value>Số hợp đồng</value></data>
+  <data name="Customer_Created" xml:space="preserve"><value>Đã thêm khách hàng mới.</value></data>
+  <data name="Customer_Deactivate" xml:space="preserve"><value>Ngừng hoạt động</value></data>
+  <data name="Customer_DeactivateBody" xml:space="preserve"><value>Khách hàng sẽ không còn trong danh sách mặc định. Dữ liệu vẫn được giữ và có thể kích hoạt lại.</value></data>
+  <data name="Customer_Deactivated" xml:space="preserve"><value>Đã ngừng hoạt động khách hàng.</value></data>
+  <data name="Customer_DeactivateTitle" xml:space="preserve"><value>Ngừng hoạt động khách hàng này?</value></data>
+  <data name="Customer_EditTitle" xml:space="preserve"><value>Sửa khách hàng</value></data>
+  <data name="Customer_Field_Address" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="Customer_Field_AddressDetail" xml:space="preserve"><value>Số nhà, tên đường</value></data>
+  <data name="Customer_Field_Contact" xml:space="preserve"><value>Liên hệ</value></data>
+  <data name="Customer_Field_CreatedDate" xml:space="preserve"><value>Ngày tạo</value></data>
+  <data name="Customer_Field_DateOfBirth" xml:space="preserve"><value>Ngày sinh</value></data>
+  <data name="Customer_Field_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Customer_Field_Gender" xml:space="preserve"><value>Giới tính</value></data>
+  <data name="Customer_Field_Name" xml:space="preserve"><value>Tên khách hàng</value></data>
+  <data name="Customer_Field_Owner" xml:space="preserve"><value>Nhân viên phụ trách</value></data>
+  <data name="Customer_Field_Phone" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="Customer_Field_Province" xml:space="preserve"><value>Tỉnh/Thành phố</value></data>
+  <data name="Customer_Field_Source" xml:space="preserve"><value>Nguồn khách hàng</value></data>
+  <data name="Customer_Field_Tier" xml:space="preserve"><value>Hạng khách hàng</value></data>
+  <data name="Customer_Field_TotalValue" xml:space="preserve"><value>Tổng giá trị hợp đồng</value></data>
+  <data name="Customer_Field_Type" xml:space="preserve"><value>Loại khách hàng</value></data>
+  <data name="Customer_Field_Ward" xml:space="preserve"><value>Phường/Xã</value></data>
+  <data name="Customer_Gender_Unset" xml:space="preserve"><value>Chưa xác định</value></data>
+  <data name="Customer_Inactive" xml:space="preserve"><value>Đã ngừng hoạt động</value></data>
+  <data name="Customer_IncludeInactive" xml:space="preserve"><value>Gồm khách hàng đã ngừng hoạt động</value></data>
+  <data name="Customer_NextAppointment" xml:space="preserve"><value>Lịch hẹn sắp tới</value></data>
+  <data name="Customer_NoAppointment" xml:space="preserve"><value>Không có lịch hẹn nào trong 7 ngày tới.</value></data>
+  <data name="Customer_NoContract" xml:space="preserve"><value>Khách hàng này chưa có hợp đồng nào.</value></data>
+  <data name="Customer_NoFeedback" xml:space="preserve"><value>Khách hàng này chưa có phản hồi nào.</value></data>
+  <data name="Customer_NoInteraction" xml:space="preserve"><value>Chưa ghi nhận tương tác nào.</value></data>
+  <data name="Customer_NoInvoice" xml:space="preserve"><value>Khách hàng này chưa có hóa đơn nào.</value></data>
+  <data name="Customer_NoMatch" xml:space="preserve"><value>Không tìm thấy khách hàng nào phù hợp</value></data>
+  <data name="Customer_NoMatchHint" xml:space="preserve"><value>Thử từ khoá khác, hoặc xoá bớt bộ lọc.</value></data>
+  <data name="Customer_NoneYet" xml:space="preserve"><value>Chưa có khách hàng nào</value></data>
+  <data name="Customer_NoneYetHint" xml:space="preserve"><value>Thêm khách hàng đầu tiên để bắt đầu.</value></data>
+  <data name="Customer_NoPage" xml:space="preserve"><value>Trang này không còn dữ liệu</value></data>
+  <data name="Customer_NoPageHint" xml:space="preserve"><value>Danh sách có thể đã thay đổi. Quay lại trang đầu để xem.</value></data>
+  <data name="Customer_NoScore" xml:space="preserve"><value>Chưa có đánh giá</value></data>
+  <data name="Customer_OnlyMine" xml:space="preserve"><value>Chỉ khách hàng của tôi</value></data>
+  <data name="Customer_OpenFeedback" xml:space="preserve"><value>Phản hồi chưa xử lý</value></data>
+  <data name="Customer_Owner_Unset" xml:space="preserve"><value>Chưa phân công</value></data>
+  <data name="Customer_Reactivate" xml:space="preserve"><value>Kích hoạt lại</value></data>
+  <data name="Customer_ReactivateBody" xml:space="preserve"><value>Khách hàng sẽ trở lại danh sách mặc định.</value></data>
+  <data name="Customer_Reactivated" xml:space="preserve"><value>Đã kích hoạt lại khách hàng.</value></data>
+  <data name="Customer_ReactivateTitle" xml:space="preserve"><value>Kích hoạt lại khách hàng này?</value></data>
+  <data name="Customer_SearchLabel" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="Customer_SearchPlaceholder" xml:space="preserve"><value>Tên, email hoặc số điện thoại</value></data>
+  <data name="Customer_TabContacts" xml:space="preserve"><value>Người đầu mối</value></data>
+  <data name="Customer_TabContracts" xml:space="preserve"><value>Hợp đồng</value></data>
+  <data name="Customer_TabFeedback" xml:space="preserve"><value>Phản hồi</value></data>
+  <data name="Customer_TabHistory" xml:space="preserve"><value>Lịch sử tương tác</value></data>
+  <data name="Customer_TabInvoices" xml:space="preserve"><value>Hóa đơn</value></data>
+  <data name="Customer_TabOverview" xml:space="preserve"><value>Tổng quan</value></data>
+  <data name="Customer_Tabs" xml:space="preserve"><value>Thông tin khách hàng</value></data>
+  <data name="Customer_Tier" xml:space="preserve"><value>Hạng khách hàng</value></data>
+  <data name="Customer_Updated" xml:space="preserve"><value>Đã lưu thay đổi.</value></data>
+  <data name="Customer_YearsOld" xml:space="preserve"><value>{0} tuổi</value></data>
+  <data name="CustomerType_Business" xml:space="preserve"><value>Doanh nghiệp</value></data>
+  <data name="CustomerType_Individual" xml:space="preserve"><value>Cá nhân</value></data>
   <data name="Dashboard_CareTitle" xml:space="preserve"><value>Lịch chăm sóc</value></data>
   <data name="Dashboard_DueDate" xml:space="preserve"><value>Hạn: {0}</value></data>
   <data name="Dashboard_ExpiringTitle" xml:space="preserve"><value>Hợp đồng sắp hết hạn</value></data>
   <data name="Dashboard_FeedbackTitle" xml:space="preserve"><value>Phản hồi cần xử lý</value></data>
+  <data name="Dashboard_FrameBody" xml:space="preserve"><value>Bố cục, kết nối cơ sở dữ liệu, móc ghi nhật ký và đăng nhập theo quyền đã hoạt động. Số liệu, biểu đồ và ba danh sách lấy từ sp_DashboardSummary và được làm ở module M05 cùng các trang báo cáo.</value></data>
+  <data name="Dashboard_FrameTitle" xml:space="preserve"><value>Khung ứng dụng đã sẵn sàng</value></data>
   <data name="Dashboard_Kpi_ActiveContracts" xml:space="preserve"><value>Hợp đồng đang hiệu lực</value></data>
   <data name="Dashboard_Kpi_ActiveContractsHint" xml:space="preserve"><value>Đang hiệu lực</value></data>
+  <data name="Dashboard_Kpi_AwaitingPayment" xml:space="preserve"><value>HĐ chờ thanh toán</value></data>
+  <data name="Dashboard_Kpi_AwaitingPaymentHint" xml:space="preserve"><value>Khách đã đồng ý, chờ chuyển khoản</value></data>
   <data name="Dashboard_Kpi_ExpiringContracts" xml:space="preserve"><value>Hợp đồng sắp hết hạn</value></data>
   <data name="Dashboard_Kpi_ExpiringContractsHint" xml:space="preserve"><value>Trong 30 ngày tới</value></data>
   <data name="Dashboard_Kpi_NewCustomers" xml:space="preserve"><value>Khách hàng mới</value></data>
   <data name="Dashboard_Kpi_NewCustomersHint" xml:space="preserve"><value>30 ngày qua</value></data>
   <data name="Dashboard_Kpi_OpenFeedback" xml:space="preserve"><value>Phản hồi đang mở</value></data>
+  <data name="Dashboard_Kpi_OpenRequests" xml:space="preserve"><value>Yêu cầu dịch vụ</value></data>
+  <data name="Dashboard_Kpi_OpenRequestsHint" xml:space="preserve"><value>Mới hoặc đang xử lý</value></data>
   <data name="Dashboard_Kpi_OverdueCount" xml:space="preserve"><value>{0} quá hạn</value></data>
+  <data name="Dashboard_Kpi_PendingConfirmation" xml:space="preserve"><value>HĐ chờ xác nhận</value></data>
+  <data name="Dashboard_Kpi_PendingConfirmationHint" xml:space="preserve"><value>Đã gửi khách, chờ khách đồng ý</value></data>
   <data name="Dashboard_Kpi_Revenue" xml:space="preserve"><value>Doanh thu năm nay</value></data>
   <data name="Dashboard_Kpi_RevenueHint" xml:space="preserve"><value>Hợp đồng đã ký trong năm</value></data>
+  <data name="Dashboard_Kpi_RevenueNote" xml:space="preserve"><value>Đã gồm thuế VAT</value></data>
+  <data name="Dashboard_Kpi_RevenueSplit" xml:space="preserve"><value>Tạm tính {0} · Thuế {1}</value></data>
   <data name="Dashboard_Kpi_TotalCustomers" xml:space="preserve"><value>Tổng khách hàng</value></data>
   <data name="Dashboard_Kpi_TotalCustomersHint" xml:space="preserve"><value>Đang hoạt động</value></data>
   <data name="Dashboard_NoCare" xml:space="preserve"><value>Không có lịch chăm sóc nào.</value></data>
@@ -1308,13 +515,522 @@
   <data name="Dashboard_NoTopCustomers" xml:space="preserve"><value>Chưa có khách hàng nào.</value></data>
   <data name="Dashboard_Overdue" xml:space="preserve"><value>Quá hạn</value></data>
   <data name="Dashboard_RevenueChartAria" xml:space="preserve"><value>Doanh thu theo tháng năm {0}</value></data>
-  <data name="Chart_MoneyUnit" xml:space="preserve"><value>tr</value></data>
   <data name="Dashboard_RevenueSubtitle" xml:space="preserve"><value>Năm {0}</value></data>
   <data name="Dashboard_RevenueTitle" xml:space="preserve"><value>Doanh thu theo tháng</value></data>
+  <data name="Dashboard_SignedInAs" xml:space="preserve"><value>Đăng nhập với {0} · {1}</value></data>
   <data name="Dashboard_TopCustomers" xml:space="preserve"><value>Khách hàng hàng đầu</value></data>
   <data name="Dashboard_TopCustomersHint" xml:space="preserve"><value>Top {0} theo tổng giá trị hợp đồng</value></data>
   <data name="Dashboard_ViewYear" xml:space="preserve"><value>Xem năm</value></data>
   <data name="Dashboard_YearLabel" xml:space="preserve"><value>Năm</value></data>
+  <data name="Department_Add" xml:space="preserve"><value>Thêm phòng ban</value></data>
+  <data name="Department_Count" xml:space="preserve"><value>{0} phòng ban</value></data>
+  <data name="Department_Created" xml:space="preserve"><value>Đã thêm phòng ban.</value></data>
+  <data name="Department_Headcount" xml:space="preserve"><value>{0} nhân viên</value></data>
+  <data name="Department_Name" xml:space="preserve"><value>Tên phòng ban</value></data>
+  <data name="Department_NamePlaceholder" xml:space="preserve"><value>Ví dụ: Kinh doanh</value></data>
+  <data name="Department_NoneYetHint" xml:space="preserve"><value>Chưa có phòng ban nào. Hãy thêm phòng ban trước khi thêm nhân viên.</value></data>
+  <data name="Department_Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="Department_Renamed" xml:space="preserve"><value>Đã đổi tên phòng ban.</value></data>
+  <data name="Department_Title" xml:space="preserve"><value>Phòng ban</value></data>
+  <data name="Employee_Add" xml:space="preserve"><value>Thêm nhân viên</value></data>
+  <data name="Employee_AllDepartments" xml:space="preserve"><value>Tất cả phòng ban</value></data>
+  <data name="Employee_AllPositions" xml:space="preserve"><value>Tất cả chức danh</value></data>
+  <data name="Employee_BackToList" xml:space="preserve"><value>Quay lại danh sách nhân viên</value></data>
+  <data name="Employee_Contact" xml:space="preserve"><value>Liên hệ</value></data>
+  <data name="Employee_CreateAccount" xml:space="preserve"><value>Tạo tài khoản</value></data>
+  <data name="Employee_Created" xml:space="preserve"><value>Đã thêm nhân viên.</value></data>
+  <data name="Employee_Department" xml:space="preserve"><value>Phòng ban</value></data>
+  <data name="Employee_Department_Unset" xml:space="preserve"><value>— Chọn phòng ban —</value></data>
+  <data name="Employee_Edit" xml:space="preserve"><value>Sửa nhân viên</value></data>
+  <data name="Employee_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Employee_FullName" xml:space="preserve"><value>Họ và tên</value></data>
+  <data name="Employee_Gender" xml:space="preserve"><value>Giới tính</value></data>
+  <data name="Employee_Gender_Unset" xml:space="preserve"><value>— Chọn giới tính —</value></data>
+  <data name="Employee_HasAccount" xml:space="preserve"><value>Đã có tài khoản</value></data>
+  <data name="Employee_Phone" xml:space="preserve"><value>Điện thoại</value></data>
+  <data name="Employee_Position" xml:space="preserve"><value>Chức danh</value></data>
+  <data name="Employee_Position_Unset" xml:space="preserve"><value>— Chọn chức danh —</value></data>
+  <data name="Employee_PositionHint" xml:space="preserve"><value>Chức danh trong phòng ban, khác với vai trò đăng nhập của tài khoản.</value></data>
+  <data name="Employee_Saved" xml:space="preserve"><value>Đã lưu nhân viên.</value></data>
+  <data name="Employee_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên, email hoặc điện thoại</value></data>
+  <data name="Employee_Subtitle" xml:space="preserve"><value>Nhân viên và phòng ban của công ty</value></data>
+  <data name="EmployeeGender_Female" xml:space="preserve"><value>Nữ</value></data>
+  <data name="EmployeeGender_Male" xml:space="preserve"><value>Nam</value></data>
+  <data name="EmployeeGender_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Error_AccessDeniedBody" xml:space="preserve"><value>Vai trò {0} của bạn không được phép mở trang này. Nếu bạn cho rằng đây là nhầm lẫn, hãy đề nghị quản lý kiểm tra lại tài khoản.</value></data>
+  <data name="Error_AccessDeniedTitle" xml:space="preserve"><value>Không có quyền truy cập</value></data>
+  <data name="Error_AccountLocked" xml:space="preserve"><value>Tài khoản đã bị khoá. Vui lòng liên hệ quản trị viên.</value></data>
+  <data name="Error_AccountNotFound" xml:space="preserve"><value>Không tìm thấy tài khoản.</value></data>
+  <data name="Error_AccountRoleInvalid" xml:space="preserve"><value>Vai trò không hợp lệ.</value></data>
+  <data name="Error_BankAccountInactive" xml:space="preserve"><value>Tài khoản ngân hàng đang bị khoá.</value></data>
+  <data name="Error_BankAccountNotFound" xml:space="preserve"><value>Không tìm thấy tài khoản ngân hàng.</value></data>
+  <data name="Error_BankAccountNumberInvalid" xml:space="preserve"><value>Số tài khoản không hợp lệ.</value></data>
+  <data name="Error_BankDefaultInUse" xml:space="preserve"><value>Không thể khoá tài khoản mặc định; hãy đặt tài khoản khác làm mặc định trước.</value></data>
+  <data name="Error_BankNotFound" xml:space="preserve"><value>Ngân hàng không tồn tại.</value></data>
+  <data name="Error_Body" xml:space="preserve"><value>Thao tác không thực hiện được, dữ liệu chưa được lưu. Vui lòng thử lại và báo cho quản trị viên nếu tình trạng này lặp lại.</value></data>
+  <data name="Error_BusinessCustomerNoGender" xml:space="preserve"><value>Khách hàng doanh nghiệp không có giới tính và ngày sinh.</value></data>
+  <data name="Error_CareTaskDuplicate" xml:space="preserve"><value>Đã có việc chăm sóc cùng loại cho khách trong ngày này.</value></data>
+  <data name="Error_CareTaskNotFound" xml:space="preserve"><value>Không tìm thấy việc chăm sóc.</value></data>
+  <data name="Error_CareTaskNotPlanned" xml:space="preserve"><value>Chỉ việc đang lên lịch mới hoàn tất, dời hay huỷ được.</value></data>
+  <data name="Error_CareTaskShapeInvalid" xml:space="preserve"><value>Dữ liệu việc chăm sóc không hợp lệ.</value></data>
+  <data name="Error_CareTypeInUse" xml:space="preserve"><value>Loại chăm sóc không tồn tại hoặc đang được sử dụng.</value></data>
+  <data name="Error_CareTypeInvalid" xml:space="preserve"><value>Loại chăm sóc không hợp lệ hoặc đã bị khoá.</value></data>
+  <data name="Error_CareTypeNameTaken" xml:space="preserve"><value>Tên loại chăm sóc này đã tồn tại.</value></data>
+  <data name="Error_CareTypeNotFound" xml:space="preserve"><value>Loại chăm sóc không tồn tại hoặc đã bị khoá.</value></data>
+  <data name="Error_ChatAlreadyOpen" xml:space="preserve"><value>Khách hàng đang có hội thoại mở.</value></data>
+  <data name="Error_ChatBodyInvalid" xml:space="preserve"><value>Vui lòng nhập nội dung tin nhắn, tối đa 2000 ký tự.</value></data>
+  <data name="Error_ChatConversationClosed" xml:space="preserve"><value>Hội thoại đã đóng, không gửi thêm tin nhắn được.</value></data>
+  <data name="Error_ChatConversationNotFound" xml:space="preserve"><value>Không tìm thấy hội thoại.</value></data>
+  <data name="Error_ChatNotAssignee" xml:space="preserve"><value>Bạn không phải người phụ trách hội thoại này.</value></data>
+  <data name="Error_ChatWrongCustomer" xml:space="preserve"><value>Khách hàng không thuộc hội thoại này.</value></data>
+  <data name="Error_CompanyBankMissing" xml:space="preserve"><value>Chưa cấu hình tài khoản ngân hàng của công ty.</value></data>
+  <data name="Error_ContactDirectionInvalid" xml:space="preserve"><value>Chiều liên hệ không hợp lệ.</value></data>
+  <data name="Error_ContactPersonInvalid" xml:space="preserve"><value>Thông tin người đầu mối không hợp lệ.</value></data>
+  <data name="Error_ContactPersonNotFound" xml:space="preserve"><value>Không tìm thấy người đầu mối.</value></data>
+  <data name="Error_ContractDetailInvalid" xml:space="preserve"><value>Dữ liệu chi tiết hợp đồng không hợp lệ.</value></data>
+  <data name="Error_ContractHasNoLines" xml:space="preserve"><value>Hợp đồng phải có ít nhất một dòng chi tiết.</value></data>
+  <data name="Error_ContractNotFound" xml:space="preserve"><value>Không tìm thấy hợp đồng.</value></data>
+  <data name="Error_ContractStatusForbids" xml:space="preserve"><value>Trạng thái hợp đồng không cho phép thao tác này.</value></data>
+  <data name="Error_CurrentPasswordWrong" xml:space="preserve"><value>Mật khẩu hiện tại không đúng.</value></data>
+  <data name="Error_CustomerAccountExists" xml:space="preserve"><value>Tên đăng nhập hoặc email đã được sử dụng.</value></data>
+  <data name="Error_CustomerAccountNotApproved" xml:space="preserve"><value>Tài khoản chưa được duyệt. Vui lòng liên hệ công ty để được kích hoạt.</value></data>
+  <data name="Error_CustomerBirthDateInvalid" xml:space="preserve"><value>Ngày sinh phải trước ngày hôm nay.</value></data>
+  <data name="Error_CustomerEmailInvalid" xml:space="preserve"><value>Email không hợp lệ.</value></data>
+  <data name="Error_CustomerEmailTaken" xml:space="preserve"><value>Email này đã thuộc về khách hàng của công ty. Vui lòng liên hệ công ty để được cấp tài khoản.</value></data>
+  <data name="Error_CustomerHasContracts" xml:space="preserve"><value>Khách hàng còn hợp đồng nên không thể xoá.</value></data>
+  <data name="Error_CustomerNeedsContact" xml:space="preserve"><value>Nhập ít nhất email hoặc số điện thoại.</value></data>
+  <data name="Error_CustomerNotActive" xml:space="preserve"><value>Khách hàng không tồn tại hoặc đã ngừng hoạt động.</value></data>
+  <data name="Error_CustomerNotFound" xml:space="preserve"><value>Không tìm thấy khách hàng này.</value></data>
+  <data name="Error_CustomerPhoneInvalid" xml:space="preserve"><value>Số điện thoại phải gồm 9-11 chữ số.</value></data>
+  <data name="Error_CustomerProvinceInvalid" xml:space="preserve"><value>Tỉnh/thành phố không hợp lệ.</value></data>
+  <data name="Error_CustomerWardInvalid" xml:space="preserve"><value>Phường/xã không thuộc tỉnh/thành phố đã chọn.</value></data>
+  <data name="Error_DatabaseRule" xml:space="preserve"><value>Dữ liệu không thoả một ràng buộc của cơ sở dữ liệu.</value></data>
+  <data name="Error_DateInPast" xml:space="preserve"><value>Ngày hẹn không được ở quá khứ.</value></data>
+  <data name="Error_DateInvalid" xml:space="preserve"><value>Ngày không hợp lệ.</value></data>
+  <data name="Error_DepartmentHasManager" xml:space="preserve"><value>Phòng ban này đã có trưởng phòng.</value></data>
+  <data name="Error_DepartmentNameTaken" xml:space="preserve"><value>Tên phòng ban này đã có.</value></data>
+  <data name="Error_DepartmentNotFound" xml:space="preserve"><value>Không tìm thấy phòng ban.</value></data>
+  <data name="Error_DuplicateData" xml:space="preserve"><value>Dữ liệu bị trùng (email, số điện thoại, tên...).</value></data>
+  <data name="Error_EmployeeEmailInvalid" xml:space="preserve"><value>Email không hợp lệ.</value></data>
+  <data name="Error_EmployeeEmailTaken" xml:space="preserve"><value>Email này đã được dùng cho nhân viên khác.</value></data>
+  <data name="Error_EmployeeGenderInvalid" xml:space="preserve"><value>Giới tính không hợp lệ.</value></data>
+  <data name="Error_EmployeeHasAccount" xml:space="preserve"><value>Nhân viên này đã có tài khoản.</value></data>
+  <data name="Error_EmployeeInvalid" xml:space="preserve"><value>Nhân viên không hợp lệ.</value></data>
+  <data name="Error_EmployeeNotFound" xml:space="preserve"><value>Không tìm thấy nhân viên.</value></data>
+  <data name="Error_EmployeePhoneInvalid" xml:space="preserve"><value>Số điện thoại phải gồm 9 đến 11 chữ số.</value></data>
+  <data name="Error_EmployeePhoneTaken" xml:space="preserve"><value>Số điện thoại này đã được dùng cho nhân viên khác.</value></data>
+  <data name="Error_EmployeePositionInvalid" xml:space="preserve"><value>Chức danh không hợp lệ.</value></data>
+  <data name="Error_FeedbackDueDateInvalid" xml:space="preserve"><value>Hạn xử lý không được trước ngày tạo phản hồi.</value></data>
+  <data name="Error_FeedbackNeedsAssignee" xml:space="preserve"><value>Hãy phân công nhân viên trước khi chuyển phản hồi sang trạng thái đang xử lý.</value></data>
+  <data name="Error_FeedbackNotFound" xml:space="preserve"><value>Không tìm thấy phản hồi.</value></data>
+  <data name="Error_FeedbackStatusInvalid" xml:space="preserve"><value>Trạng thái phản hồi không hợp lệ.</value></data>
+  <data name="Error_InvalidCredentials" xml:space="preserve"><value>Sai tên đăng nhập hoặc mật khẩu.</value></data>
+  <data name="Error_InvoiceAlreadyOpen" xml:space="preserve"><value>Hợp đồng đã có một hóa đơn đang mở.</value></data>
+  <data name="Error_InvoiceNotFound" xml:space="preserve"><value>Không tìm thấy hóa đơn.</value></data>
+  <data name="Error_LastManager" xml:space="preserve"><value>Đây là quản trị viên đang hoạt động cuối cùng, không thể khoá hoặc hạ quyền.</value></data>
+  <data name="Error_LinkWrongCustomer" xml:space="preserve"><value>Hợp đồng hoặc phản hồi không thuộc khách này.</value></data>
+  <data name="Error_NextAppointmentBeforeCare" xml:space="preserve"><value>Ngày hẹn kế tiếp không được trước ngày chăm sóc.</value></data>
+  <data name="Error_NotOwner" xml:space="preserve"><value>Bạn không có quyền truy cập dữ liệu này.</value></data>
+  <data name="Error_PasswordMismatch" xml:space="preserve"><value>Mật khẩu nhập lại không khớp.</value></data>
+  <data name="Error_PasswordSameAsOld" xml:space="preserve"><value>Mật khẩu mới phải khác mật khẩu hiện tại.</value></data>
+  <data name="Error_PasswordTooShort" xml:space="preserve"><value>Mật khẩu phải từ 8 đến 100 ký tự.</value></data>
+  <data name="Error_PaymentAmountInvalid" xml:space="preserve"><value>Số tiền thanh toán không hợp lệ.</value></data>
+  <data name="Error_PaymentNotFound" xml:space="preserve"><value>Không tìm thấy thanh toán.</value></data>
+  <data name="Error_PaymentNotPending" xml:space="preserve"><value>Thanh toán này không ở trạng thái chờ xác nhận.</value></data>
+  <data name="Error_PortalFeedbackLinkInvalid" xml:space="preserve"><value>Yêu cầu dịch vụ được chọn không thuộc về bạn.</value></data>
+  <data name="Error_PortalRequestNotFound" xml:space="preserve"><value>Không tìm thấy yêu cầu dịch vụ.</value></data>
+  <data name="Error_PortalRequestState" xml:space="preserve"><value>Chỉ có thể hủy yêu cầu đang ở trạng thái Mới.</value></data>
+  <data name="Error_ProductDuplicated" xml:space="preserve"><value>Sản phẩm bị lặp trong cùng một hợp đồng.</value></data>
+  <data name="Error_ProductInUse" xml:space="preserve"><value>Sản phẩm đã có trong hợp đồng nên không thể xoá.</value></data>
+  <data name="Error_ProductNameTaken" xml:space="preserve"><value>Tên sản phẩm này đã có.</value></data>
+  <data name="Error_ProductNotFound" xml:space="preserve"><value>Không tìm thấy sản phẩm.</value></data>
+  <data name="Error_ProductPriceInvalid" xml:space="preserve"><value>Đơn giá không hợp lệ.</value></data>
+  <data name="Error_ProductTypeInvalid" xml:space="preserve"><value>Loại sản phẩm không hợp lệ.</value></data>
+  <data name="Error_QuantityInvalid" xml:space="preserve"><value>Số lượng không hợp lệ.</value></data>
+  <data name="Error_ReasonRequired" xml:space="preserve"><value>Vui lòng nhập lý do.</value></data>
+  <data name="Error_RecordReferenced" xml:space="preserve"><value>Bản ghi này vẫn đang được tham chiếu ở nơi khác.</value></data>
+  <data name="Error_Reference" xml:space="preserve"><value>Mã tham chiếu</value></data>
+  <data name="Error_Required" xml:space="preserve"><value>Vui lòng nhập thông tin này.</value></data>
+  <data name="Error_SelfLockout" xml:space="preserve"><value>Bạn không thể tự khoá hoặc tự đổi vai trò của tài khoản đang đăng nhập.</value></data>
+  <data name="Error_ServiceRequestNotFound" xml:space="preserve"><value>Không tìm thấy yêu cầu dịch vụ.</value></data>
+  <data name="Error_ServiceRequestStatusInvalid" xml:space="preserve"><value>Trạng thái yêu cầu dịch vụ không hợp lệ.</value></data>
+  <data name="Error_ServiceTypeInUse" xml:space="preserve"><value>Loại yêu cầu dịch vụ không tồn tại hoặc đang được sử dụng.</value></data>
+  <data name="Error_SettingAlreadyExists" xml:space="preserve"><value>Cài đặt này đã tồn tại.</value></data>
+  <data name="Error_SettingValueInvalid" xml:space="preserve"><value>Giá trị không hợp lệ cho cài đặt này.</value></data>
+  <data name="Error_SurveyExists" xml:space="preserve"><value>Khảo sát cho việc này đã được trả lời.</value></data>
+  <data name="Error_SurveyScoreInvalid" xml:space="preserve"><value>Điểm khảo sát không hợp lệ.</value></data>
+  <data name="Error_SurveyScoreOnly" xml:space="preserve"><value>Điểm hài lòng 1-5 chỉ dùng cho loại chăm sóc Khảo sát.</value></data>
+  <data name="Error_SurveySourceInvalid" xml:space="preserve"><value>Chỉ việc chăm sóc loại khảo sát mới được mời trả lời.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Đã xảy ra lỗi</value></data>
+  <data name="Error_TooLong" xml:space="preserve"><value>Nội dung quá dài.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Đã xảy ra lỗi, thao tác chưa hoàn tất.</value></data>
+  <data name="Error_UnknownSetting" xml:space="preserve"><value>Cài đặt không tồn tại.</value></data>
+  <data name="Error_UsernameInvalid" xml:space="preserve"><value>Tên đăng nhập chỉ gồm chữ, số và các dấu . _ -</value></data>
+  <data name="Error_UsernameTaken" xml:space="preserve"><value>Tên đăng nhập này đã có người dùng.</value></data>
+  <data name="Error_ValidationFailed" xml:space="preserve"><value>Dữ liệu nhập chưa hợp lệ, vui lòng kiểm tra lại.</value></data>
+  <data name="Feedback_Add" xml:space="preserve"><value>Thêm phản hồi</value></data>
+  <data name="Feedback_AddNote" xml:space="preserve"><value>Thêm ghi chú</value></data>
+  <data name="Feedback_AllPriorities" xml:space="preserve"><value>Tất cả ưu tiên</value></data>
+  <data name="Feedback_AllTypes" xml:space="preserve"><value>Tất cả loại</value></data>
+  <data name="Feedback_Assign" xml:space="preserve"><value>Gán xử lý</value></data>
+  <data name="Feedback_Assigned" xml:space="preserve"><value>Đã gán phản hồi.</value></data>
+  <data name="Feedback_AssignedTo" xml:space="preserve"><value>Người xử lý</value></data>
+  <data name="Feedback_AssignHint" xml:space="preserve"><value>Chọn nhân viên sẽ tiếp nhận phản hồi này.</value></data>
+  <data name="Feedback_AssignTitle" xml:space="preserve"><value>Gán nhân viên xử lý</value></data>
+  <data name="Feedback_Back" xml:space="preserve"><value>Quay lại danh sách phản hồi</value></data>
+  <data name="Feedback_ChangedBy" xml:space="preserve"><value>Thay đổi bởi {0}</value></data>
+  <data name="Feedback_Channel" xml:space="preserve"><value>Kênh tiếp nhận</value></data>
+  <data name="Feedback_Channel_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Feedback_Channel_InPerson" xml:space="preserve"><value>Gặp trực tiếp</value></data>
+  <data name="Feedback_Channel_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Feedback_Channel_Phone" xml:space="preserve"><value>Điện thoại</value></data>
+  <data name="Feedback_Channel_Portal" xml:space="preserve"><value>Cổng khách hàng</value></data>
+  <data name="Feedback_Channel_Survey" xml:space="preserve"><value>Khảo sát</value></data>
+  <data name="Feedback_Channel_Zalo" xml:space="preserve"><value>Zalo</value></data>
+  <data name="Feedback_ChooseAssignee" xml:space="preserve"><value>Chọn nhân viên</value></data>
+  <data name="Feedback_ChooseCustomer" xml:space="preserve"><value>Chọn khách hàng</value></data>
+  <data name="Feedback_ChooseType" xml:space="preserve"><value>Chọn loại phản hồi</value></data>
+  <data name="Feedback_Content" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="Feedback_CountInProgress" xml:space="preserve"><value>Đang xử lý</value></data>
+  <data name="Feedback_CountNew" xml:space="preserve"><value>Mới</value></data>
+  <data name="Feedback_CountOverdue" xml:space="preserve"><value>Quá hạn</value></data>
+  <data name="Feedback_Created" xml:space="preserve"><value>Đã ghi nhận phản hồi.</value></data>
+  <data name="Feedback_CreatedTime" xml:space="preserve"><value>Thời điểm</value></data>
+  <data name="Feedback_DetailTitle" xml:space="preserve"><value>Phản hồi #{0}</value></data>
+  <data name="Feedback_DueDate" xml:space="preserve"><value>Hạn xử lý</value></data>
+  <data name="Feedback_DueDateHint" xml:space="preserve"><value>Không trước ngày tạo phản hồi.</value></data>
+  <data name="Feedback_Escalation" xml:space="preserve"><value>Mức leo thang</value></data>
+  <data name="Feedback_EscalationLevel" xml:space="preserve"><value>Cấp {0}</value></data>
+  <data name="Feedback_EscalationNone" xml:space="preserve"><value>Chưa leo thang</value></data>
+  <data name="Feedback_FirstResponse" xml:space="preserve"><value>Phản hồi đầu tiên</value></data>
+  <data name="Feedback_FirstResponseDue" xml:space="preserve"><value>Hạn phản hồi {0}</value></data>
+  <data name="Feedback_GeneralInfo" xml:space="preserve"><value>Thông tin phản hồi</value></data>
+  <data name="Feedback_HistoryAssignee" xml:space="preserve"><value>Người xử lý: {0} → {1}</value></data>
+  <data name="Feedback_HistoryCreated" xml:space="preserve"><value>Tạo mới ({0})</value></data>
+  <data name="Feedback_HistoryStatus" xml:space="preserve"><value>Trạng thái: {0} → {1}</value></data>
+  <data name="Feedback_HoursLate" xml:space="preserve"><value>Trễ {0} giờ</value></data>
+  <data name="Feedback_HoursLeft" xml:space="preserve"><value>Còn {0} giờ</value></data>
+  <data name="Feedback_NeedsAssigneeHint" xml:space="preserve"><value>Phải gán nhân viên trước khi chuyển sang trạng thái khác Mới.</value></data>
+  <data name="Feedback_NoFirstResponse" xml:space="preserve"><value>Chưa phản hồi</value></data>
+  <data name="Feedback_NoHistory" xml:space="preserve"><value>Chưa có thay đổi nào.</value></data>
+  <data name="Feedback_NoMatch" xml:space="preserve"><value>Không tìm thấy phản hồi nào</value></data>
+  <data name="Feedback_NoMatchHint" xml:space="preserve"><value>Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</value></data>
+  <data name="Feedback_NoneYet" xml:space="preserve"><value>Chưa có phản hồi nào</value></data>
+  <data name="Feedback_NoneYetHint" xml:space="preserve"><value>Ghi nhận phản hồi đầu tiên để bắt đầu theo dõi.</value></data>
+  <data name="Feedback_NoPage" xml:space="preserve"><value>Trang này không có phản hồi nào</value></data>
+  <data name="Feedback_NoPageHint" xml:space="preserve"><value>Các phản hồi vẫn còn ở trang trước.</value></data>
+  <data name="Feedback_Note" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="Feedback_NoteAdded" xml:space="preserve"><value>Đã thêm ghi chú.</value></data>
+  <data name="Feedback_NoteAppendHint" xml:space="preserve"><value>Ghi chú mới được nối vào ghi chú cũ, tối đa 500 ký tự.</value></data>
+  <data name="Feedback_NoteOptional" xml:space="preserve"><value>Ghi chú (không bắt buộc)</value></data>
+  <data name="Feedback_Open" xml:space="preserve"><value>Chưa xử lý</value></data>
+  <data name="Feedback_OverdueOnly" xml:space="preserve"><value>Chỉ quá hạn</value></data>
+  <data name="Feedback_Priority" xml:space="preserve"><value>Ưu tiên</value></data>
+  <data name="Feedback_Reassign" xml:space="preserve"><value>Đổi người xử lý</value></data>
+  <data name="Feedback_ResolvedDate" xml:space="preserve"><value>Ngày hoàn tất</value></data>
+  <data name="Feedback_SearchLabel" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Feedback_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên khách hàng</value></data>
+  <data name="Feedback_Sla" xml:space="preserve"><value>Thời hạn xử lý (SLA)</value></data>
+  <data name="Feedback_SlaClosed" xml:space="preserve"><value>Việc đã đóng nên không còn tính thời hạn.</value></data>
+  <data name="Feedback_Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Feedback_StatusTitle" xml:space="preserve"><value>Cập nhật trạng thái</value></data>
+  <data name="Feedback_StatusUpdated" xml:space="preserve"><value>Đã cập nhật trạng thái phản hồi.</value></data>
+  <data name="Feedback_Subtitle" xml:space="preserve"><value>Tiếp nhận, phân công và xử lý phản hồi của khách hàng.</value></data>
+  <data name="Feedback_Type" xml:space="preserve"><value>Loại</value></data>
+  <data name="Feedback_Unassigned" xml:space="preserve"><value>Chưa phân công</value></data>
+  <data name="Feedback_UpdateStatus" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="FeedbackStatus_Closed" xml:space="preserve"><value>Đã đóng</value></data>
+  <data name="FeedbackStatus_InProgress" xml:space="preserve"><value>Đang xử lý</value></data>
+  <data name="FeedbackStatus_New" xml:space="preserve"><value>Mới</value></data>
+  <data name="FeedbackStatus_Resolved" xml:space="preserve"><value>Đã xử lý</value></data>
+  <data name="FeedbackType_Complaint" xml:space="preserve"><value>Khiếu nại</value></data>
+  <data name="FeedbackType_Compliment" xml:space="preserve"><value>Khen ngợi</value></data>
+  <data name="FeedbackType_GeneralFeedback" xml:space="preserve"><value>Phản hồi chung</value></data>
+  <data name="FeedbackType_Suggestion" xml:space="preserve"><value>Đề xuất</value></data>
+  <data name="Gender_Female" xml:space="preserve"><value>Nữ</value></data>
+  <data name="Gender_Male" xml:space="preserve"><value>Nam</value></data>
+  <data name="Gender_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="History_Result" xml:space="preserve"><value>Kết quả</value></data>
+  <data name="HistoryCategory_Care" xml:space="preserve"><value>Chăm sóc</value></data>
+  <data name="HistoryCategory_Contact" xml:space="preserve"><value>Liên hệ</value></data>
+  <data name="HistoryCategory_Feedback" xml:space="preserve"><value>Phản hồi</value></data>
+  <data name="Inbox_ColAssignee" xml:space="preserve"><value>Người phụ trách</value></data>
+  <data name="Inbox_ColLastMessage" xml:space="preserve"><value>Tin nhắn cuối</value></data>
+  <data name="Inbox_ColWaiting" xml:space="preserve"><value>Chờ phản hồi</value></data>
+  <data name="Inbox_NewWaiting" xml:space="preserve"><value>Có hội thoại mới đang chờ trả lời.</value></data>
+  <data name="Inbox_NoMatch" xml:space="preserve"><value>Không tìm thấy hội thoại nào</value></data>
+  <data name="Inbox_NoMatchHint" xml:space="preserve"><value>Thử tên khách hàng khác hoặc xoá bộ lọc.</value></data>
+  <data name="Inbox_Open" xml:space="preserve"><value>Mở</value></data>
+  <data name="Inbox_SearchLabel" xml:space="preserve"><value>Tìm khách hàng</value></data>
+  <data name="Inbox_SearchPlaceholder" xml:space="preserve"><value>Tên khách hàng hoặc số điện thoại</value></data>
+  <data name="Inbox_Start" xml:space="preserve"><value>Bắt đầu trò chuyện</value></data>
+  <data name="Inbox_StartBody" xml:space="preserve"><value>Nội dung tin nhắn</value></data>
+  <data name="Inbox_StartCustomer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Inbox_StartCustomerPlaceholder" xml:space="preserve"><value>Gõ tên khách hàng để tìm</value></data>
+  <data name="Inbox_StartHint" xml:space="preserve"><value>Dùng khi cần chủ động hỏi thăm. Khách đang có hội thoại mở sẽ không nhận thêm hội thoại mới.</value></data>
+  <data name="Inbox_StartTitle" xml:space="preserve"><value>Bắt đầu trò chuyện với khách</value></data>
+  <data name="Inbox_Subtitle" xml:space="preserve"><value>Tin nhắn của khách hàng. Ai trả lời trước thì nhận hội thoại; quá hạn phản hồi sẽ được leo thang cho quản lý.</value></data>
+  <data name="Inbox_Tab_Mine" xml:space="preserve"><value>Của tôi</value></data>
+  <data name="Inbox_Tab_Waiting" xml:space="preserve"><value>Chờ trả lời</value></data>
+  <data name="Invoice_AccountHolder" xml:space="preserve"><value>Chủ tài khoản</value></data>
+  <data name="Invoice_AccountNumber" xml:space="preserve"><value>Số tài khoản</value></data>
+  <data name="Invoice_Amount" xml:space="preserve"><value>Số tiền</value></data>
+  <data name="Invoice_BackToContract" xml:space="preserve"><value>Quay lại hợp đồng</value></data>
+  <data name="Invoice_Bank" xml:space="preserve"><value>Ngân hàng</value></data>
+  <data name="Invoice_Content" xml:space="preserve"><value>Nội dung chuyển khoản</value></data>
+  <data name="Invoice_DecisionBody" xml:space="preserve"><value>Kiểm tra minh chứng chuyển khoản rồi xác nhận hoặc từ chối.</value></data>
+  <data name="Invoice_DecisionTitle" xml:space="preserve"><value>Duyệt thanh toán</value></data>
+  <data name="Invoice_NoBank" xml:space="preserve"><value>Chưa cấu hình tài khoản ngân hàng mặc định nên chưa tạo được mã QR. Vui lòng liên hệ quản trị viên.</value></data>
+  <data name="Invoice_NoProof" xml:space="preserve"><value>Chưa có tệp minh chứng.</value></data>
+  <data name="Invoice_Proof" xml:space="preserve"><value>Minh chứng thanh toán</value></data>
+  <data name="Invoice_ProofSubmitted" xml:space="preserve"><value>Gửi lúc</value></data>
+  <data name="Invoice_QrClosed" xml:space="preserve"><value>Hóa đơn đã đóng nên không còn mã QR.</value></data>
+  <data name="Invoice_QrHint" xml:space="preserve"><value>Quét mã bằng ứng dụng ngân hàng để điền sẵn thông tin. Giữ nguyên nội dung chuyển khoản để hệ thống đối chiếu.</value></data>
+  <data name="Invoice_Status" xml:space="preserve"><value>Trạng thái hoá đơn</value></data>
+  <data name="Invoice_Status_Issued" xml:space="preserve"><value>Đã phát hành</value></data>
+  <data name="Invoice_Status_Paid" xml:space="preserve"><value>Đã thanh toán</value></data>
+  <data name="Invoice_Status_Void" xml:space="preserve"><value>Đã huỷ</value></data>
+  <data name="Invoice_Summary" xml:space="preserve"><value>Thông tin hóa đơn</value></data>
+  <data name="Invoice_Title" xml:space="preserve"><value>Hóa đơn</value></data>
+  <data name="Invoice_TransferInfo" xml:space="preserve"><value>Thông tin chuyển khoản</value></data>
+  <data name="Invoice_ViewProof" xml:space="preserve"><value>Xem minh chứng</value></data>
+  <data name="Invoice_ViewQr" xml:space="preserve"><value>Xem hóa đơn &amp; mã QR</value></data>
+  <data name="Language_en" xml:space="preserve"><value>English</value></data>
+  <data name="Language_vi" xml:space="preserve"><value>Tiếng Việt</value></data>
+  <data name="List_NextPage" xml:space="preserve"><value>Trang sau</value></data>
+  <data name="List_NoMatch" xml:space="preserve"><value>Không tìm thấy kết quả nào</value></data>
+  <data name="List_NoMatchHint" xml:space="preserve"><value>Thử bỏ bớt bộ lọc hoặc đổi từ khoá.</value></data>
+  <data name="List_Pagination" xml:space="preserve"><value>Phân trang</value></data>
+  <data name="List_PastEnd" xml:space="preserve"><value>Trang này không còn dữ liệu</value></data>
+  <data name="List_PastEndHint" xml:space="preserve"><value>Các dòng vẫn còn, chỉ là trang bạn mở đã vượt quá số trang hiện có.</value></data>
+  <data name="List_PreviousPage" xml:space="preserve"><value>Trang trước</value></data>
+  <data name="List_RowsPerPage" xml:space="preserve"><value>Số dòng mỗi trang</value></data>
+  <data name="List_ShowingRange" xml:space="preserve"><value>Hiển thị {0}-{1} trong {2} kết quả</value></data>
+  <data name="Login_DemoAccounts" xml:space="preserve"><value>Tài khoản demo (mật khẩu 123456):</value></data>
+  <data name="Login_Password" xml:space="preserve"><value>Mật khẩu</value></data>
+  <data name="Login_ProjectNote" xml:space="preserve"><value>Đồ án môn Cơ sở dữ liệu</value></data>
+  <data name="Login_ShowPassword" xml:space="preserve"><value>Hiện mật khẩu</value></data>
+  <data name="Login_Subtitle" xml:space="preserve"><value>Dùng tài khoản nhân viên hoặc tài khoản khách hàng của bạn.</value></data>
+  <data name="Login_Tagline" xml:space="preserve"><value>Biết khách hàng cần gì, trước khi họ phải hỏi.</value></data>
+  <data name="Login_TaglineDetail" xml:space="preserve"><value>Hợp đồng sắp hết hạn, lịch chăm sóc và phản hồi đang chờ xử lý — tất cả trong một nơi.</value></data>
+  <data name="Login_Title" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Login_Username" xml:space="preserve"><value>Tên đăng nhập</value></data>
+  <data name="Nav_AdminAccounts" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="Nav_AdminAuditLogs" xml:space="preserve"><value>Nhật ký hệ thống</value></data>
+  <data name="Nav_AdminCareTypes" xml:space="preserve"><value>Loại chăm sóc</value></data>
+  <data name="Nav_AdminEmployees" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Nav_Administration" xml:space="preserve"><value>Quản trị</value></data>
+  <data name="Nav_AdminProducts" xml:space="preserve"><value>Sản phẩm</value></data>
+  <data name="Nav_Care" xml:space="preserve"><value>Chăm sóc</value></data>
+  <data name="Nav_ComingSoon" xml:space="preserve"><value>sẽ có ở module sau</value></data>
+  <data name="Nav_Contacts" xml:space="preserve"><value>Liên hệ</value></data>
+  <data name="Nav_Contracts" xml:space="preserve"><value>Hợp đồng</value></data>
+  <data name="Nav_Customers" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Tổng quan</value></data>
+  <data name="Nav_Feedback" xml:space="preserve"><value>Phản hồi</value></data>
+  <data name="Nav_Inbox" xml:space="preserve"><value>Hộp thư</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Hồ sơ cá nhân</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>Báo cáo</value></data>
+  <data name="Nav_ServiceRequests" xml:space="preserve"><value>Yêu cầu dịch vụ</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Password_Change" xml:space="preserve"><value>Đổi mật khẩu</value></data>
+  <data name="Password_Confirm" xml:space="preserve"><value>Nhập lại mật khẩu mới</value></data>
+  <data name="Password_Current" xml:space="preserve"><value>Mật khẩu hiện tại</value></data>
+  <data name="Password_LengthHint" xml:space="preserve"><value>Từ 8 đến 100 ký tự.</value></data>
+  <data name="Password_New" xml:space="preserve"><value>Mật khẩu mới</value></data>
+  <data name="Payment_AccountHolder" xml:space="preserve"><value>Chủ tài khoản</value></data>
+  <data name="Payment_AccountNumber" xml:space="preserve"><value>Số tài khoản</value></data>
+  <data name="Payment_Active" xml:space="preserve"><value>Đang dùng</value></data>
+  <data name="Payment_Add" xml:space="preserve"><value>Thêm tài khoản</value></data>
+  <data name="Payment_Bank" xml:space="preserve"><value>Ngân hàng</value></data>
+  <data name="Payment_Created" xml:space="preserve"><value>Đã thêm tài khoản.</value></data>
+  <data name="Payment_Default" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="Payment_DefaultSet" xml:space="preserve"><value>Đã đặt tài khoản mặc định.</value></data>
+  <data name="Payment_Edit" xml:space="preserve"><value>Sửa tài khoản</value></data>
+  <data name="Payment_Inactive" xml:space="preserve"><value>Đã khoá</value></data>
+  <data name="Payment_Lock" xml:space="preserve"><value>Khoá</value></data>
+  <data name="Payment_LockBody" xml:space="preserve"><value>Tài khoản bị khoá sẽ không được dùng cho hóa đơn mới.</value></data>
+  <data name="Payment_Locked" xml:space="preserve"><value>Đã khoá tài khoản.</value></data>
+  <data name="Payment_LockTitle" xml:space="preserve"><value>Khoá tài khoản</value></data>
+  <data name="Payment_NoAccounts" xml:space="preserve"><value>Chưa có tài khoản nào.</value></data>
+  <data name="Payment_NoAccountsHint" xml:space="preserve"><value>Thêm ít nhất một tài khoản và đặt làm mặc định để phát hành hóa đơn.</value></data>
+  <data name="Payment_NoDefaultWarning" xml:space="preserve"><value>Chưa có tài khoản mặc định đang hoạt động, hóa đơn sẽ không có mã QR cho tới khi bạn đặt một tài khoản làm mặc định.</value></data>
+  <data name="Payment_NotDefault" xml:space="preserve"><value>Thường</value></data>
+  <data name="Payment_SetAsDefault" xml:space="preserve"><value>Đặt làm tài khoản mặc định</value></data>
+  <data name="Payment_SetDefault" xml:space="preserve"><value>Đặt mặc định</value></data>
+  <data name="Payment_State" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Payment_Status_Confirmed" xml:space="preserve"><value>Đã xác nhận</value></data>
+  <data name="Payment_Status_Rejected" xml:space="preserve"><value>Bị từ chối</value></data>
+  <data name="Payment_Status_Submitted" xml:space="preserve"><value>Chờ xác nhận</value></data>
+  <data name="Payment_Subtitle" xml:space="preserve"><value>Ngân hàng và tài khoản công ty dùng để nhận chuyển khoản; hóa đơn in tài khoản mặc định đang hoạt động.</value></data>
+  <data name="Payment_Title" xml:space="preserve"><value>Tài khoản nhận thanh toán</value></data>
+  <data name="Payment_Unlock" xml:space="preserve"><value>Mở khoá</value></data>
+  <data name="Payment_UnlockBody" xml:space="preserve"><value>Bật lại tài khoản để dùng cho hóa đơn.</value></data>
+  <data name="Payment_Unlocked" xml:space="preserve"><value>Đã mở khoá tài khoản.</value></data>
+  <data name="Payment_UnlockTitle" xml:space="preserve"><value>Mở khoá tài khoản</value></data>
+  <data name="Payment_Updated" xml:space="preserve"><value>Đã cập nhật tài khoản.</value></data>
+  <data name="Portal_Accept" xml:space="preserve"><value>Đồng ý</value></data>
+  <data name="Portal_BackToContracts" xml:space="preserve"><value>Quay lại danh sách hợp đồng</value></data>
+  <data name="Portal_BackToFeedbacks" xml:space="preserve"><value>Quay lại danh sách phản hồi</value></data>
+  <data name="Portal_BackToRequests" xml:space="preserve"><value>Quay lại danh sách yêu cầu</value></data>
+  <data name="Portal_Bell_AwaitingPayment" xml:space="preserve"><value>HĐ chờ thanh toán</value></data>
+  <data name="Portal_Bell_Detail_AwaitingPayment" xml:space="preserve"><value>Chờ thanh toán {0}</value></data>
+  <data name="Portal_Bell_Detail_Due" xml:space="preserve"><value>Đến hạn {0}</value></data>
+  <data name="Portal_Bell_Detail_Pending" xml:space="preserve"><value>Chờ bạn xác nhận</value></data>
+  <data name="Portal_Bell_Detail_Reply" xml:space="preserve"><value>Yêu cầu đang {0}</value></data>
+  <data name="Portal_Bell_Detail_Survey" xml:space="preserve"><value>Chuyến chăm sóc ngày {0}</value></data>
+  <data name="Portal_Bell_InvoiceDue" xml:space="preserve"><value>Hóa đơn sắp đến hạn</value></data>
+  <data name="Portal_Bell_Item_Contract" xml:space="preserve"><value>Hợp đồng #{0}</value></data>
+  <data name="Portal_Bell_PendingConfirmation" xml:space="preserve"><value>HĐ chờ bạn xác nhận</value></data>
+  <data name="Portal_Bell_PendingSurveys" xml:space="preserve"><value>Khảo sát chờ trả lời</value></data>
+  <data name="Portal_Bell_RequestReplies" xml:space="preserve"><value>Phản hồi mới</value></data>
+  <data name="Portal_Care_Date" xml:space="preserve"><value>Ngày chăm sóc</value></data>
+  <data name="Portal_Care_NextAppointment" xml:space="preserve"><value>Lịch hẹn kế tiếp</value></data>
+  <data name="Portal_Care_NoNext" xml:space="preserve"><value>Chưa có lịch hẹn</value></data>
+  <data name="Portal_Care_Staff" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Portal_Care_Subtitle" xml:space="preserve"><value>Các lần chăm sóc bạn đã nhận và lịch hẹn kế tiếp.</value></data>
+  <data name="Portal_Care_Title" xml:space="preserve"><value>Chăm sóc của tôi</value></data>
+  <data name="Portal_Care_Type" xml:space="preserve"><value>Loại chăm sóc</value></data>
+  <data name="Portal_Chat_Empty" xml:space="preserve"><value>Chưa có tin nhắn nào</value></data>
+  <data name="Portal_Chat_EmptyHint" xml:space="preserve"><value>Hãy gửi câu hỏi đầu tiên, chúng tôi sẽ trả lời trong thời gian sớm nhất.</value></data>
+  <data name="Portal_Chat_NewMessage" xml:space="preserve"><value>Bạn có tin nhắn mới từ nhân viên.</value></data>
+  <data name="Portal_Chat_Placeholder" xml:space="preserve"><value>Nhập nội dung cần hỏi…</value></data>
+  <data name="Portal_Chat_ReplyLabel" xml:space="preserve"><value>Nội dung tin nhắn</value></data>
+  <data name="Portal_Chat_Send" xml:space="preserve"><value>Gửi</value></data>
+  <data name="Portal_Chat_Staff" xml:space="preserve"><value>Nhân viên phụ trách: {0}</value></data>
+  <data name="Portal_Chat_Subtitle" xml:space="preserve"><value>Nhắn cho chúng tôi và xem lại toàn bộ hội thoại trước đây.</value></data>
+  <data name="Portal_Chat_Team" xml:space="preserve"><value>Đội ngũ chăm sóc khách hàng sẽ phản hồi bạn sớm nhất.</value></data>
+  <data name="Portal_ContractsSubtitle" xml:space="preserve"><value>Các hợp đồng bạn đã ký với công ty.</value></data>
+  <data name="Portal_DecisionBody" xml:space="preserve"><value>Hãy đồng ý để tiếp tục thanh toán, hoặc từ chối kèm lý do nếu bạn không đồng ý với các điều khoản.</value></data>
+  <data name="Portal_DecisionTitle" xml:space="preserve"><value>Hợp đồng đang chờ bạn xác nhận</value></data>
+  <data name="Portal_Feedback_Created" xml:space="preserve"><value>Đã gửi phản hồi.</value></data>
+  <data name="Portal_Feedback_CreateHint" xml:space="preserve"><value>Cho chúng tôi biết góp ý, khiếu nại hoặc lời khen của bạn.</value></data>
+  <data name="Portal_Feedback_CreateTitle" xml:space="preserve"><value>Gửi phản hồi</value></data>
+  <data name="Portal_Feedback_New" xml:space="preserve"><value>Gửi phản hồi</value></data>
+  <data name="Portal_Feedback_NoRequest" xml:space="preserve"><value>Không gắn với yêu cầu nào</value></data>
+  <data name="Portal_Feedback_RelatedRequest" xml:space="preserve"><value>Yêu cầu dịch vụ liên quan</value></data>
+  <data name="Portal_Feedback_Send" xml:space="preserve"><value>Gửi phản hồi</value></data>
+  <data name="Portal_FeedbackCode" xml:space="preserve"><value>Mã phản hồi</value></data>
+  <data name="Portal_Feedbacks" xml:space="preserve"><value>Phản hồi của tôi</value></data>
+  <data name="Portal_FeedbacksSubtitle" xml:space="preserve"><value>Các phản hồi bạn đã gửi và tình trạng xử lý.</value></data>
+  <data name="Portal_Kpi_ActiveContracts" xml:space="preserve"><value>Hợp đồng đang hiệu lực</value></data>
+  <data name="Portal_Kpi_ActiveContractsHint" xml:space="preserve"><value>Còn trong thời hạn hôm nay</value></data>
+  <data name="Portal_Kpi_AwaitingPayment" xml:space="preserve"><value>Chờ thanh toán</value></data>
+  <data name="Portal_Kpi_AwaitingPaymentHint" xml:space="preserve"><value>Đã đồng ý, cần chuyển khoản</value></data>
+  <data name="Portal_Kpi_EffectiveValue" xml:space="preserve"><value>Giá trị hợp đồng đã ký</value></data>
+  <data name="Portal_Kpi_EffectiveValueHint" xml:space="preserve"><value>Đã gồm VAT</value></data>
+  <data name="Portal_Kpi_OpenFeedbacks" xml:space="preserve"><value>Phản hồi đang xử lý</value></data>
+  <data name="Portal_Kpi_OpenFeedbacksHint" xml:space="preserve"><value>Mới hoặc đang xử lý</value></data>
+  <data name="Portal_Kpi_OpenRequests" xml:space="preserve"><value>Yêu cầu đang xử lý</value></data>
+  <data name="Portal_Kpi_OpenRequestsHint" xml:space="preserve"><value>Mới hoặc đang xử lý</value></data>
+  <data name="Portal_Kpi_PendingConfirmation" xml:space="preserve"><value>Chờ bạn xác nhận</value></data>
+  <data name="Portal_Kpi_PendingConfirmationHint" xml:space="preserve"><value>Hợp đồng đã gửi, chờ bạn đồng ý</value></data>
+  <data name="Portal_LastLogin" xml:space="preserve"><value>Đăng nhập lần cuối</value></data>
+  <data name="Portal_MyContracts" xml:space="preserve"><value>Hợp đồng của tôi</value></data>
+  <data name="Portal_MyRequests" xml:space="preserve"><value>Yêu cầu dịch vụ của tôi</value></data>
+  <data name="Portal_Nav_Care" xml:space="preserve"><value>Chăm sóc</value></data>
+  <data name="Portal_Nav_Chat" xml:space="preserve"><value>Trò chuyện</value></data>
+  <data name="Portal_Nav_Contracts" xml:space="preserve"><value>Hợp đồng</value></data>
+  <data name="Portal_Nav_Dashboard" xml:space="preserve"><value>Tổng quan</value></data>
+  <data name="Portal_Nav_Feedbacks" xml:space="preserve"><value>Phản hồi</value></data>
+  <data name="Portal_Nav_Profile" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="Portal_Nav_Requests" xml:space="preserve"><value>Yêu cầu dịch vụ</value></data>
+  <data name="Portal_Nav_Surveys" xml:space="preserve"><value>Khảo sát</value></data>
+  <data name="Portal_NoCares" xml:space="preserve"><value>Bạn chưa có lần chăm sóc nào.</value></data>
+  <data name="Portal_NoContracts" xml:space="preserve"><value>Bạn chưa có hợp đồng nào.</value></data>
+  <data name="Portal_NoFeedbacks" xml:space="preserve"><value>Bạn chưa gửi phản hồi nào.</value></data>
+  <data name="Portal_NoRequests" xml:space="preserve"><value>Bạn chưa gửi yêu cầu dịch vụ nào.</value></data>
+  <data name="Portal_OpenRequests" xml:space="preserve"><value>Yêu cầu đang xử lý</value></data>
+  <data name="Portal_PaymentSubmitted" xml:space="preserve"><value>Minh chứng đã gửi, đang chờ công ty xác nhận.</value></data>
+  <data name="Portal_ProfileHint" xml:space="preserve"><value>Cần sửa thông tin? Liên hệ công ty để được cập nhật.</value></data>
+  <data name="Portal_ProfileSubtitle" xml:space="preserve"><value>Hồ sơ khách hàng và tài khoản đăng nhập của bạn.</value></data>
+  <data name="Portal_RecentContracts" xml:space="preserve"><value>Hợp đồng gần đây</value></data>
+  <data name="Portal_Reject" xml:space="preserve"><value>Từ chối</value></data>
+  <data name="Portal_RejectBody" xml:space="preserve"><value>Hợp đồng sẽ được đánh dấu từ chối và không thể tiếp tục. Vui lòng nêu lý do.</value></data>
+  <data name="Portal_RejectTitle" xml:space="preserve"><value>Từ chối hợp đồng?</value></data>
+  <data name="Portal_Reload" xml:space="preserve"><value>Tải lại trang</value></data>
+  <data name="Portal_Request_Cancel" xml:space="preserve"><value>Hủy yêu cầu</value></data>
+  <data name="Portal_Request_CancelBody" xml:space="preserve"><value>Yêu cầu đã hủy sẽ không được xử lý tiếp.</value></data>
+  <data name="Portal_Request_Cancelled" xml:space="preserve"><value>Đã hủy yêu cầu dịch vụ.</value></data>
+  <data name="Portal_Request_CancelTitle" xml:space="preserve"><value>Hủy yêu cầu này?</value></data>
+  <data name="Portal_Request_ChooseType" xml:space="preserve"><value>Chọn loại dịch vụ</value></data>
+  <data name="Portal_Request_Completed" xml:space="preserve"><value>Ngày hoàn thành</value></data>
+  <data name="Portal_Request_Created" xml:space="preserve"><value>Đã gửi yêu cầu dịch vụ.</value></data>
+  <data name="Portal_Request_CreateHint" xml:space="preserve"><value>Mô tả nhu cầu của bạn, công ty sẽ phản hồi trong thời gian sớm nhất.</value></data>
+  <data name="Portal_Request_CreateTitle" xml:space="preserve"><value>Gửi yêu cầu dịch vụ</value></data>
+  <data name="Portal_Request_DetailTitle" xml:space="preserve"><value>Yêu cầu #{0}</value></data>
+  <data name="Portal_Request_New" xml:space="preserve"><value>Gửi yêu cầu mới</value></data>
+  <data name="Portal_Request_NoContract" xml:space="preserve"><value>Không gắn với hợp đồng</value></data>
+  <data name="Portal_Request_NoResponse" xml:space="preserve"><value>Chưa có phản hồi.</value></data>
+  <data name="Portal_Request_Response" xml:space="preserve"><value>Phản hồi từ công ty</value></data>
+  <data name="Portal_Request_Send" xml:space="preserve"><value>Gửi yêu cầu</value></data>
+  <data name="Portal_Request_SentTime" xml:space="preserve"><value>Ngày gửi</value></data>
+  <data name="Portal_RequestCode" xml:space="preserve"><value>Mã yêu cầu</value></data>
+  <data name="Portal_RequestContent" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="Portal_RequestContract" xml:space="preserve"><value>Hợp đồng liên quan</value></data>
+  <data name="Portal_RequestsSubtitle" xml:space="preserve"><value>Các yêu cầu dịch vụ bạn đã gửi và tình trạng xử lý.</value></data>
+  <data name="Portal_RequestTitle" xml:space="preserve"><value>Tiêu đề</value></data>
+  <data name="Portal_RequestType" xml:space="preserve"><value>Loại dịch vụ</value></data>
+  <data name="Portal_RespondAccepted" xml:space="preserve"><value>Bạn đã đồng ý hợp đồng. Vui lòng chờ công ty gửi hóa đơn.</value></data>
+  <data name="Portal_RespondRejected" xml:space="preserve"><value>Bạn đã từ chối hợp đồng.</value></data>
+  <data name="Portal_SubmitPayment" xml:space="preserve"><value>Gửi minh chứng thanh toán</value></data>
+  <data name="Portal_Subtitle" xml:space="preserve"><value>Xin chào {0}. Đây là tổng quan hợp đồng và yêu cầu dịch vụ của bạn.</value></data>
+  <data name="Portal_Survey_Answer" xml:space="preserve"><value>Trả lời</value></data>
+  <data name="Portal_Survey_Answered" xml:space="preserve"><value>Đã trả lời</value></data>
+  <data name="Portal_Survey_AnsweredOn" xml:space="preserve"><value>Ngày trả lời</value></data>
+  <data name="Portal_Survey_AnswerTitle" xml:space="preserve"><value>Trả lời khảo sát</value></data>
+  <data name="Portal_Survey_Back" xml:space="preserve"><value>Về danh sách khảo sát</value></data>
+  <data name="Portal_Survey_By" xml:space="preserve"><value>thực hiện bởi {0}</value></data>
+  <data name="Portal_Survey_CommentHint" xml:space="preserve"><value>Chia sẻ thêm cảm nhận của bạn (không bắt buộc).</value></data>
+  <data name="Portal_Survey_CsatHint" xml:space="preserve"><value>Mức độ hài lòng chung, 1 là rất không hài lòng, 5 là rất hài lòng.</value></data>
+  <data name="Portal_Survey_NoAnswers" xml:space="preserve"><value>Bạn chưa trả lời khảo sát nào.</value></data>
+  <data name="Portal_Survey_NoPending" xml:space="preserve"><value>Không có khảo sát nào đang chờ.</value></data>
+  <data name="Portal_Survey_NpsHint" xml:space="preserve"><value>Bạn có sẵn lòng giới thiệu chúng tôi cho người khác? 0 là không, 10 là chắc chắn.</value></data>
+  <data name="Portal_Survey_Pending" xml:space="preserve"><value>Chờ trả lời</value></data>
+  <data name="Portal_Survey_Skip" xml:space="preserve"><value>Bỏ qua</value></data>
+  <data name="Portal_Survey_Submit" xml:space="preserve"><value>Gửi khảo sát</value></data>
+  <data name="Portal_Survey_Subtitle" xml:space="preserve"><value>Cho chúng tôi biết cảm nhận của bạn về những lần chăm sóc gần đây.</value></data>
+  <data name="Portal_Survey_Thanks" xml:space="preserve"><value>Cảm ơn bạn đã trả lời khảo sát.</value></data>
+  <data name="Portal_Survey_Title" xml:space="preserve"><value>Khảo sát của tôi</value></data>
+  <data name="Portal_Survey_VisitOn" xml:space="preserve"><value>Chuyến chăm sóc ngày {0}</value></data>
+  <data name="Portal_Title" xml:space="preserve"><value>Cổng khách hàng</value></data>
+  <data name="Portal_Todo_Title" xml:space="preserve"><value>Việc cần làm</value></data>
+  <data name="Portal_UploadProof" xml:space="preserve"><value>Tải lên minh chứng thanh toán</value></data>
+  <data name="Portal_UploadProofHint" xml:space="preserve"><value>Chấp nhận tệp JPG, PNG hoặc PDF, tối đa 5 MB.</value></data>
+  <data name="Portal_WaitingInvoice" xml:space="preserve"><value>Hợp đồng đã được xác nhận</value></data>
+  <data name="Portal_WaitingInvoiceHint" xml:space="preserve"><value>Công ty đang phát hành hóa đơn. Khi hóa đơn có, trang này sẽ hiển thị mã QR và ô tải lên minh chứng thanh toán. Vui lòng bấm tải lại sau ít phút.</value></data>
+  <data name="Position_Manager" xml:space="preserve"><value>Trưởng phòng</value></data>
+  <data name="Position_Staff" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="Priority_1" xml:space="preserve"><value>Cao</value></data>
+  <data name="Priority_2" xml:space="preserve"><value>Trung bình</value></data>
+  <data name="Priority_3" xml:space="preserve"><value>Thấp</value></data>
+  <data name="Product_Add" xml:space="preserve"><value>Thêm sản phẩm</value></data>
+  <data name="Product_AllTypes" xml:space="preserve"><value>Tất cả loại</value></data>
+  <data name="Product_BackToList" xml:space="preserve"><value>Quay lại danh mục</value></data>
+  <data name="Product_Created" xml:space="preserve"><value>Đã thêm sản phẩm.</value></data>
+  <data name="Product_DeleteBody" xml:space="preserve"><value>Xoá sản phẩm “{0}”? Thao tác này không thể hoàn tác.</value></data>
+  <data name="Product_Deleted" xml:space="preserve"><value>Đã xoá sản phẩm.</value></data>
+  <data name="Product_DeleteTitle" xml:space="preserve"><value>Xoá sản phẩm</value></data>
+  <data name="Product_Description" xml:space="preserve"><value>Mô tả</value></data>
+  <data name="Product_Edit" xml:space="preserve"><value>Sửa sản phẩm</value></data>
+  <data name="Product_InUse" xml:space="preserve"><value>Đang dùng trong {0} dòng hợp đồng</value></data>
+  <data name="Product_InUseHint" xml:space="preserve"><value>Sản phẩm đã có trong hợp đồng thì không xoá được, chỉ sửa được.</value></data>
+  <data name="Product_Name" xml:space="preserve"><value>Tên sản phẩm</value></data>
+  <data name="Product_Saved" xml:space="preserve"><value>Đã lưu sản phẩm.</value></data>
+  <data name="Product_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên hoặc mô tả</value></data>
+  <data name="Product_Subtitle" xml:space="preserve"><value>Danh mục sản phẩm và dịch vụ bán cho khách hàng</value></data>
+  <data name="Product_Type" xml:space="preserve"><value>Loại</value></data>
+  <data name="Product_Type_Unset" xml:space="preserve"><value>— Chọn loại —</value></data>
+  <data name="Product_UnitPrice" xml:space="preserve"><value>Đơn giá</value></data>
+  <data name="Product_UnitPriceHint" xml:space="preserve"><value>Giá áp dụng cho hợp đồng mới; hợp đồng cũ giữ giá đã bán.</value></data>
+  <data name="ProductType_Product" xml:space="preserve"><value>Sản phẩm</value></data>
+  <data name="ProductType_Service" xml:space="preserve"><value>Dịch vụ</value></data>
+  <data name="Profile_ChangePassword" xml:space="preserve"><value>Đổi mật khẩu</value></data>
+  <data name="Profile_ChangePasswordHint" xml:space="preserve"><value>Nhập mật khẩu hiện tại rồi mật khẩu mới.</value></data>
+  <data name="Profile_InfoHint" xml:space="preserve"><value>Cần sửa thông tin? Liên hệ quản trị viên.</value></data>
+  <data name="Profile_MyInfo" xml:space="preserve"><value>Thông tin của tôi</value></data>
+  <data name="Profile_PasswordChanged" xml:space="preserve"><value>Đã đổi mật khẩu.</value></data>
+  <data name="Profile_Subtitle" xml:space="preserve"><value>Thông tin của bạn và mật khẩu đăng nhập</value></data>
   <data name="Reports_ApplyFilter" xml:space="preserve"><value>Áp dụng</value></data>
   <data name="Reports_Care_Chart" xml:space="preserve"><value>Số lần chăm sóc năm {0}</value></data>
   <data name="Reports_Care_Month" xml:space="preserve"><value>Tháng</value></data>
@@ -1335,162 +1051,276 @@
   <data name="Reports_ExportCare" xml:space="preserve"><value>Xuất CSV</value></data>
   <data name="Reports_ExportCustomers" xml:space="preserve"><value>Xuất CSV</value></data>
   <data name="Reports_ExportRevenue" xml:space="preserve"><value>Xuất CSV</value></data>
+  <data name="Reports_Kpi_AtRisk" xml:space="preserve"><value>Khách có nguy cơ</value></data>
+  <data name="Reports_Kpi_AvgResolveDays" xml:space="preserve"><value>Số ngày xử lý TB</value></data>
+  <data name="Reports_Kpi_Cancelled" xml:space="preserve"><value>Đã huỷ</value></data>
+  <data name="Reports_Kpi_CareOnTimeRate" xml:space="preserve"><value>Tỷ lệ đúng hạn</value></data>
+  <data name="Reports_Kpi_Csat" xml:space="preserve"><value>CSAT TB</value></data>
+  <data name="Reports_Kpi_Csat90" xml:space="preserve"><value>CSAT 90 ngày</value></data>
+  <data name="Reports_Kpi_Expired" xml:space="preserve"><value>Hết hạn</value></data>
+  <data name="Reports_Kpi_Export" xml:space="preserve"><value>Xuất CSV chỉ số</value></data>
+  <data name="Reports_Kpi_FeedbackReceived" xml:space="preserve"><value>Phản hồi nhận</value></data>
+  <data name="Reports_Kpi_FeedbackResolved" xml:space="preserve"><value>Phản hồi xử lý</value></data>
+  <data name="Reports_Kpi_Late" xml:space="preserve"><value>Trễ hạn</value></data>
+  <data name="Reports_Kpi_Month" xml:space="preserve"><value>Tháng</value></data>
+  <data name="Reports_Kpi_Neglected" xml:space="preserve"><value>Khách bị bỏ quên</value></data>
+  <data name="Reports_Kpi_Nps" xml:space="preserve"><value>NPS</value></data>
+  <data name="Reports_Kpi_Nps90" xml:space="preserve"><value>NPS 90 ngày</value></data>
+  <data name="Reports_Kpi_OnTime" xml:space="preserve"><value>Đúng hạn</value></data>
+  <data name="Reports_Kpi_Planned" xml:space="preserve"><value>Kế hoạch</value></data>
+  <data name="Reports_Kpi_RenewalRate" xml:space="preserve"><value>Tỷ lệ gia hạn</value></data>
+  <data name="Reports_Kpi_Renewed" xml:space="preserve"><value>Gia hạn</value></data>
+  <data name="Reports_Kpi_SlaBreach" xml:space="preserve"><value>Phản hồi trễ SLA</value></data>
+  <data name="Reports_Kpi_SlaOnTimeRate" xml:space="preserve"><value>Tỷ lệ đúng SLA</value></data>
+  <data name="Reports_Kpi_StillOverdue" xml:space="preserve"><value>Còn quá hạn</value></data>
+  <data name="Reports_Kpi_Subtitle" xml:space="preserve"><value>Chỉ số chăm sóc khách hàng theo tháng.</value></data>
+  <data name="Reports_Kpi_Surveys" xml:space="preserve"><value>Khảo sát</value></data>
+  <data name="Reports_Kpi_TasksNext7" xml:space="preserve"><value>Việc 7 ngày tới</value></data>
+  <data name="Reports_Kpi_TasksOverdue" xml:space="preserve"><value>Việc quá hạn</value></data>
+  <data name="Reports_Kpi_TasksToday" xml:space="preserve"><value>Việc hôm nay</value></data>
   <data name="Reports_Revenue_Amount" xml:space="preserve"><value>Doanh thu</value></data>
   <data name="Reports_Revenue_Chart" xml:space="preserve"><value>Doanh thu năm {0}</value></data>
   <data name="Reports_Revenue_Contracts" xml:space="preserve"><value>Số hợp đồng</value></data>
   <data name="Reports_Revenue_Month" xml:space="preserve"><value>Tháng</value></data>
   <data name="Reports_Revenue_Subtitle" xml:space="preserve"><value>Doanh thu theo tháng của năm {0}</value></data>
+  <data name="Reports_Revenue_SubTotal" xml:space="preserve"><value>Tạm tính (chưa thuế)</value></data>
+  <data name="Reports_Revenue_Tax" xml:space="preserve"><value>Thuế VAT</value></data>
   <data name="Reports_Revenue_Total" xml:space="preserve"><value>Tổng cộng</value></data>
   <data name="Reports_Tab_Care" xml:space="preserve"><value>Chăm sóc</value></data>
+  <data name="Reports_Tab_CareKpi" xml:space="preserve"><value>Chỉ số chăm sóc</value></data>
   <data name="Reports_Tab_Customers" xml:space="preserve"><value>Khách hàng</value></data>
   <data name="Reports_Tab_Revenue" xml:space="preserve"><value>Doanh thu</value></data>
   <data name="Reports_Tabs" xml:space="preserve"><value>Các tab báo cáo</value></data>
   <data name="Reports_ViewYear" xml:space="preserve"><value>Xem năm</value></data>
   <data name="Reports_YearLabel" xml:space="preserve"><value>Năm</value></data>
+  <data name="Role_Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Role_Manager" xml:space="preserve"><value>Quản lý</value></data>
+  <data name="Role_Sales" xml:space="preserve"><value>Kinh doanh</value></data>
+  <data name="Role_Support" xml:space="preserve"><value>Hỗ trợ</value></data>
+  <data name="ScheduleStatus_Overdue" xml:space="preserve"><value>Quá hạn</value></data>
+  <data name="ScheduleStatus_Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="ScheduleStatus_Upcoming" xml:space="preserve"><value>Sắp tới</value></data>
   <data name="Search_NoResults" xml:space="preserve"><value>Không tìm thấy khách hàng nào.</value></data>
-  <data name="Nav_AdminProducts" xml:space="preserve"><value>Sản phẩm</value></data>
-  <data name="Nav_AdminEmployees" xml:space="preserve"><value>Nhân viên</value></data>
-  <data name="Nav_AdminAccounts" xml:space="preserve"><value>Tài khoản</value></data>
-  <data name="Nav_AdminAuditLogs" xml:space="preserve"><value>Nhật ký hệ thống</value></data>
-  <data name="Nav_Profile" xml:space="preserve"><value>Hồ sơ cá nhân</value></data>
-  <data name="Admin_Tabs" xml:space="preserve"><value>Khu vực quản trị</value></data>
-  <data name="Product_Subtitle" xml:space="preserve"><value>Danh mục sản phẩm và dịch vụ bán cho khách hàng</value></data>
-  <data name="Product_Add" xml:space="preserve"><value>Thêm sản phẩm</value></data>
-  <data name="Product_Edit" xml:space="preserve"><value>Sửa sản phẩm</value></data>
-  <data name="Product_BackToList" xml:space="preserve"><value>Quay lại danh mục</value></data>
-  <data name="Product_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên hoặc mô tả</value></data>
-  <data name="Product_AllTypes" xml:space="preserve"><value>Tất cả loại</value></data>
-  <data name="Product_Name" xml:space="preserve"><value>Tên sản phẩm</value></data>
-  <data name="Product_Type" xml:space="preserve"><value>Loại</value></data>
-  <data name="Product_Type_Unset" xml:space="preserve"><value>— Chọn loại —</value></data>
-  <data name="Product_UnitPrice" xml:space="preserve"><value>Đơn giá</value></data>
-  <data name="Product_UnitPriceHint" xml:space="preserve"><value>Giá áp dụng cho hợp đồng mới; hợp đồng cũ giữ giá đã bán.</value></data>
-  <data name="Product_Description" xml:space="preserve"><value>Mô tả</value></data>
-  <data name="Product_DeleteTitle" xml:space="preserve"><value>Xoá sản phẩm</value></data>
-  <data name="Product_DeleteBody" xml:space="preserve"><value>Xoá sản phẩm “{0}”? Thao tác này không thể hoàn tác.</value></data>
-  <data name="Product_InUse" xml:space="preserve"><value>Đang dùng trong {0} dòng hợp đồng</value></data>
-  <data name="Product_InUseHint" xml:space="preserve"><value>Sản phẩm đã có trong hợp đồng thì không xoá được, chỉ sửa được.</value></data>
-  <data name="Product_Created" xml:space="preserve"><value>Đã thêm sản phẩm.</value></data>
-  <data name="Product_Saved" xml:space="preserve"><value>Đã lưu sản phẩm.</value></data>
-  <data name="Product_Deleted" xml:space="preserve"><value>Đã xoá sản phẩm.</value></data>
-  <data name="Employee_Subtitle" xml:space="preserve"><value>Nhân viên và phòng ban của công ty</value></data>
-  <data name="Employee_Add" xml:space="preserve"><value>Thêm nhân viên</value></data>
-  <data name="Employee_Edit" xml:space="preserve"><value>Sửa nhân viên</value></data>
-  <data name="Employee_BackToList" xml:space="preserve"><value>Quay lại danh sách nhân viên</value></data>
-  <data name="Employee_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên, email hoặc điện thoại</value></data>
-  <data name="Employee_AllDepartments" xml:space="preserve"><value>Tất cả phòng ban</value></data>
-  <data name="Employee_AllPositions" xml:space="preserve"><value>Tất cả chức danh</value></data>
-  <data name="Employee_FullName" xml:space="preserve"><value>Họ và tên</value></data>
-  <data name="Employee_Email" xml:space="preserve"><value>Email</value></data>
-  <data name="Employee_Phone" xml:space="preserve"><value>Điện thoại</value></data>
-  <data name="Employee_Gender" xml:space="preserve"><value>Giới tính</value></data>
-  <data name="Employee_Gender_Unset" xml:space="preserve"><value>— Chọn giới tính —</value></data>
-  <data name="Employee_Department" xml:space="preserve"><value>Phòng ban</value></data>
-  <data name="Employee_Department_Unset" xml:space="preserve"><value>— Chọn phòng ban —</value></data>
-  <data name="Employee_Position" xml:space="preserve"><value>Chức danh</value></data>
-  <data name="Employee_Position_Unset" xml:space="preserve"><value>— Chọn chức danh —</value></data>
-  <data name="Employee_PositionHint" xml:space="preserve"><value>Chức danh trong phòng ban, khác với vai trò đăng nhập của tài khoản.</value></data>
-  <data name="Employee_Contact" xml:space="preserve"><value>Liên hệ</value></data>
-  <data name="Employee_HasAccount" xml:space="preserve"><value>Đã có tài khoản</value></data>
-  <data name="Employee_CreateAccount" xml:space="preserve"><value>Tạo tài khoản</value></data>
-  <data name="Employee_Created" xml:space="preserve"><value>Đã thêm nhân viên.</value></data>
-  <data name="Employee_Saved" xml:space="preserve"><value>Đã lưu nhân viên.</value></data>
-  <data name="Department_Title" xml:space="preserve"><value>Phòng ban</value></data>
-  <data name="Department_Count" xml:space="preserve"><value>{0} phòng ban</value></data>
-  <data name="Department_Name" xml:space="preserve"><value>Tên phòng ban</value></data>
-  <data name="Department_NamePlaceholder" xml:space="preserve"><value>Ví dụ: Kinh doanh</value></data>
-  <data name="Department_Add" xml:space="preserve"><value>Thêm phòng ban</value></data>
-  <data name="Department_Rename" xml:space="preserve"><value>Đổi tên</value></data>
-  <data name="Department_Headcount" xml:space="preserve"><value>{0} nhân viên</value></data>
-  <data name="Department_NoneYetHint" xml:space="preserve"><value>Chưa có phòng ban nào. Hãy thêm phòng ban trước khi thêm nhân viên.</value></data>
-  <data name="Department_Created" xml:space="preserve"><value>Đã thêm phòng ban.</value></data>
-  <data name="Department_Renamed" xml:space="preserve"><value>Đã đổi tên phòng ban.</value></data>
-  <data name="Account_Title" xml:space="preserve"><value>Tài khoản</value></data>
-  <data name="Account_Subtitle" xml:space="preserve"><value>Tài khoản đăng nhập và vai trò của từng nhân viên</value></data>
-  <data name="Account_Add" xml:space="preserve"><value>Thêm tài khoản</value></data>
-  <data name="Account_Edit" xml:space="preserve"><value>Sửa tài khoản</value></data>
-  <data name="Account_BackToList" xml:space="preserve"><value>Quay lại danh sách tài khoản</value></data>
-  <data name="Account_SearchPlaceholder" xml:space="preserve"><value>Tìm theo tên đăng nhập hoặc nhân viên</value></data>
-  <data name="Account_AllRoles" xml:space="preserve"><value>Tất cả vai trò</value></data>
-  <data name="Account_AllStates" xml:space="preserve"><value>Tất cả trạng thái</value></data>
-  <data name="Account_Username" xml:space="preserve"><value>Tên đăng nhập</value></data>
-  <data name="Account_UsernameHint" xml:space="preserve"><value>Chỉ dùng chữ, số và các dấu . _ -</value></data>
-  <data name="Account_Employee" xml:space="preserve"><value>Nhân viên</value></data>
-  <data name="Account_Employee_Unset" xml:space="preserve"><value>— Chọn nhân viên —</value></data>
-  <data name="Account_Role" xml:space="preserve"><value>Vai trò</value></data>
-  <data name="Account_Role_Unset" xml:space="preserve"><value>— Chọn vai trò —</value></data>
-  <data name="Account_State" xml:space="preserve"><value>Trạng thái</value></data>
-  <data name="Account_IsActive" xml:space="preserve"><value>Đang hoạt động</value></data>
-  <data name="Account_IsActiveHint" xml:space="preserve"><value>Bỏ chọn để khoá tài khoản. Tài khoản bị khoá không đăng nhập được nhưng dữ liệu vẫn giữ nguyên.</value></data>
-  <data name="Account_ThisIsYou" xml:space="preserve"><value>Tài khoản của bạn</value></data>
-  <data name="Account_SelfHint" xml:space="preserve"><value>Đây là tài khoản bạn đang đăng nhập, nên không thể tự khoá hay tự đổi vai trò.</value></data>
-  <data name="Account_ResetPassword" xml:space="preserve"><value>Đặt lại mật khẩu</value></data>
-  <data name="Account_ResetPasswordFor" xml:space="preserve"><value>Đặt mật khẩu mới cho {0} ({1}).</value></data>
-  <data name="Account_AllEmployeesHaveAccount" xml:space="preserve"><value>Mọi nhân viên đều đã có tài khoản</value></data>
-  <data name="Account_AllEmployeesHaveAccountHint" xml:space="preserve"><value>Mỗi nhân viên chỉ có một tài khoản. Hãy thêm nhân viên mới nếu cần cấp thêm tài khoản.</value></data>
-  <data name="Account_Created" xml:space="preserve"><value>Đã tạo tài khoản.</value></data>
-  <data name="Account_Saved" xml:space="preserve"><value>Đã lưu tài khoản.</value></data>
-  <data name="Account_PasswordReset" xml:space="preserve"><value>Đã đặt lại mật khẩu.</value></data>
-  <data name="AccountState_Active" xml:space="preserve"><value>Hoạt động</value></data>
-  <data name="AccountState_Locked" xml:space="preserve"><value>Đã khoá</value></data>
-  <data name="Audit_Subtitle" xml:space="preserve"><value>Nhật ký do cơ sở dữ liệu ghi lại, chỉ đọc</value></data>
-  <data name="Audit_Employee" xml:space="preserve"><value>Người thực hiện</value></data>
-  <data name="Audit_AllEmployees" xml:space="preserve"><value>Tất cả nhân viên</value></data>
-  <data name="Audit_Table" xml:space="preserve"><value>Bảng</value></data>
-  <data name="Audit_AllTables" xml:space="preserve"><value>Tất cả bảng</value></data>
-  <data name="Audit_Action" xml:space="preserve"><value>Hành động</value></data>
-  <data name="Audit_AllActions" xml:space="preserve"><value>Tất cả hành động</value></data>
-  <data name="Audit_Time" xml:space="preserve"><value>Thời điểm</value></data>
-  <data name="Audit_RecordId" xml:space="preserve"><value>Mã bản ghi</value></data>
-  <data name="Audit_Detail" xml:space="preserve"><value>Chi tiết</value></data>
-  <data name="Audit_SystemActor" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="ServiceRequest_AllAssignees" xml:space="preserve"><value>Mọi nhân viên</value></data>
+  <data name="ServiceRequest_AllPriorities" xml:space="preserve"><value>Mọi mức ưu tiên</value></data>
+  <data name="ServiceRequest_AllStatuses" xml:space="preserve"><value>Mọi trạng thái</value></data>
+  <data name="ServiceRequest_AllTypes" xml:space="preserve"><value>Mọi loại dịch vụ</value></data>
+  <data name="ServiceRequest_Assign" xml:space="preserve"><value>Phân công</value></data>
+  <data name="ServiceRequest_Assigned" xml:space="preserve"><value>Đã phân công yêu cầu dịch vụ.</value></data>
+  <data name="ServiceRequest_AssignedTo" xml:space="preserve"><value>Người phụ trách</value></data>
+  <data name="ServiceRequest_AssignHint" xml:space="preserve"><value>Yêu cầu đang chờ tự chuyển sang Đang xử lý khi được phân công.</value></data>
+  <data name="ServiceRequest_AssignTitle" xml:space="preserve"><value>Phân công xử lý</value></data>
+  <data name="ServiceRequest_Back" xml:space="preserve"><value>Quay lại danh sách</value></data>
+  <data name="ServiceRequest_Cancel" xml:space="preserve"><value>Huỷ yêu cầu</value></data>
+  <data name="ServiceRequest_CancelBody" xml:space="preserve"><value>Yêu cầu sẽ chuyển sang Đã huỷ và ghi ngày kết thúc. Không hoàn tác được.</value></data>
+  <data name="ServiceRequest_CancelTitle" xml:space="preserve"><value>Huỷ yêu cầu dịch vụ</value></data>
+  <data name="ServiceRequest_ChooseAssignee" xml:space="preserve"><value>— Chọn nhân viên —</value></data>
+  <data name="ServiceRequest_ClosedHint" xml:space="preserve"><value>Yêu cầu đã kết thúc; không phân công hay đổi trạng thái nữa.</value></data>
+  <data name="ServiceRequest_CompletedDate" xml:space="preserve"><value>Ngày hoàn tất</value></data>
+  <data name="ServiceRequest_Content" xml:space="preserve"><value>Nội dung yêu cầu</value></data>
+  <data name="ServiceRequest_Contract" xml:space="preserve"><value>Hợp đồng liên quan</value></data>
+  <data name="ServiceRequest_CreatedTime" xml:space="preserve"><value>Gửi lúc</value></data>
+  <data name="ServiceRequest_DetailTitle" xml:space="preserve"><value>Yêu cầu dịch vụ #{0}</value></data>
+  <data name="ServiceRequest_Empty" xml:space="preserve"><value>Chưa có yêu cầu dịch vụ nào.</value></data>
+  <data name="ServiceRequest_NeedsAssigneeHint" xml:space="preserve"><value>Phải phân công nhân viên trước khi chuyển sang Đang xử lý hoặc Hoàn tất.</value></data>
+  <data name="ServiceRequest_NoContract" xml:space="preserve"><value>Không gắn hợp đồng</value></data>
+  <data name="ServiceRequest_NoMatch" xml:space="preserve"><value>Không có yêu cầu phù hợp bộ lọc.</value></data>
+  <data name="ServiceRequest_NoResponse" xml:space="preserve"><value>Chưa có phản hồi.</value></data>
+  <data name="ServiceRequest_Priority" xml:space="preserve"><value>Ưu tiên</value></data>
+  <data name="ServiceRequest_Reassign" xml:space="preserve"><value>Đổi người phụ trách</value></data>
+  <data name="ServiceRequest_Response" xml:space="preserve"><value>Phản hồi cho khách</value></data>
+  <data name="ServiceRequest_ResponseHint" xml:space="preserve"><value>Để trống thì giữ nguyên phản hồi trước đó.</value></data>
+  <data name="ServiceRequest_ResponseLabel" xml:space="preserve"><value>Phản hồi cho khách (không bắt buộc)</value></data>
+  <data name="ServiceRequest_ResponsePlaceholder" xml:space="preserve"><value>Nội dung khách sẽ thấy ở cổng khách hàng</value></data>
+  <data name="ServiceRequest_SearchLabel" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="ServiceRequest_SearchPlaceholder" xml:space="preserve"><value>Tiêu đề hoặc tên khách</value></data>
+  <data name="ServiceRequest_Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="ServiceRequest_Status_Cancelled" xml:space="preserve"><value>Đã huỷ</value></data>
+  <data name="ServiceRequest_Status_Completed" xml:space="preserve"><value>Hoàn tất</value></data>
+  <data name="ServiceRequest_Status_InProgress" xml:space="preserve"><value>Đang xử lý</value></data>
+  <data name="ServiceRequest_Status_New" xml:space="preserve"><value>Mới</value></data>
+  <data name="ServiceRequest_StatusTitle" xml:space="preserve"><value>Xử lý và phản hồi</value></data>
+  <data name="ServiceRequest_StatusUpdated" xml:space="preserve"><value>Đã cập nhật trạng thái yêu cầu dịch vụ.</value></data>
+  <data name="ServiceRequest_Subtitle" xml:space="preserve"><value>Yêu cầu khách gửi từ cổng khách hàng: phân công, xử lý và phản hồi.</value></data>
+  <data name="ServiceRequest_Title" xml:space="preserve"><value>Tiêu đề</value></data>
+  <data name="ServiceRequest_Type" xml:space="preserve"><value>Loại dịch vụ</value></data>
+  <data name="ServiceRequest_Unassigned" xml:space="preserve"><value>Chưa phân công</value></data>
+  <data name="ServiceRequest_UpdateStatus" xml:space="preserve"><value>Cập nhật trạng thái</value></data>
+  <data name="Setting_Language" xml:space="preserve"><value>Ngôn ngữ hiển thị</value></data>
+  <data name="Setting_PageSize" xml:space="preserve"><value>Số dòng mỗi trang</value></data>
+  <data name="Setting_Theme" xml:space="preserve"><value>Chế độ hiển thị</value></data>
+  <data name="Settings_Column_Setting" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Settings_Column_Updated" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Settings_Column_Value" xml:space="preserve"><value>Giá trị</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Đã lưu cài đặt.</value></data>
+  <data name="Settings_SystemHint" xml:space="preserve"><value>Áp dụng cho mọi nhân viên chưa tự chọn giá trị riêng.</value></data>
+  <data name="Settings_SystemTitle" xml:space="preserve"><value>Mặc định của hệ thống</value></data>
+  <data name="Survey_Comment" xml:space="preserve"><value>Nhận xét</value></data>
+  <data name="Survey_Csat" xml:space="preserve"><value>Điểm hài lòng (1-5)</value></data>
+  <data name="Survey_Nps" xml:space="preserve"><value>Điểm giới thiệu (0-10)</value></data>
+  <data name="TableName_ACCOUNT" xml:space="preserve"><value>Tài khoản</value></data>
   <data name="TableName_CONTRACT" xml:space="preserve"><value>Hợp đồng</value></data>
+  <data name="TableName_EMPLOYEE" xml:space="preserve"><value>Nhân viên</value></data>
   <data name="TableName_FEEDBACK" xml:space="preserve"><value>Phản hồi</value></data>
   <data name="TableName_PRODUCT_SERVICE" xml:space="preserve"><value>Sản phẩm</value></data>
-  <data name="TableName_EMPLOYEE" xml:space="preserve"><value>Nhân viên</value></data>
-  <data name="TableName_ACCOUNT" xml:space="preserve"><value>Tài khoản</value></data>
-  <data name="AuditAction_Update" xml:space="preserve"><value>Cập nhật</value></data>
-  <data name="Position_Manager" xml:space="preserve"><value>Trưởng phòng</value></data>
-  <data name="Position_Staff" xml:space="preserve"><value>Nhân viên</value></data>
-  <data name="EmployeeGender_Male" xml:space="preserve"><value>Nam</value></data>
-  <data name="EmployeeGender_Female" xml:space="preserve"><value>Nữ</value></data>
-  <data name="EmployeeGender_Other" xml:space="preserve"><value>Khác</value></data>
-  <data name="Profile_Subtitle" xml:space="preserve"><value>Thông tin của bạn và mật khẩu đăng nhập</value></data>
-  <data name="Profile_MyInfo" xml:space="preserve"><value>Thông tin của tôi</value></data>
-  <data name="Profile_InfoHint" xml:space="preserve"><value>Cần sửa thông tin? Liên hệ quản trị viên.</value></data>
-  <data name="Profile_ChangePassword" xml:space="preserve"><value>Đổi mật khẩu</value></data>
-  <data name="Profile_ChangePasswordHint" xml:space="preserve"><value>Nhập mật khẩu hiện tại rồi mật khẩu mới.</value></data>
-  <data name="Profile_PasswordChanged" xml:space="preserve"><value>Đã đổi mật khẩu.</value></data>
-  <data name="Password_Change" xml:space="preserve"><value>Đổi mật khẩu</value></data>
-  <data name="Password_LengthHint" xml:space="preserve"><value>Từ 8 đến 100 ký tự.</value></data>
-  <data name="Common_Delete" xml:space="preserve"><value>Xoá</value></data>
-  <data name="List_PastEnd" xml:space="preserve"><value>Trang này không còn dữ liệu</value></data>
-  <data name="List_PastEndHint" xml:space="preserve"><value>Các dòng vẫn còn, chỉ là trang bạn mở đã vượt quá số trang hiện có.</value></data>
-  <data name="List_NoMatch" xml:space="preserve"><value>Không tìm thấy kết quả nào</value></data>
-  <data name="List_NoMatchHint" xml:space="preserve"><value>Thử bỏ bớt bộ lọc hoặc đổi từ khoá.</value></data>
-  <data name="Error_Required" xml:space="preserve"><value>Vui lòng nhập thông tin này.</value></data>
-  <data name="Error_TooLong" xml:space="preserve"><value>Nội dung quá dài.</value></data>
-  <data name="Error_ProductInUse" xml:space="preserve"><value>Sản phẩm đã có trong hợp đồng nên không thể xoá.</value></data>
-  <data name="Error_ProductNameTaken" xml:space="preserve"><value>Tên sản phẩm này đã có.</value></data>
-  <data name="Error_ProductPriceInvalid" xml:space="preserve"><value>Đơn giá không hợp lệ.</value></data>
-  <data name="Error_ProductTypeInvalid" xml:space="preserve"><value>Loại sản phẩm không hợp lệ.</value></data>
-  <data name="Error_EmployeeGenderInvalid" xml:space="preserve"><value>Giới tính không hợp lệ.</value></data>
-  <data name="Error_EmployeePositionInvalid" xml:space="preserve"><value>Chức danh không hợp lệ.</value></data>
-  <data name="Error_EmployeePhoneInvalid" xml:space="preserve"><value>Số điện thoại phải gồm 9 đến 11 chữ số.</value></data>
-  <data name="Error_EmployeeEmailInvalid" xml:space="preserve"><value>Email không hợp lệ.</value></data>
-  <data name="Error_EmployeeEmailTaken" xml:space="preserve"><value>Email này đã được dùng cho nhân viên khác.</value></data>
-  <data name="Error_EmployeePhoneTaken" xml:space="preserve"><value>Số điện thoại này đã được dùng cho nhân viên khác.</value></data>
-  <data name="Error_EmployeeHasAccount" xml:space="preserve"><value>Nhân viên này đã có tài khoản.</value></data>
-  <data name="Error_DepartmentNotFound" xml:space="preserve"><value>Không tìm thấy phòng ban.</value></data>
-  <data name="Error_DepartmentNameTaken" xml:space="preserve"><value>Tên phòng ban này đã có.</value></data>
-  <data name="Error_AccountNotFound" xml:space="preserve"><value>Không tìm thấy tài khoản.</value></data>
-  <data name="Error_AccountRoleInvalid" xml:space="preserve"><value>Vai trò không hợp lệ.</value></data>
-  <data name="Error_UsernameInvalid" xml:space="preserve"><value>Tên đăng nhập chỉ gồm chữ, số và các dấu . _ -</value></data>
-  <data name="Error_UsernameTaken" xml:space="preserve"><value>Tên đăng nhập này đã có người dùng.</value></data>
-  <data name="Error_PasswordTooShort" xml:space="preserve"><value>Mật khẩu phải từ 8 đến 100 ký tự.</value></data>
-  <data name="Error_PasswordMismatch" xml:space="preserve"><value>Mật khẩu nhập lại không khớp.</value></data>
-  <data name="Error_PasswordSameAsOld" xml:space="preserve"><value>Mật khẩu mới phải khác mật khẩu hiện tại.</value></data>
-  <data name="Error_CurrentPasswordWrong" xml:space="preserve"><value>Mật khẩu hiện tại không đúng.</value></data>
-  <data name="Error_SelfLockout" xml:space="preserve"><value>Bạn không thể tự khoá hoặc tự đổi vai trò của tài khoản đang đăng nhập.</value></data>
-  <data name="Error_LastManager" xml:space="preserve"><value>Đây là quản trị viên đang hoạt động cuối cùng, không thể khoá hoặc hạ quyền.</value></data>
+  <data name="Theme_dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Theme_light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Tier_Diamond" xml:space="preserve"><value>Kim cương</value></data>
+  <data name="Tier_Gold" xml:space="preserve"><value>Vàng</value></data>
+  <data name="Tier_Silver" xml:space="preserve"><value>Bạc</value></data>
+  <data name="Tier_Standard" xml:space="preserve"><value>Tiêu chuẩn</value></data>
+  <data name="Topbar_Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Topbar_OpenMenu" xml:space="preserve"><value>Mở menu</value></data>
+  <data name="Topbar_SearchLabel" xml:space="preserve"><value>Tìm khách hàng</value></data>
+  <data name="Topbar_SearchPlaceholder" xml:space="preserve"><value>Tìm khách hàng theo tên, email hoặc số điện thoại</value></data>
+  <data name="Topbar_SignOut" xml:space="preserve"><value>Đăng xuất</value></data>
+  <data name="Topbar_Theme" xml:space="preserve"><value>Chế độ hiển thị</value></data>
+  <data name="Validation_CareCustomerRequired" xml:space="preserve"><value>Chọn khách hàng.</value></data>
+  <data name="Validation_CareResultRequired" xml:space="preserve"><value>Vui lòng nhập kết quả.</value></data>
+  <data name="Validation_CareTaskAssigneeRequired" xml:space="preserve"><value>Vui lòng chọn nhân viên phụ trách.</value></data>
+  <data name="Validation_CareTaskDateRequired" xml:space="preserve"><value>Vui lòng chọn ngày hẹn.</value></data>
+  <data name="Validation_CareTypeInvalid" xml:space="preserve"><value>Loại chăm sóc không hợp lệ.</value></data>
+  <data name="Validation_CareTypeNameRequired" xml:space="preserve"><value>Vui lòng nhập tên loại chăm sóc.</value></data>
+  <data name="Validation_CareTypeNameTooLong" xml:space="preserve"><value>Tên loại tối đa 80 ký tự.</value></data>
+  <data name="Validation_CareTypeRequired" xml:space="preserve"><value>Chọn loại chăm sóc.</value></data>
+  <data name="Validation_CareTypeSortInvalid" xml:space="preserve"><value>Thứ tự phải từ 0 đến 999.</value></data>
+  <data name="Validation_ContactChannelInvalid" xml:space="preserve"><value>Kênh liên hệ không hợp lệ.</value></data>
+  <data name="Validation_ContactChannelRequired" xml:space="preserve"><value>Chọn kênh liên hệ.</value></data>
+  <data name="Validation_ContactCustomerRequired" xml:space="preserve"><value>Chọn khách hàng.</value></data>
+  <data name="Validation_ContactDirectionInvalid" xml:space="preserve"><value>Chiều liên hệ không hợp lệ.</value></data>
+  <data name="Validation_ContactDirectionRequired" xml:space="preserve"><value>Vui lòng chọn chiều liên hệ.</value></data>
+  <data name="Validation_ContactPersonContactRequired" xml:space="preserve"><value>Cần ít nhất email hoặc số điện thoại.</value></data>
+  <data name="Validation_ContactPersonNameRequired" xml:space="preserve"><value>Vui lòng nhập họ tên.</value></data>
+  <data name="Validation_ContactPersonRoleRequired" xml:space="preserve"><value>Vui lòng chọn vai trò.</value></data>
+  <data name="Validation_ContentTooLong" xml:space="preserve"><value>Nội dung tối đa 1000 ký tự.</value></data>
+  <data name="Validation_ContractCustomerRequired" xml:space="preserve"><value>Chọn khách hàng.</value></data>
+  <data name="Validation_ContractEndDateRequired" xml:space="preserve"><value>Nhập ngày kết thúc.</value></data>
+  <data name="Validation_ContractNoteTooLong" xml:space="preserve"><value>Ghi chú tối đa 500 ký tự.</value></data>
+  <data name="Validation_ContractStaffRequired" xml:space="preserve"><value>Chọn nhân viên phụ trách.</value></data>
+  <data name="Validation_CustomerAddressTooLong" xml:space="preserve"><value>Địa chỉ tối đa 255 ký tự.</value></data>
+  <data name="Validation_CustomerEmailFormat" xml:space="preserve"><value>Email không hợp lệ.</value></data>
+  <data name="Validation_CustomerEmailTooLong" xml:space="preserve"><value>Email tối đa 100 ký tự.</value></data>
+  <data name="Validation_CustomerGenderInvalid" xml:space="preserve"><value>Giới tính không hợp lệ.</value></data>
+  <data name="Validation_CustomerNameRequired" xml:space="preserve"><value>Nhập tên khách hàng.</value></data>
+  <data name="Validation_CustomerNameTooLong" xml:space="preserve"><value>Tên khách hàng tối đa 100 ký tự.</value></data>
+  <data name="Validation_CustomerOwnerInvalid" xml:space="preserve"><value>Nhân viên phụ trách không hợp lệ.</value></data>
+  <data name="Validation_CustomerPhoneTooLong" xml:space="preserve"><value>Số điện thoại tối đa 15 ký tự.</value></data>
+  <data name="Validation_CustomerSourceTooLong" xml:space="preserve"><value>Nguồn khách hàng tối đa 50 ký tự.</value></data>
+  <data name="Validation_CustomerTypeInvalid" xml:space="preserve"><value>Loại khách hàng không hợp lệ.</value></data>
+  <data name="Validation_CustomerWardRequiresProvince" xml:space="preserve"><value>Phải chọn tỉnh/thành phố trước khi chọn phường/xã.</value></data>
+  <data name="Validation_EmailInvalid" xml:space="preserve"><value>Email không hợp lệ.</value></data>
+  <data name="Validation_FeedbackContentTooLong" xml:space="preserve"><value>Nội dung tối đa 2000 ký tự.</value></data>
+  <data name="Validation_FeedbackCustomerRequired" xml:space="preserve"><value>Chọn khách hàng.</value></data>
+  <data name="Validation_FeedbackDueDateInvalid" xml:space="preserve"><value>Hạn xử lý không được trước ngày tạo.</value></data>
+  <data name="Validation_FeedbackNoteRequired" xml:space="preserve"><value>Nhập nội dung ghi chú.</value></data>
+  <data name="Validation_FeedbackPriorityInvalid" xml:space="preserve"><value>Mức ưu tiên không hợp lệ.</value></data>
+  <data name="Validation_FeedbackTypeInvalid" xml:space="preserve"><value>Loại phản hồi không hợp lệ.</value></data>
+  <data name="Validation_FeedbackTypeRequired" xml:space="preserve"><value>Chọn loại phản hồi.</value></data>
+  <data name="Validation_PasswordRequired" xml:space="preserve"><value>Nhập mật khẩu.</value></data>
+  <data name="Validation_PaymentAccountHolderRequired" xml:space="preserve"><value>Vui lòng nhập tên chủ tài khoản.</value></data>
+  <data name="Validation_PaymentAccountHolderTooLong" xml:space="preserve"><value>Tên chủ tài khoản tối đa 100 ký tự.</value></data>
+  <data name="Validation_PaymentAccountNumberInvalid" xml:space="preserve"><value>Số tài khoản phải là 6 đến 20 chữ số.</value></data>
+  <data name="Validation_PaymentAccountNumberRequired" xml:space="preserve"><value>Vui lòng nhập số tài khoản.</value></data>
+  <data name="Validation_PaymentBankRequired" xml:space="preserve"><value>Vui lòng chọn ngân hàng.</value></data>
+  <data name="Validation_PortalContractInvalid" xml:space="preserve"><value>Hợp đồng được chọn không thuộc về bạn.</value></data>
+  <data name="Validation_PortalFeedbackContentRequired" xml:space="preserve"><value>Vui lòng nhập nội dung phản hồi.</value></data>
+  <data name="Validation_PortalFeedbackContentTooLong" xml:space="preserve"><value>Nội dung tối đa 2000 ký tự.</value></data>
+  <data name="Validation_PortalFeedbackTypeInvalid" xml:space="preserve"><value>Vui lòng chọn loại phản hồi.</value></data>
+  <data name="Validation_PortalProofRequired" xml:space="preserve"><value>Vui lòng chọn tệp minh chứng thanh toán.</value></data>
+  <data name="Validation_PortalProofTooLarge" xml:space="preserve"><value>Tệp minh chứng không được vượt quá 5 MB.</value></data>
+  <data name="Validation_PortalProofType" xml:space="preserve"><value>Chỉ chấp nhận tệp JPG, PNG hoặc PDF.</value></data>
+  <data name="Validation_PortalRejectReasonRequired" xml:space="preserve"><value>Vui lòng nhập lý do từ chối.</value></data>
+  <data name="Validation_PortalRequestContentTooLong" xml:space="preserve"><value>Nội dung tối đa 2000 ký tự.</value></data>
+  <data name="Validation_PortalRequestTitleRequired" xml:space="preserve"><value>Vui lòng nhập tiêu đề yêu cầu.</value></data>
+  <data name="Validation_PortalRequestTitleTooLong" xml:space="preserve"><value>Tiêu đề tối đa 200 ký tự.</value></data>
+  <data name="Validation_PortalServiceTypeRequired" xml:space="preserve"><value>Vui lòng chọn loại dịch vụ.</value></data>
+  <data name="Validation_ReasonRequired" xml:space="preserve"><value>Vui lòng nhập lý do.</value></data>
+  <data name="Validation_ResultTooLong" xml:space="preserve"><value>Kết quả tối đa 200 ký tự.</value></data>
+  <data name="Validation_ServiceRequestResponseTooLong" xml:space="preserve"><value>Phản hồi tối đa 1000 ký tự.</value></data>
+  <data name="Validation_SurveyCsatRequired" xml:space="preserve"><value>Vui lòng chọn điểm hài lòng.</value></data>
+  <data name="Validation_SurveyNpsInvalid" xml:space="preserve"><value>Điểm giới thiệu phải từ 0 đến 10.</value></data>
+  <data name="Validation_SurveyScoreInvalid" xml:space="preserve"><value>Điểm hài lòng phải từ 1 đến 5 và chỉ dùng cho Khảo sát.</value></data>
+  <data name="Validation_UsernameRequired" xml:space="preserve"><value>Nhập tên đăng nhập.</value></data>
+  <data name="Nav_AdminCareRules" xml:space="preserve"><value>Quy tắc chăm sóc</value></data>
+  <data name="CareRule_Subtitle" xml:space="preserve"><value>Quy tắc sinh việc tự động, hạn mức chăm sóc theo hạng và hạn SLA phản hồi.</value></data>
+  <data name="CareRule_RunTitle" xml:space="preserve"><value>Áp dụng quy tắc ngay?</value></data>
+  <data name="CareRule_RunBody" xml:space="preserve"><value>Hệ thống sinh việc chăm sóc, nâng quá hạn phản hồi và chụp lịch sử điểm chăm sóc theo cấu hình hiện tại.</value></data>
+  <data name="CareRule_Run" xml:space="preserve"><value>Áp dụng ngay</value></data>
+  <data name="CareRule_Section" xml:space="preserve"><value>Quy tắc sinh việc chăm sóc</value></data>
+  <data name="CareRule_SectionHint" xml:space="preserve"><value>Mỗi quy tắc biến một sự kiện thành việc chăm sóc đã lên lịch. Thay đổi chỉ ảnh hưởng lần chạy kế tiếp.</value></data>
+  <data name="CareRule_Add" xml:space="preserve"><value>Thêm quy tắc</value></data>
+  <data name="CareRule_None" xml:space="preserve"><value>Chưa có quy tắc nào</value></data>
+  <data name="CareRule_NoneHint" xml:space="preserve"><value>Thêm một quy tắc để hệ thống tự sinh việc chăm sóc.</value></data>
+  <data name="CareRule_Name" xml:space="preserve"><value>Tên quy tắc</value></data>
+  <data name="CareRule_Event" xml:space="preserve"><value>Sự kiện</value></data>
+  <data name="CareRule_Offset" xml:space="preserve"><value>Lệch ngày</value></data>
+  <data name="CareRule_TierFilter" xml:space="preserve"><value>Lọc theo hạng</value></data>
+  <data name="CareRule_Days" xml:space="preserve"><value>ngày</value></data>
+  <data name="CareRule_AllTiers" xml:space="preserve"><value>Mọi hạng</value></data>
+  <data name="CareRule_Edit" xml:space="preserve"><value>Sửa quy tắc</value></data>
+  <data name="CareRule_DisableTitle" xml:space="preserve"><value>Khoá quy tắc này?</value></data>
+  <data name="CareRule_DisableBody" xml:space="preserve"><value>Quy tắc sẽ không sinh việc nữa; những việc đã sinh vẫn giữ nguyên.</value></data>
+  <data name="CareRule_EnableTitle" xml:space="preserve"><value>Mở lại quy tắc này?</value></data>
+  <data name="CareRule_EnableBody" xml:space="preserve"><value>Quy tắc sẽ sinh việc trở lại ở lần chạy kế tiếp.</value></data>
+  <data name="CareRule_Disable" xml:space="preserve"><value>Khoá</value></data>
+  <data name="CareRule_Enable" xml:space="preserve"><value>Mở</value></data>
+  <data name="CareRule_OffsetHint" xml:space="preserve"><value>Số ngày lệch so với sự kiện; dấu phụ thuộc sự kiện (ví dụ hết hạn hợp đồng là số âm).</value></data>
+  <data name="CareRule_IsActiveHint" xml:space="preserve"><value>Đang áp dụng</value></data>
+  <data name="CareRuleEvent_Birthday" xml:space="preserve"><value>Sinh nhật khách hàng</value></data>
+  <data name="CareRuleEvent_ContractActivated" xml:space="preserve"><value>Hợp đồng có hiệu lực</value></data>
+  <data name="CareRuleEvent_ContractExpiring" xml:space="preserve"><value>Hợp đồng sắp hết hạn</value></data>
+  <data name="CareRuleEvent_FeedbackResolved" xml:space="preserve"><value>Phản hồi đã xử lý</value></data>
+  <data name="CareRuleEvent_NoRecentCare" xml:space="preserve"><value>Lâu chưa chăm sóc</value></data>
+  <data name="CareRule_Created" xml:space="preserve"><value>Đã thêm quy tắc chăm sóc.</value></data>
+  <data name="CareRule_Saved" xml:space="preserve"><value>Đã lưu quy tắc chăm sóc.</value></data>
+  <data name="CareRule_Enabled" xml:space="preserve"><value>Đã mở lại quy tắc.</value></data>
+  <data name="CareRule_Disabled" xml:space="preserve"><value>Đã khoá quy tắc.</value></data>
+  <data name="CareRule_JobsRun" xml:space="preserve"><value>Đã áp dụng quy tắc và chụp lịch sử điểm chăm sóc.</value></data>
+  <data name="CarePolicy_Section" xml:space="preserve"><value>Hạn mức chăm sóc theo hạng</value></data>
+  <data name="CarePolicy_SectionHint" xml:space="preserve"><value>Số ngày tối đa một khách có thể không được chăm sóc trước khi bị coi là bỏ quên.</value></data>
+  <data name="CarePolicy_MaxDays" xml:space="preserve"><value>Số ngày tối đa</value></data>
+  <data name="CarePolicy_Saved" xml:space="preserve"><value>Đã lưu hạn mức chăm sóc theo hạng.</value></data>
+  <data name="SlaPolicy_Section" xml:space="preserve"><value>Hạn SLA phản hồi</value></data>
+  <data name="SlaPolicy_SectionHint" xml:space="preserve"><value>Số giờ phản hồi đầu tiên và số giờ xử lý xong theo mức ưu tiên.</value></data>
+  <data name="SlaPolicy_FirstResponse" xml:space="preserve"><value>Giờ phản hồi đầu</value></data>
+  <data name="SlaPolicy_Resolve" xml:space="preserve"><value>Giờ xử lý xong</value></data>
+  <data name="SlaPolicy_Saved" xml:space="preserve"><value>Đã lưu hạn SLA phản hồi.</value></data>
+  <data name="Validation_CareRuleNameRequired" xml:space="preserve"><value>Vui lòng nhập tên quy tắc.</value></data>
+  <data name="Validation_CareRuleNameTooLong" xml:space="preserve"><value>Tên quy tắc tối đa 100 ký tự.</value></data>
+  <data name="Validation_CareRuleTypeRequired" xml:space="preserve"><value>Vui lòng chọn loại chăm sóc.</value></data>
+  <data name="Validation_CareRuleEventRequired" xml:space="preserve"><value>Vui lòng chọn sự kiện.</value></data>
+  <data name="Validation_CareRuleEventInvalid" xml:space="preserve"><value>Sự kiện không hợp lệ.</value></data>
+  <data name="Validation_CareRuleTierInvalid" xml:space="preserve"><value>Hạng lọc không hợp lệ.</value></data>
+  <data name="Validation_CareRuleOffsetInvalid" xml:space="preserve"><value>Số ngày lệch không đúng với sự kiện đã chọn.</value></data>
+  <data name="Validation_CarePolicyDaysInvalid" xml:space="preserve"><value>Số ngày phải từ 7 đến 730.</value></data>
+  <data name="Validation_CarePolicyTierInvalid" xml:space="preserve"><value>Hạng khách hàng không hợp lệ.</value></data>
+  <data name="Validation_SlaPriorityInvalid" xml:space="preserve"><value>Mức ưu tiên không hợp lệ.</value></data>
+  <data name="Validation_SlaHoursInvalid" xml:space="preserve"><value>Số giờ xử lý phải lớn hơn 0 và không nhỏ hơn số giờ phản hồi đầu.</value></data>
+  <data name="Error_CareRuleNotFound" xml:space="preserve"><value>Không tìm thấy quy tắc chăm sóc.</value></data>
+  <data name="Error_ContractFileRequired" xml:space="preserve"><value>Vui lòng chọn một tệp.</value></data>
+  <data name="Error_ContractFileType" xml:space="preserve"><value>Chỉ nhận tệp PDF, JPG, JPEG, PNG, DOC hoặc DOCX.</value></data>
+  <data name="Error_ContractFileTooLarge" xml:space="preserve"><value>Tệp vượt quá 10 MB.</value></data>
+  <data name="Error_ContractFileNotFound" xml:space="preserve"><value>Không tìm thấy tệp đính kèm.</value></data>
+  <data name="Care_Trend" xml:space="preserve"><value>So với lần chụp trước</value></data>
+  <data name="Care_Trend_NoData" xml:space="preserve"><value>Chưa có dữ liệu</value></data>
+  <data name="Care_Trend_Since" xml:space="preserve"><value>so với {0}</value></data>
+  <data name="Bell_MyCareUpcoming" xml:space="preserve"><value>Việc chăm sóc sắp tới</value></data>
+  <data name="Bell_Detail_MyCareUpcoming" xml:space="preserve"><value>Đến hạn trong 3 ngày tới</value></data>
+  <data name="Bell_Item_MyCareUpcoming" xml:space="preserve"><value>Việc ngày {0}</value></data>
+  <data name="ContractFile_Section" xml:space="preserve"><value>Tệp đính kèm hợp đồng</value></data>
+  <data name="ContractFile_SectionHint" xml:space="preserve"><value>Bản scan hợp đồng đã ký, phụ lục và giấy tờ liên quan.</value></data>
+  <data name="ContractFile_Upload" xml:space="preserve"><value>Tải tệp lên</value></data>
+  <data name="ContractFile_Limit" xml:space="preserve"><value>Tối đa 10 MB, định dạng PDF, JPG, JPEG, PNG, DOC hoặc DOCX.</value></data>
+  <data name="ContractFile_Empty" xml:space="preserve"><value>Chưa có tệp đính kèm</value></data>
+  <data name="ContractFile_EmptyHint" xml:space="preserve"><value>Tải lên bản scan hợp đồng đã ký để lưu cùng hợp đồng.</value></data>
+  <data name="ContractFile_Name" xml:space="preserve"><value>Tên tệp</value></data>
+  <data name="ContractFile_Size" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="ContractFile_UploadedBy" xml:space="preserve"><value>Người tải lên</value></data>
+  <data name="ContractFile_UploadedTime" xml:space="preserve"><value>Thời điểm</value></data>
+  <data name="ContractFile_Download" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="ContractFile_DeleteTitle" xml:space="preserve"><value>Xoá tệp đính kèm này?</value></data>
+  <data name="ContractFile_DeleteBody" xml:space="preserve"><value>Tệp sẽ bị xoá khỏi hợp đồng và không thể khôi phục.</value></data>
+  <data name="ContractFile_Uploaded" xml:space="preserve"><value>Đã tải tệp lên hợp đồng.</value></data>
+  <data name="ContractFile_Deleted" xml:space="preserve"><value>Đã xoá tệp đính kèm.</value></data>
+  <data name="Portal_ContractFilesHint" xml:space="preserve"><value>Tệp đính kèm của hợp đồng này.</value></data>
 </root>

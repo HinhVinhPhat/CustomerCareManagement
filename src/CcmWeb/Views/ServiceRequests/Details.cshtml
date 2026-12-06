@@ -1,0 +1,38 @@
+@model ServiceRequestDetailViewModel
+@{
+    ViewData["Title"] = L["ServiceRequest_DetailTitle", Model.RequestId];
+    ViewData["PageKey"] = "service-requests";
+}
+<header class="flex flex-wrap items-start justify-between gap-3 mb-5">
+    <div class="min-w-0">
+        <a href="/service-requests" class="text-sm text-muted">
+            <i class="fa-solid fa-arrow-left"></i> @L["ServiceRequest_Back"]
+        </a>
+        <h1 class="text-2xl font-bold mt-1">@L["ServiceRequest_DetailTitle", Model.RequestId]</h1>
+        <p class="text-sm text-muted mt-1">@Model.Title</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+        <partial name="_Badge" model="BadgeModel.Priority(Model.Priority)" />
+        <partial name="_Badge" model="BadgeModel.ServiceRequestStatus(Model.Status)" />
+    </div>
+</header>
+
+<partial name="_DetailInfo" model="Model" />
+
+@if (Model.IsClosed)
+{
+    <section class="card p-5 mt-4">
+        <p class="text-sm text-muted">
+            <i class="fa-solid fa-circle-check text-success" aria-hidden="true"></i>
+            @L["ServiceRequest_ClosedHint"]
+        </p>
+    </section>
+}
+else
+{
+    <div class="grid gap-4 lg:grid-cols-2 mt-4">
+        <partial name="_AssignPanel" model="Model" />
+        <partial name="_StatusPanel" model="Model" />
+    </div>
+}

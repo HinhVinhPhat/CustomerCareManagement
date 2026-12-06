@@ -5,6 +5,8 @@
             <tr>
                 <th>@L["Reports_Revenue_Month"]</th>
                 <th class="text-right">@L["Reports_Revenue_Contracts"]</th>
+                <th class="text-right">@L["Reports_Revenue_SubTotal"]</th>
+                <th class="text-right">@L["Reports_Revenue_Tax"]</th>
                 <th class="text-right">@L["Reports_Revenue_Amount"]</th>
             </tr>
         </thead>
@@ -16,6 +18,8 @@
                         @CultureInfo.CurrentUICulture.DateTimeFormat.GetMonthName(row.Month)
                     </td>
                     <td class="num" data-label="@L["Reports_Revenue_Contracts"]">@row.ContractCount</td>
+                    <td class="num" data-label="@L["Reports_Revenue_SubTotal"]">@Utils.FormatMoney(row.SubTotal)</td>
+                    <td class="num" data-label="@L["Reports_Revenue_Tax"]">@Utils.FormatMoney(row.TaxAmount)</td>
                     <td class="num" data-label="@L["Reports_Revenue_Amount"]">
                         @Utils.FormatMoney(row.Revenue)
                     </td>
@@ -26,6 +30,8 @@
             <tr class="font-bold">
                 <td data-label="@L["Reports_Revenue_Month"]">@L["Reports_Revenue_Total"]</td>
                 <td class="num" data-label="@L["Reports_Revenue_Contracts"]">@Model.ContractTotal</td>
+                <td class="num" data-label="@L["Reports_Revenue_SubTotal"]">@Utils.FormatMoney(Model.TotalSubTotal)</td>
+                <td class="num" data-label="@L["Reports_Revenue_Tax"]">@Utils.FormatMoney(Model.TotalTax)</td>
                 <td class="num" data-label="@L["Reports_Revenue_Amount"]">@Utils.FormatMoney(Model.Total)</td>
             </tr>
         </tfoot>

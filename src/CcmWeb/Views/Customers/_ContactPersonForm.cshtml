@@ -1,0 +1,70 @@
+@model ContactPersonFormViewModel
+@{
+    var customerId = Model.CustomerId;
+    var isEdit = Model.ContactPersonId.HasValue;
+    var action = isEdit
+        ? $"/customers/{customerId}/contacts/{Model.ContactPersonId}/edit"
+        : $"/customers/{customerId}/contacts/create";
+}
+<form method="post" action="@action" class="space-y-5">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="CustomerId" />
+    <input type="hidden" asp-for="ContactPersonId" />
+
+    <section class="card p-5">
+        <h2 class="font-semibold mb-1">@L["ContactPerson_Info"]</h2>
+        <p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
+
+        <div class="grid gap-4 md:grid-cols-2">
+            <div>
+                <label asp-for="FullName" class="block text-sm font-semibold mb-1 req"></label>
+                <input asp-for="FullName" class="input" maxlength="100" />
+                <span asp-validation-for="FullName" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div>
+                <label asp-for="Position" class="block text-sm font-semibold mb-1"></label>
+                <input asp-for="Position" class="input" maxlength="100" />
+                <span asp-validation-for="Position" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div>
+                <label asp-for="Role" class="block text-sm font-semibold mb-1 req"></label>
+                <select asp-for="Role" class="input">
+                    @foreach (var role in Model.RoleOptions)
+                    {
+                        <option value="@role">@L.Label("ContactPerson_Role", role)</option>
+                    }
+                </select>
+                <span asp-validation-for="Role" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div>
+                <label asp-for="Email" class="block text-sm font-semibold mb-1"></label>
+                <input asp-for="Email" type="email" class="input" maxlength="100" />
+                <span asp-validation-for="Email" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div>
+                <label asp-for="Phone" class="block text-sm font-semibold mb-1"></label>
+                <input asp-for="Phone" class="input" maxlength="15" />
+                <span asp-validation-for="Phone" class="block text-sm text-danger-ink min-h-5"></span>
+                <p class="text-xs text-muted mt-1">@L["ContactPerson_ContactHint"]</p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-6">
+                <input asp-for="IsPrimary" type="checkbox" class="h-4 w-4" />
+                <label asp-for="IsPrimary" class="text-sm font-semibold"></label>
+            </div>
+        </div>
+    </section>
+
+    <div asp-validation-summary="ModelOnly" class="text-sm text-danger-ink"></div>
+
+    <div class="flex items-center gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> @L["Common_Save"]
+        </button>
+        <a href="/customers/@customerId?tab=contacts" class="btn">@L["Common_Cancel"]</a>
+    </div>
+</form>

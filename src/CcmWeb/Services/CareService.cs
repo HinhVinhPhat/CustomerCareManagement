@@ -7,12 +7,18 @@ using Microsoft.EntityFrameworkCore;
 namespace CcmWeb.Services;
 
 /// <summary>
-/// The care schedule and the care log. The schedule keeps the meaning <c>vw_CareSchedule</c> gives it
-/// (latest care record of each active customer, appointment within seven days); the service only
-/// groups the rows for the tab. A care record is added, never edited or deleted.
+/// The care schedule, the open tasks and the care log. Every write goes through a procedure of file
+/// 07, so the lifecycle (only a Planned task can be completed, moved or cancelled), the schedule
+/// date rule and the next task planned in the same transaction all stay in the database.
 /// </summary>
 public sealed class CareService(ApplicationDbContext db, ILogger<CareService> logger) : ICareService
 {
+    /// <summary>Result set of <c>sp_AddCareTask</c>.</summary>
+    private sealed record NewCareRow(int CareId);
+
+    /// <summary>Result set of <c>sp_CompleteCare</c>.</summary>
+    private sealed record NextCareRow(int? NextCareId);
+
     public async Task<IReadOnlyList<CareScheduleRow>> GetScheduleAsync(CancellationToken ct = default)
     {
         var rows = await db.VwCareSchedules
@@ -35,10 +41,54 @@ public sealed class CareService(ApplicationDbContext db, ILogger<CareService> lo
         return rows;
     }
 
+    public async Task<CareMyTasksViewModel> GetMyTasksAsync(
+        int? employeeId, string? role, bool showAll, CancellationToken ct = default)
+    {
+        var query = db.VwMyCareTasks.AsNoTracking();
+
+        // "My tasks" means mine; a Manager may switch to the whole team.
+        var all = showAll && role == WorkConstants.Roles.Manager;
+
+        if (!all)
+        {
+            query = employeeId is null
+                ? query.Where(v => false)
+                : query.Where(v => v.AssignedEmployeeId == employeeId);
+        }
+
+        var rows = await query
+            .OrderBy(v => v.ScheduledDate)
+            .ThenBy(v => v.CustomerName)
+            .Select(v => new CareTaskRow(
+                v.CareId,
+                v.CustomerId,
+                v.CustomerName,
+                v.Phone,
+                v.Tier,
+                v.AssignedEmployeeId,
+                v.AssignedName,
+                v.CareType,
+                v.Content,
+                v.ScheduledDate,
+                v.DaysUntilDue,
+                v.ScheduleStatus,
+                v.ContractId,
+                v.FeedbackId,
+                v.ContactPersonId,
+                v.ContactPersonName,
+                v.RuleId,
+                v.RuleName))
+            .ToListAsync(ct);
+
+        return new CareMyTasksViewModel { Rows = rows, ShowAll = all };
+    }
+
     public async Task<CareSearchResult> SearchLogAsync(
         CareFilter filter, CancellationToken ct = default)
     {
-        var query = db.Cares.AsNoTracking();
+        // A Planned row has no CareDate and no performing employee; it is not history yet.
+        var query = db.Cares.AsNoTracking()
+            .Where(c => c.Status == WorkConstants.CareStatus.Done);
 
         if (!string.IsNullOrWhiteSpace(filter.Q))
         {
@@ -91,7 +141,7 @@ public sealed class CareService(ApplicationDbContext db, ILogger<CareService> lo
                 c.CustomerId,
                 c.Customer.CustomerName,
                 c.EmployeeId,
-                c.Employee.FullName,
+                c.Employee!.FullName,
                 c.CareType,
                 c.Content,
                 c.Result,
@@ -102,46 +152,215 @@ public sealed class CareService(ApplicationDbContext db, ILogger<CareService> lo
         return new CareSearchResult(rows, totalRows);
     }
 
-    public async Task<int> CreateAsync(
-        CareFormViewModel form, int employeeId, CancellationToken ct = default)
+    public async Task<CareTaskRow?> GetTaskAsync(int careId, CancellationToken ct = default) =>
+        await db.VwMyCareTasks
+            .AsNoTracking()
+            .Where(v => v.CareId == careId)
+            .Select(v => new CareTaskRow(
+                v.CareId,
+                v.CustomerId,
+                v.CustomerName,
+                v.Phone,
+                v.Tier,
+                v.AssignedEmployeeId,
+                v.AssignedName,
+                v.CareType,
+                v.Content,
+                v.ScheduledDate,
+                v.DaysUntilDue,
+                v.ScheduleStatus,
+                v.ContractId,
+                v.FeedbackId,
+                v.ContactPersonId,
+                v.ContactPersonName,
+                v.RuleId,
+                v.RuleName))
+            .FirstOrDefaultAsync(ct);
+
+    public async Task<int> CreateTaskAsync(
+        CareTaskFormViewModel form, CancellationToken ct = default)
     {
-        var customerId = form.CustomerId!.Value;
-        await LookupQueries.EnsureActiveCustomerAsync(db, customerId, ct);
-
-        var careDate = DateOnly.FromDateTime(DateTime.Today);
-
-        if (!CareRules.AppointmentIsValid(careDate, form.NextAppointmentDate))
-        {
-            throw new BusinessException("Error_NextAppointmentBeforeCare");
-        }
-
-        var care = new Care
-        {
-            CustomerId = customerId,
-            EmployeeId = employeeId,
-            CareDate = careDate,
-            CareType = form.CareType!,
-            Content = Trimmed(form.Content),
-            Result = Trimmed(form.Result),
-            // A score belongs to a Survey only; the database repeats the rule, this keeps it out.
-            SatisfactionScore = CareRules.NormaliseScore(form.CareType, form.SatisfactionScore),
-            NextAppointmentDate = form.NextAppointmentDate
-        };
-
-        db.Cares.Add(care);
-
         try
         {
-            await db.SaveChangesAsync(ct);
+            var rows = await db.Database
+                .SqlQueryRaw<NewCareRow>(
+                    "EXEC dbo.sp_AddCareTask @CustomerID = {0}, @AssignedEmployeeID = {1}, " +
+                    "@CareType = {2}, @ScheduledDate = {3}, @Content = {4}, @ContractID = {5}, " +
+                    "@ContactPersonID = {6}, @FeedbackID = {7}",
+                    form.CustomerId!.Value,
+                    form.AssignedEmployeeId!.Value,
+                    form.CareType!,
+                    form.ScheduledDate!.Value,
+                    (object?)Trimmed(form.Content) ?? DBNull.Value,
+                    (object?)form.ContractId ?? DBNull.Value,
+                    (object?)form.ContactPersonId ?? DBNull.Value,
+                    (object?)form.FeedbackId ?? DBNull.Value)
+                .ToListAsync(ct);
+
+            return rows.FirstOrDefault()?.CareId
+                ?? throw new BusinessException("Error_Unexpected");
         }
-        catch (DbUpdateException ex)
+        catch (Exception ex) when (ex is not BusinessException and not OperationCanceledException)
         {
-            logger.LogWarning(ex, "Recording a care visit failed.");
+            logger.LogWarning(ex, "Planning a care task failed.");
             throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
         }
-
-        return care.CareId;
     }
+
+    public async Task<int?> CompleteAsync(
+        CareCompleteFormViewModel form, CancellationToken ct = default)
+    {
+        try
+        {
+            var rows = await db.Database
+                .SqlQueryRaw<NextCareRow>(
+                    "EXEC dbo.sp_CompleteCare @CareID = {0}, @EmployeeID = {1}, @Result = {2}, " +
+                    "@Content = {3}, @SatisfactionScore = {4}, @NextScheduledDate = {5}, " +
+                    "@NextCareType = {6}",
+                    form.CareId,
+                    form.EmployeeId,
+                    form.Result!,
+                    (object?)Trimmed(form.Content) ?? DBNull.Value,
+                    (object?)form.SatisfactionScore ?? DBNull.Value,
+                    (object?)form.NextScheduledDate ?? DBNull.Value,
+                    (object?)form.NextCareType ?? DBNull.Value)
+                .ToListAsync(ct);
+
+            return rows.FirstOrDefault()?.NextCareId;
+        }
+        catch (Exception ex) when (ex is not BusinessException and not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Completing care task {CareID} failed.", form.CareId);
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task RescheduleAsync(
+        CareRescheduleFormViewModel form, CancellationToken ct = default)
+    {
+        try
+        {
+            await db.Database.ExecuteSqlRawAsync(
+                "EXEC dbo.sp_RescheduleCare @CareID = {0}, @NewDate = {1}, @AssignedEmployeeID = {2}",
+                [form.CareId, form.ScheduledDate!.Value, (object?)form.AssignedEmployeeId ?? DBNull.Value],
+                ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Rescheduling care task {CareID} failed.", form.CareId);
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task CancelAsync(
+        CareCancelFormViewModel form, CancellationToken ct = default)
+    {
+        try
+        {
+            await db.Database.ExecuteSqlRawAsync(
+                "EXEC dbo.sp_CancelCare @CareID = {0}, @Reason = {1}",
+                [form.CareId, form.Reason!.Trim()],
+                ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Cancelling care task {CareID} failed.", form.CareId);
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task<CareInsightsViewModel> GetInsightsAsync(CancellationToken ct = default)
+    {
+        try
+        {
+            var neglected = await db.VwNeglectedCustomers
+                .AsNoTracking()
+                .OrderByDescending(v => v.DaysOverLimit)
+                .Select(v => new NeglectedCustomerRow(
+                    v.CustomerId,
+                    v.CustomerName,
+                    v.Phone,
+                    v.Tier,
+                    v.OwnerName,
+                    v.LastCareDate,
+                    v.DaysSinceCare,
+                    v.MaxDaysWithoutCare,
+                    v.DaysOverLimit))
+                .ToListAsync(ct);
+
+            var health = await db.VwCustomerHealthTrends
+                .AsNoTracking()
+                .OrderBy(v => v.HealthScore)
+                .Select(v => new CustomerHealthRow(
+                    v.CustomerId,
+                    v.CustomerName,
+                    v.Tier,
+                    null,
+                    v.RecencyPart,
+                    v.SatisfactionPart,
+                    v.FeedbackPart,
+                    v.ContractPart,
+                    v.HealthScore,
+                    v.HealthStatus,
+                    v.ScoreChange,
+                    v.PreviousSnapshotDate))
+                .ToListAsync(ct);
+
+            return new CareInsightsViewModel { Neglected = neglected, Health = health };
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "The care insights could not be loaded.");
+            return new CareInsightsViewModel
+            {
+                ErrorKey = Utils.TranslateSqlError(ex) ?? "Error_Unexpected"
+            };
+        }
+    }
+
+    public async Task<IReadOnlyList<CareBirthdayRow>> GetBirthdaysThisMonthAsync(
+        CancellationToken ct = default)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        var rows = await db.Customers
+            .AsNoTracking()
+            .Where(c => c.IsActive
+                     && c.DateOfBirth != null
+                     && c.DateOfBirth.Value.Month == today.Month)
+            .OrderBy(c => c.DateOfBirth!.Value.Day)
+            .ThenBy(c => c.CustomerName)
+            .Select(c => new
+            {
+                c.CustomerId,
+                c.CustomerName,
+                c.Phone,
+                DateOfBirth = c.DateOfBirth!.Value
+            })
+            .ToListAsync(ct);
+
+        return rows
+            .Select(row =>
+            {
+                var thisYear = OccurrenceThisYear(row.DateOfBirth, today.Year);
+                var next = thisYear < today ? OccurrenceThisYear(row.DateOfBirth, today.Year + 1) : thisYear;
+
+                return new CareBirthdayRow(
+                    row.CustomerId,
+                    row.CustomerName,
+                    row.Phone,
+                    row.DateOfBirth,
+                    next.Year - row.DateOfBirth.Year,
+                    next.DayNumber - today.DayNumber);
+            })
+            .ToList();
+    }
+
+    /// <summary>29/02 in a common year is celebrated on 28/02, so the date always exists.</summary>
+    private static DateOnly OccurrenceThisYear(DateOnly dateOfBirth, int year) =>
+        dateOfBirth is { Month: 2, Day: 29 } && !DateTime.IsLeapYear(year)
+            ? new DateOnly(year, 2, 28)
+            : new DateOnly(year, dateOfBirth.Month, dateOfBirth.Day);
 
     public async Task<IReadOnlyList<CustomerOption>> GetCustomersAsync(CancellationToken ct = default) =>
         await LookupQueries.ActiveCustomersAsync(db, ct);

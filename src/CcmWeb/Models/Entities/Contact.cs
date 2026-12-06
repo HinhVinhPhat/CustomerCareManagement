@@ -19,7 +19,25 @@ public partial class Contact
 
     public string? Result { get; set; }
 
+    public string Direction { get; set; } = null!;
+
+    public int? CareId { get; set; }
+
+    public int? ContractId { get; set; }
+
+    public int? FeedbackId { get; set; }
+
+    public int? ContactPersonId { get; set; }
+
+    public virtual Care? Care { get; set; }
+
+    public virtual CustomerContactPerson? ContactPerson { get; set; }
+
+    public virtual Contract? Contract { get; set; }
+
     public virtual Customer Customer { get; set; } = null!;
 
     public virtual Employee Employee { get; set; } = null!;
+
+    public virtual Feedback? Feedback { get; set; }
 }

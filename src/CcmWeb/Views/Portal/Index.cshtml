@@ -1,0 +1,45 @@
+@model PortalHomeViewModel
+@{
+    Layout = "_PortalLayout";
+    ViewData["Title"] = L["Portal_Nav_Dashboard"];
+    ViewData["PageKey"] = "portal-dashboard";
+}
+
+<header class="mb-5">
+    <h1 class="text-2xl font-bold">@L["Portal_Title"]</h1>
+    <p class="text-sm text-muted mt-1">@L["Portal_Subtitle", Model.CustomerName]</p>
+</header>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+else
+{
+    <partial name="_PortalKpiCards" model="Model" />
+    <partial name="_PortalTodo" model="Model" />
+
+    <div class="grid lg:grid-cols-2 gap-4">
+        <section class="card overflow-hidden">
+            <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color:var(--border)">
+                <h2 class="font-semibold">
+                    <i class="fa-solid fa-file-contract text-primary"></i> @L["Portal_RecentContracts"]
+                </h2>
+                <a href="/portal/contracts" class="text-sm text-primary">@L["Common_ViewAll"]</a>
+            </div>
+            <partial name="_PortalContracts" model="Model.Contracts" />
+        </section>
+
+        <section class="card overflow-hidden">
+            <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color:var(--border)">
+                <h2 class="font-semibold">
+                    <i class="fa-solid fa-headset text-primary"></i> @L["Portal_OpenRequests"]
+                </h2>
+                <a href="/portal/requests" class="text-sm text-primary">@L["Common_ViewAll"]</a>
+            </div>
+            <partial name="_PortalRequests" model="Model.Requests" />
+        </section>
+    </div>
+}

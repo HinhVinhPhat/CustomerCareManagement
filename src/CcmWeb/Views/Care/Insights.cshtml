@@ -1,0 +1,166 @@
+@model CareInsightsViewModel
+@{
+    ViewData["Title"] = L["Care_Insights"];
+    ViewData["PageKey"] = "care";
+}
+<header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+        <a href="/care" class="text-sm text-muted">
+            <i class="fa-solid fa-arrow-left"></i> @L["Care_Back"]
+        </a>
+        <h1 class="text-2xl font-bold mt-1">@L["Care_Insights"]</h1>
+        <p class="text-sm text-muted mt-1">@L["Care_InsightsHint"]</p>
+    </div>
+</header>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card"><partial name="_BlockError" model="Model.ErrorKey" /></section>
+}
+else
+{
+    <section class="card overflow-hidden mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-user-clock text-warning-ink"></i> @L["Care_Neglected"]
+            </h2>
+            <span class="text-sm text-muted">@Model.Neglected.Count</span>
+        </div>
+
+        @if (Model.Neglected.Count == 0)
+        {
+            <p class="p-6 text-center text-sm text-muted">@L["Care_NoNeglected"]</p>
+        }
+        else
+        {
+            <div class="overflow-x-auto">
+                <table class="tbl tbl-cards">
+                    <thead>
+                        <tr>
+                            <th>@L["Common_Customer"]</th>
+                            <th>@L["Customer_Tier"]</th>
+                            <th>@L["Care_LastCare"]</th>
+                            <th>@L["Care_DaysSince"]</th>
+                            <th>@L["Care_OverLimit"]</th>
+                            <th>@L["Care_Owner"]</th>
+                            <th class="text-right">@L["Common_Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.Neglected)
+                        {
+                            <tr>
+                                <td data-label="@L["Common_Customer"]">
+                                    <a href="/customers/@row.CustomerId" class="hover:text-primary font-semibold">@row.CustomerName</a>
+                                    @if (!string.IsNullOrWhiteSpace(row.Phone))
+                                    {
+                                        <div class="text-xs text-muted">@row.Phone</div>
+                                    }
+                                </td>
+                                <td data-label="@L["Customer_Tier"]">
+                                    <partial name="_Badge" model="BadgeModel.Tier(row.Tier)" />
+                                </td>
+                                <td data-label="@L["Care_LastCare"]">@Utils.FormatDate(row.LastCareDate)</td>
+                                <td data-label="@L["Care_DaysSince"]">@row.DaysSinceCare</td>
+                                <td data-label="@L["Care_OverLimit"]">
+                                    <span class="text-danger-ink font-semibold">+@row.DaysOverLimit</span>
+                                </td>
+                                <td data-label="@L["Care_Owner"]">@row.OwnerName</td>
+                                <td data-label="@L["Common_Actions"]" class="text-right">
+                                    <a href="/care/create?customerId=@row.CustomerId&returnUrl=@Uri.EscapeDataString("/care/insights")"
+                                       class="btn !py-1 !px-2.5 !text-xs">
+                                        <i class="fa-solid fa-plus"></i> @L["Care_Add"]
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section class="card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-heart-pulse text-primary"></i> @L["Care_Health"]
+            </h2>
+            <span class="text-sm text-muted">@Model.Health.Count</span>
+        </div>
+
+        @if (Model.Health.Count == 0)
+        {
+            <p class="p-6 text-center text-sm text-muted">@L["Care_NoHealth"]</p>
+        }
+        else
+        {
+            <div class="overflow-x-auto">
+                <table class="tbl tbl-cards">
+                    <thead>
+                        <tr>
+                            <th>@L["Common_Customer"]</th>
+                            <th>@L["Customer_Tier"]</th>
+                            <th>@L["Care_HealthScore"]</th>
+                            <th>@L["Care_Trend"]</th>
+                            <th>@L["Care_HealthStatus"]</th>
+                            <th>@L["Care_HealthParts"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.Health)
+                        {
+                            <tr>
+                                <td data-label="@L["Common_Customer"]">
+                                    <a href="/customers/@row.CustomerId" class="hover:text-primary font-semibold">@row.CustomerName</a>
+                                </td>
+                                <td data-label="@L["Customer_Tier"]">
+                                    <partial name="_Badge" model="BadgeModel.Tier(row.Tier)" />
+                                </td>
+                                <td data-label="@L["Care_HealthScore"]" class="font-semibold">@row.HealthScore</td>
+                                <td data-label="@L["Care_Trend"]">
+                                    @if (row.ScoreChange is null)
+                                    {
+                                        <span class="text-xs text-muted">@L["Care_Trend_NoData"]</span>
+                                    }
+                                    else if (row.ScoreChange > 0)
+                                    {
+                                        <span class="text-success-ink font-semibold whitespace-nowrap">
+                                            <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
+                                            +@row.ScoreChange
+                                        </span>
+                                    }
+                                    else if (row.ScoreChange < 0)
+                                    {
+                                        <span class="text-danger-ink font-semibold whitespace-nowrap">
+                                            <i class="fa-solid fa-arrow-trend-down" aria-hidden="true"></i>
+                                            @row.ScoreChange
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted whitespace-nowrap">
+                                            <i class="fa-solid fa-minus" aria-hidden="true"></i> 0
+                                        </span>
+                                    }
+                                    @if (row.PreviousSnapshotDate is { } previous)
+                                    {
+                                        <span class="block text-xs text-muted">
+                                            @L["Care_Trend_Since", Utils.FormatDate(previous)]
+                                        </span>
+                                    }
+                                </td>
+                                <td data-label="@L["Care_HealthStatus"]">
+                                    <partial name="_Badge" model="BadgeModel.Health(row.HealthStatus)" />
+                                </td>
+                                <td data-label="@L["Care_HealthParts"]" class="text-xs text-muted">
+                                    @L["Care_HealthBreakdown", row.RecencyPart, row.SatisfactionPart ?? 0,
+                                        row.FeedbackPart ?? 0, row.ContractPart]
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}

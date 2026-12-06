@@ -1,0 +1,43 @@
+@model IReadOnlyList<PortalContractRow>
+@if (Model.Count == 0)
+{
+    <p class="px-4 py-6 text-sm text-muted">@L["Portal_NoContracts"]</p>
+}
+else
+{
+    <div class="overflow-x-auto">
+        <table class="tbl tbl-cards">
+            <thead>
+                <tr>
+                    <th>@L["Contract_Code"]</th>
+                    <th>@L["Contract_SignDate"]</th>
+                    <th>@L["Contract_EndDate"]</th>
+                    <th class="num">@L["Contract_Value"]</th>
+                    <th>@L["Contract_Status"]</th>
+                    <th class="text-right">@L["Common_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var contract in Model)
+                {
+                    <tr>
+                        <td data-label="@L["Contract_Code"]" class="font-semibold">
+                            <a href="/portal/contracts/@contract.ContractId" class="hover:text-primary">#@contract.ContractId</a>
+                        </td>
+                        <td data-label="@L["Contract_SignDate"]">@Utils.FormatDate(contract.SignDate)</td>
+                        <td data-label="@L["Contract_EndDate"]">@Utils.FormatDate(contract.EndDate)</td>
+                        <td data-label="@L["Contract_Value"]" class="num">@Utils.FormatMoney(contract.TotalValue)</td>
+                        <td data-label="@L["Contract_Status"]">
+                            <partial name="_Badge" model="BadgeModel.ContractStatus(contract.Status)" />
+                        </td>
+                        <td data-label="@L["Common_Actions"]" class="text-right">
+                            <a href="/portal/contracts/@contract.ContractId" class="btn !py-1 !px-2.5 !text-xs">
+                                <i class="fa-solid fa-eye"></i> @L["Common_View"]
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

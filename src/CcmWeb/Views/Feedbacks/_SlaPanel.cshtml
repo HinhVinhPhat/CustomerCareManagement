@@ -1,0 +1,62 @@
+@model FeedbackDetailViewModel
+<section class="card p-5 mt-4">
+    <h2 class="font-semibold mb-3">
+        <i class="fa-solid fa-stopwatch text-primary"></i> @L["Feedback_Sla"]
+    </h2>
+
+    @if (Model.Sla is { } sla)
+    {
+        <dl class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div>
+                <dt class="text-muted">@L["Feedback_DueDate"]</dt>
+                <dd class="font-semibold @(sla.IsOverdue ? "text-danger-ink" : null)">
+                    @Utils.FormatDate(sla.DueDate)
+                    @if (sla.HoursUntilDue is { } hours)
+                    {
+                        <span class="text-xs text-muted">
+                            (@(hours < 0 ? L["Feedback_HoursLate", -hours] : L["Feedback_HoursLeft", hours]))
+                        </span>
+                    }
+                </dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Feedback_FirstResponse"]</dt>
+                <dd class="font-semibold @(sla.FirstResponseBreached ? "text-danger-ink" : null)">
+                    @if (sla.FirstResponseTime is { } answered)
+                    {
+                        <span>@Utils.FormatDateTime(answered)</span>
+                    }
+                    else
+                    {
+                        <span>@L["Feedback_NoFirstResponse"]</span>
+                    }
+                    @if (sla.FirstResponseDueTime is { } deadline)
+                    {
+                        <span class="block text-xs text-muted">@L["Feedback_FirstResponseDue", Utils.FormatDateTime(deadline)]</span>
+                    }
+                </dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Feedback_Channel"]</dt>
+                <dd>@(Model.Channel is null ? "—" : L.Label("Feedback_Channel", Model.Channel))</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Feedback_Escalation"]</dt>
+                <dd>
+                    @if (Model.EscalationLevel == 0)
+                    {
+                        <span>@L["Feedback_EscalationNone"]</span>
+                    }
+                    else
+                    {
+                        <span class="badge b-danger">@L["Feedback_EscalationLevel", Model.EscalationLevel]</span>
+                    }
+                </dd>
+            </div>
+        </dl>
+    }
+    else
+    {
+        <p class="text-sm text-muted">@L["Feedback_SlaClosed"]</p>
+    }
+</section>

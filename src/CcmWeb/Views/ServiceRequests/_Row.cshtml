@@ -1,0 +1,43 @@
+@model ServiceRequestRow
+<tr>
+    <td data-label="@L["ServiceRequest_Priority"]">
+        <partial name="_Badge" model="BadgeModel.Priority(Model.Priority)" />
+    </td>
+    <td data-label="@L["Common_Customer"]">
+        <a href="/customers/@Model.CustomerId" class="hover:text-primary font-semibold">@Model.CustomerName</a>
+    </td>
+    <td data-label="@L["ServiceRequest_Type"]">@Model.TypeName</td>
+    <td data-label="@L["ServiceRequest_Title"]" class="max-w-sm">
+        <a href="/service-requests/@Model.RequestId" class="hover:text-primary">
+            <span class="line-clamp-2 break-words">@Model.Title</span>
+        </a>
+        @if (Model.ContractId is { } contractId)
+        {
+            <div class="text-xs text-muted mt-1">
+                <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
+                <a href="/contracts/@contractId" class="hover:text-primary">#@contractId</a>
+            </div>
+        }
+    </td>
+    <td data-label="@L["ServiceRequest_Status"]">
+        <partial name="_Badge" model="BadgeModel.ServiceRequestStatus(Model.Status)" />
+    </td>
+    <td data-label="@L["ServiceRequest_AssignedTo"]">
+        @if (Model.AssigneeName is { } name)
+        {
+            @name
+        }
+        else
+        {
+            <span class="text-warning">@L["ServiceRequest_Unassigned"]</span>
+        }
+    </td>
+    <td data-label="@L["ServiceRequest_CreatedTime"]" class="whitespace-nowrap">
+        @Utils.FormatDateTime(Model.CreatedTime)
+    </td>
+    <td data-label="@L["Common_Actions"]" class="text-right">
+        <a href="/service-requests/@Model.RequestId" class="btn !py-1 !px-2.5 !text-xs">
+            <i class="fa-solid fa-eye"></i> @L["Common_View"]
+        </a>
+    </td>
+</tr>

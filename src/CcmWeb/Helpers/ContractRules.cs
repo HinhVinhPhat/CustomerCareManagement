@@ -13,19 +13,29 @@ public static class ContractRules
     /// <summary>"Expiring soon" means a contract whose end date is inside this window (<c>vw_ExpiringContract</c>).</summary>
     public const int ExpiringSoonDays = 30;
 
-    /// <summary>Only a "Pending" contract can be signed (<c>sp_SignContract</c>).</summary>
-    public static bool CanSign(string? status) => status == WorkConstants.ContractStatus.Pending;
+    /// <summary>A "Draft" contract can be sent to the customer (<c>sp_SendContract</c>).</summary>
+    public static bool CanSend(string? status) => status == WorkConstants.ContractStatus.Draft;
+
+    /// <summary>An accepted ("AwaitingPayment") contract can be invoiced (<c>sp_IssueInvoice</c>).</summary>
+    public static bool CanIssueInvoice(string? status) =>
+        status == WorkConstants.ContractStatus.AwaitingPayment;
+
+    /// <summary>A submitted payment is confirmed or rejected by a Manager.</summary>
+    public static bool CanDecidePayment(string? status) =>
+        status == WorkConstants.ContractStatus.PaymentSubmitted;
 
     /// <summary>An "Active" or "Expired" contract can be renewed (<c>sp_RenewContract</c>).</summary>
     public static bool CanRenew(string? status) =>
         status is WorkConstants.ContractStatus.Active or WorkConstants.ContractStatus.Expired;
 
-    /// <summary>An "Active" or "Pending" contract can be cancelled (<c>sp_CancelContract</c>).</summary>
+    /// <summary>Cancel while the contract is still on its way to completion (requirements.md 3).</summary>
     public static bool CanCancel(string? status) =>
-        status is WorkConstants.ContractStatus.Active or WorkConstants.ContractStatus.Pending;
+        status is not null && WorkConstants.ContractStatus.Cancellable.Contains(status);
 
-    /// <summary>No action at all: a cancelled contract is final, and a finished one only expires.</summary>
-    public static bool HasAnyAction(string? status) => CanSign(status) || CanRenew(status) || CanCancel(status);
+    /// <summary>No action at all: a cancelled or rejected contract is final, a finished one only expires.</summary>
+    public static bool HasAnyAction(string? status) =>
+        CanSend(status) || CanIssueInvoice(status) || CanDecidePayment(status)
+        || CanRenew(status) || CanCancel(status);
 
     /// <summary>
     /// Reads the hidden <c>LinesJson</c> field. A hand-written or truncated value is treated as "no

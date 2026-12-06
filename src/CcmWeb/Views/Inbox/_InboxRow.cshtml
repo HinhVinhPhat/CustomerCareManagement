@@ -1,0 +1,63 @@
+@model ChatInboxRow
+@{
+    // "Chờ bao lâu" chỉ có nghĩa khi tin cuối là của khách; ai đã trả lời thì đồng hồ dừng (view tính sẵn).
+    string waitText = !Model.IsAwaitingReply ? L["Chat_Status_WaitingCustomer"].Value
+        : Model.WaitingMinutes < 60 ? L["Chat_WaitMinutes", Model.WaitingMinutes].Value
+        : L["Chat_WaitHours", Model.WaitingMinutes / 60].Value;
+
+    var waitBadge = !Model.IsAwaitingReply ? "b-neutral" : Model.IsSlaBreached ? "b-danger" : "b-warning";
+    var waitIcon = !Model.IsAwaitingReply ? "fa-reply" : Model.IsSlaBreached ? "fa-triangle-exclamation" : "fa-clock";
+}
+<tr class="hover:bg-soft align-top">
+    <td data-label="@L["Common_Customer"]">
+        <a href="/inbox/@Model.ConversationId" class="font-semibold text-primary hover:underline">
+            @Model.CustomerName
+        </a>
+        <div class="mt-1 flex flex-wrap items-center gap-2">
+            <partial name="_Badge" model="BadgeModel.Tier(Model.Tier)" />
+            @if (!string.IsNullOrWhiteSpace(Model.Phone))
+            {
+                <span class="text-xs text-muted">@Model.Phone</span>
+            }
+        </div>
+    </td>
+
+    <td data-label="@L["Inbox_ColWaiting"]">
+        <span class="badge @waitBadge">
+            <i class="fa-solid @waitIcon" aria-hidden="true"></i> @waitText
+        </span>
+        @if (Model.EscalationLevel >= 2)
+        {
+            <span class="badge b-danger mt-1">@L["Chat_Escalation2"]</span>
+        }
+        else if (Model.EscalationLevel == 1)
+        {
+            <span class="badge b-warning mt-1">@L["Chat_Escalation1"]</span>
+        }
+    </td>
+
+    <td data-label="@L["Inbox_ColAssignee"]">
+        @if (!string.IsNullOrWhiteSpace(Model.AssignedName))
+        {
+            <span>@Model.AssignedName</span>
+        }
+        else
+        {
+            <span class="text-muted">@L["Chat_Unassigned"]</span>
+        }
+    </td>
+
+    <td data-label="@L["Inbox_ColLastMessage"]" class="max-w-[320px]">
+        <span class="text-sm">@Model.LastMessagePreview</span>
+        @if (Model.LastMessageTime is { } sent)
+        {
+            <div class="text-xs text-muted mt-1">@Utils.FormatDateTime(sent)</div>
+        }
+    </td>
+
+    <td data-label="@L["Common_Actions"]">
+        <a href="/inbox/@Model.ConversationId" class="btn">
+            <i class="fa-solid fa-comment-dots"></i> @L["Inbox_Open"]
+        </a>
+    </td>
+</tr>

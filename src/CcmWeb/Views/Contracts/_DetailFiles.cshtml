@@ -1,0 +1,106 @@
+@model ContractDetailViewModel
+@{
+    // A Manager and a Sales member attach the signed scan; Support only reads and downloads it
+    // (requirements.md 5). The bytes are never printed here - the link goes to the download action.
+    var canManage = User.IsInRole(WorkConstants.Roles.Manager) || User.IsInRole(WorkConstants.Roles.Sales);
+}
+<section class="card overflow-hidden mb-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+        <div>
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-paperclip text-primary" aria-hidden="true"></i>
+                @L["ContractFile_Section"]
+            </h2>
+            <p class="text-sm text-muted mt-1">@L["ContractFile_SectionHint"]</p>
+        </div>
+        @if (Model.Files.Count > 0)
+        {
+            <span class="text-sm text-muted">@Model.Files.Count</span>
+        }
+    </div>
+
+    @if (Model.Files.Count == 0)
+    {
+        <div class="p-6 text-center">
+            <i class="fa-regular fa-file text-2xl text-muted" aria-hidden="true"></i>
+            <p class="mt-2 font-semibold">@L["ContractFile_Empty"]</p>
+            <p class="text-sm text-muted mt-1">@L["ContractFile_EmptyHint"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["ContractFile_Name"]</th>
+                        <th class="num">@L["ContractFile_Size"]</th>
+                        <th>@L["ContractFile_UploadedBy"]</th>
+                        <th>@L["ContractFile_UploadedTime"]</th>
+                        <th class="text-right">@L["Common_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var file in Model.Files)
+                    {
+                        <tr>
+                            <td data-label="@L["ContractFile_Name"]" class="font-semibold break-all">
+                                @file.FileName
+                            </td>
+                            <td data-label="@L["ContractFile_Size"]" class="num">
+                                @Utils.FormatFileSize(file.FileSize)
+                            </td>
+                            <td data-label="@L["ContractFile_UploadedBy"]">
+                                @(string.IsNullOrWhiteSpace(file.UploadedByName) ? "-" : file.UploadedByName)
+                            </td>
+                            <td data-label="@L["ContractFile_UploadedTime"]">
+                                @Utils.FormatDate(file.UploadedTime)
+                            </td>
+                            <td>
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <a href="/contracts/@Model.Header.ContractId/files/@file.FileId"
+                                       class="btn">
+                                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                                        @L["ContractFile_Download"]
+                                    </a>
+                                    @if (canManage)
+                                    {
+                                        <form method="post"
+                                              action="/contracts/@Model.Header.ContractId/files/@file.FileId/delete"
+                                              data-confirm
+                                              data-confirm-title="@L["ContractFile_DeleteTitle"]"
+                                              data-confirm-body="@L["ContractFile_DeleteBody"]">
+                                            <button type="submit" class="btn btn-danger">
+                                                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                                @L["Common_Delete"]
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (canManage)
+    {
+        <form method="post" asp-controller="Contracts" asp-action="UploadFile"
+              asp-route-id="@Model.Header.ContractId" enctype="multipart/form-data"
+              class="flex flex-wrap items-end gap-3 p-4 border-t border-line">
+            <div class="grow min-w-60">
+                <label class="block text-sm font-semibold mb-1" for="contractFileInput">
+                    @L["ContractFile_Upload"]
+                </label>
+                <input id="contractFileInput" type="file" name="file" class="input"
+                       accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required />
+                <p class="text-xs text-muted mt-1">@L["ContractFile_Limit"]</p>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-upload" aria-hidden="true"></i> @L["ContractFile_Upload"]
+            </button>
+        </form>
+    }
+</section>

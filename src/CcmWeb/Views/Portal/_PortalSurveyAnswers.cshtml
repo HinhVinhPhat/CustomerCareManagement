@@ -1,0 +1,39 @@
+@model IReadOnlyList<SurveyAnswerRow>
+@if (Model.Count == 0)
+{
+    <p class="p-6 text-center text-sm text-muted">@L["Portal_Survey_NoAnswers"]</p>
+}
+else
+{
+    <div class="overflow-x-auto">
+        <table class="tbl tbl-cards">
+            <thead>
+                <tr>
+                    <th>@L["Portal_Survey_AnsweredOn"]</th>
+                    <th>@L["Portal_Care_Type"]</th>
+                    <th class="text-right">@L["Survey_Csat"]</th>
+                    <th class="text-right">@L["Survey_Nps"]</th>
+                    <th>@L["Survey_Comment"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td data-label="@L["Portal_Survey_AnsweredOn"]" class="whitespace-nowrap">
+                            @Utils.FormatDateTime(row.SubmittedTime)
+                        </td>
+                        <td data-label="@L["Portal_Care_Type"]">
+                            @(row.CareType is null ? "—" : L.LabelOrCode("CareType", row.CareType))
+                        </td>
+                        <td class="num" data-label="@L["Survey_Csat"]">@row.CsatScore</td>
+                        <td class="num" data-label="@L["Survey_Nps"]">@(row.NpsScore?.ToString() ?? "—")</td>
+                        <td data-label="@L["Survey_Comment"]" class="max-w-xs break-words">
+                            @(string.IsNullOrWhiteSpace(row.Comment) ? "—" : row.Comment)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

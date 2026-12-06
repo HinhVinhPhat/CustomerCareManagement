@@ -75,6 +75,8 @@ body {
     font-size: 14px; background: var(--bg-card); color: var(--text);
 }
 .input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+/* The asterisk on a required field's label; each form prints the legend once (Common_RequiredHint). */
+.req::after { content: "*"; color: var(--danger); margin-left: 2px; }
 
 /* Badge: soft background, strong text - always with text, never colour alone. */
 .badge {
@@ -127,6 +129,9 @@ body {
 .tbl td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .tbl tbody tr:hover td { background: var(--bg-soft); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Numeric headers sit in the middle of their column: .tbl th is an element selector and would
+   otherwise win over .num, leaving the label at the left edge over right-aligned values. */
+.tbl th.num { text-align: center; }
 
 /* On a phone a wide table is unreadable and scrolling it sideways hides the actions. A table marked
    .tbl-cards turns each row into a card instead: the header row disappears and every cell shows the
@@ -219,6 +224,7 @@ body {
 .kpi-value { min-width: 0; font-size: 22px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
 .kpi-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
 .kpi-hint { font-size: 12px; color: var(--text-muted); }
+.kpi-note { margin-top: 4px; font-size: 11.5px; color: var(--text-muted); font-style: italic; }
 
 /* The wide card of the second row (revenue): a bigger number in a rectangle that spans several columns. */
 .kpi-wide { padding: 1.25rem 1.5rem; }
@@ -266,5 +272,73 @@ body {
 .suggest-name { font-weight: 600; }
 .suggest-type { font-size: 12px; color: var(--text-muted); }
 .suggest-empty, .suggest-loading { padding: 8px 10px; color: var(--text-muted); font-size: 13px; }
+
+/* ---------------------------------------------------------------- chat (M12) */
+/* The thread scrolls inside a fixed box, so the reply form stays reachable on a phone.
+   `white-space: pre-wrap` belongs to the message text only: on the bubble it would also render
+   the Razor indentation between the meta line and the text as empty lines (B04). */
+.chat-list {
+    display: flex; flex-direction: column; gap: 6px; padding: 16px 20px;
+    height: clamp(280px, 55vh, 560px); overflow-y: auto;
+    background: var(--bg-page);
+}
+.chat-row { display: flex; }
+.chat-row.mine { justify-content: flex-end; }
+.chat-bubble {
+    max-width: min(72%, 520px); padding: 9px 14px 10px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.chat-row.mine .chat-bubble {
+    background: var(--primary); border-color: var(--primary); color: var(--text-on-primary);
+    border-radius: 16px 16px 4px 16px;
+}
+.chat-meta { font-size: 11px; line-height: 1.4; color: var(--text-muted); margin-bottom: 3px; }
+.chat-row.mine .chat-meta { color: var(--text-on-primary); opacity: .75; }
+.chat-text { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+
+.chat-reply {
+    display: flex; align-items: flex-end; gap: 8px;
+    padding: 12px 16px; border-top: 1px solid var(--border);
+    background: var(--bg-card);
+}
+.chat-reply .input { resize: none; }
+
+@media (max-width: 480px) {
+    .chat-list { padding: 12px; gap: 4px; }
+    .chat-bubble { max-width: 86%; }
+}
+
+/* Read-only facts of a conversation: label left, value right, never a table for two columns. */
+.chat-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; margin: 0; }
+.chat-facts dt { color: var(--text-muted); }
+.chat-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- feedback history (M14) */
+/* A vertical line of changes: the newest state of a ticket, read top to bottom. */
+.feedback-history { list-style: none; margin: 0; padding: 0 0 0 20px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+.feedback-history::before {
+    content: ""; position: absolute; top: 4px; bottom: 4px; left: 5px;
+    width: 2px; background: var(--border);
+}
+.feedback-history li { position: relative; }
+.feedback-history li::before {
+    content: ""; position: absolute; left: -19px; top: 4px;
+    width: 8px; height: 8px; border-radius: 999px;
+    background: var(--primary); border: 2px solid var(--bg-soft);
+}
+
+/* ---------------------------------------------------------------- survey choices (M14) */
+/* Score buttons are radios in disguise, so a keyboard and a screen reader still work. */
+.survey-choice { display: inline-flex; cursor: pointer; }
+.survey-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.survey-choice span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 40px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-soft); font-size: 14px;
+}
+.survey-choice input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--text-on-primary); }
+.survey-choice input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

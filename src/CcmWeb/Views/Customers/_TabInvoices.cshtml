@@ -1,0 +1,68 @@
+@model CustomerDetailViewModel
+@* Read-only list of the invoices issued for this customer's contracts; the contract detail page owns
+   issuing, confirming and rejecting a payment. *@
+@if (Model.Invoices.Count == 0)
+{
+    <section class="card p-6 text-center text-sm text-muted">
+        <i class="fa-solid fa-file-invoice-dollar text-2xl" aria-hidden="true"></i>
+        <p class="mt-2">@L["Customer_NoInvoice"]</p>
+    </section>
+}
+else
+{
+    <section class="card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["Contract_InvoiceNo"]</th>
+                        <th>@L["Contract_Code"]</th>
+                        <th>@L["Contract_InvoiceIssuedDate"]</th>
+                        <th>@L["Contract_InvoiceDueDate"]</th>
+                        <th class="num">@L["Contract_InvoiceTotal"]</th>
+                        <th>@L["Invoice_Status"]</th>
+                        <th>@L["Contract_PaymentStatus"]</th>
+                        <th class="text-right">@L["Common_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var invoice in Model.Invoices)
+                    {
+                        <tr>
+                            <td data-label="@L["Contract_InvoiceNo"]" class="font-semibold">@invoice.InvoiceNo</td>
+                            <td data-label="@L["Contract_Code"]">
+                                <a href="/contracts/@invoice.ContractId" class="hover:text-primary">#@invoice.ContractId</a>
+                            </td>
+                            <td data-label="@L["Contract_InvoiceIssuedDate"]">@Utils.FormatDate(invoice.IssuedDate)</td>
+                            <td data-label="@L["Contract_InvoiceDueDate"]">@Utils.FormatDate(invoice.DueDate)</td>
+                            <td data-label="@L["Contract_InvoiceTotal"]" class="num">@Utils.FormatMoney(invoice.TotalAmount)</td>
+                            <td data-label="@L["Invoice_Status"]">
+                                <partial name="_Badge" model="BadgeModel.InvoiceStatus(invoice.Status)" />
+                            </td>
+                            <td data-label="@L["Contract_PaymentStatus"]">
+                                @if (invoice.PaymentStatus is { } paymentStatus)
+                                {
+                                    <partial name="_Badge" model="BadgeModel.PaymentStatus(paymentStatus)" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@L["Contract_NoPaymentYet"]</span>
+                                }
+                            </td>
+                            <td data-label="@L["Common_Actions"]" class="text-right whitespace-nowrap">
+                                <a href="/contracts/@invoice.ContractId/invoice" class="btn !py-1 !px-2.5 !text-xs"
+                                   title="@L["Invoice_ViewQr"]" aria-label="@L["Invoice_ViewQr"]">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                </a>
+                                <a href="/contracts/@invoice.ContractId" class="btn !py-1 !px-2.5 !text-xs"
+                                   title="@L["Common_View"]" aria-label="@L["Common_View"]">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}

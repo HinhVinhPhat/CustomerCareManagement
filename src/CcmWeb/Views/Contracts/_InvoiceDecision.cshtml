@@ -1,0 +1,44 @@
+@model InvoicePageViewModel
+@if (Model.CanDecidePayment)
+{
+    <section class="card p-5 mt-4">
+        <h2 class="font-semibold mb-1">@L["Invoice_DecisionTitle"]</h2>
+        <p class="text-sm text-muted mb-3">@L["Invoice_DecisionBody"]</p>
+        <div class="flex flex-wrap items-center gap-2">
+            <form method="post" asp-controller="Contracts" asp-action="ConfirmPayment" asp-route-id="@Model.ContractId"
+                  data-confirm
+                  data-confirm-title="@L["Contract_ConfirmPaymentTitle"]"
+                  data-confirm-body="@L["Contract_ConfirmPaymentBody"]">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-circle-check"></i> @L["Contract_ConfirmPayment"]
+                </button>
+            </form>
+            <button type="button" class="btn btn-danger" data-open-invoice-reject>
+                <i class="fa-solid fa-circle-xmark"></i> @L["Contract_RejectPayment"]
+            </button>
+        </div>
+
+        <dialog id="invoiceRejectDialog" class="confirm-dialog card p-5">
+            <h2 class="font-semibold">@L["Contract_RejectPaymentTitle"]</h2>
+            <p class="text-sm text-muted mt-1">@L["Contract_RejectPaymentBody"]</p>
+            <form method="post" asp-controller="Contracts" asp-action="RejectPayment" asp-route-id="@Model.ContractId" class="mt-4">
+                <label class="block text-sm font-semibold mb-1" for="invoiceRejectReason">@L["Contract_RejectPaymentReason"]</label>
+                <textarea id="invoiceRejectReason" name="reason" class="input" rows="3" maxlength="300" required></textarea>
+                <div class="flex justify-end gap-2 mt-4">
+                    <button type="button" class="btn" data-close-invoice-reject>@L["Common_Cancel"]</button>
+                    <button type="submit" class="btn btn-danger">@L["Contract_RejectPayment"]</button>
+                </div>
+            </form>
+        </dialog>
+
+        <script>
+            (function () {
+                var dialog = document.getElementById('invoiceRejectDialog');
+                var open = document.querySelector('[data-open-invoice-reject]');
+                var close = document.querySelector('[data-close-invoice-reject]');
+                if (open) open.addEventListener('click', function () { dialog.showModal(); });
+                if (close) close.addEventListener('click', function () { dialog.close(); });
+            })();
+        </script>
+    </section>
+}

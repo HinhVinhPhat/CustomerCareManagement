@@ -1,0 +1,47 @@
+@model ServiceRequestDetailViewModel
+@{
+    // Cancelled is its own confirmed action below, so it is not an option of this form.
+    var statuses = WorkConstants.ServiceRequestStatus.All
+        .Where(status => status != WorkConstants.ServiceRequestStatus.Cancelled)
+        .ToArray();
+}
+<section class="card p-5">
+    <h2 class="font-semibold">@L["ServiceRequest_StatusTitle"]</h2>
+
+    @if (!Model.HasAssignee)
+    {
+        @* The rule the database enforces with 50024 is explained before the action. *@
+        <p class="text-sm text-warning mt-1">@L["ServiceRequest_NeedsAssigneeHint"]</p>
+    }
+
+    <form method="post" action="/service-requests/@Model.RequestId/status" class="mt-4">
+        @Html.AntiForgeryToken()
+        <label class="block text-sm font-semibold mb-1" for="status">@L["ServiceRequest_Status"]</label>
+        <select id="status" name="status" class="input" required>
+            @foreach (var status in statuses)
+            {
+                <option value="@status" selected="@(status == Model.Status)">@L.Label("ServiceRequest_Status", status)</option>
+            }
+        </select>
+
+        <label class="block text-sm font-semibold mb-1 mt-4" for="statusResponse">@L["ServiceRequest_ResponseLabel"]</label>
+        <textarea id="statusResponse" name="response" class="input" rows="3" maxlength="1000"
+                  placeholder="@L["ServiceRequest_ResponsePlaceholder"]"></textarea>
+        <p class="text-xs text-muted mt-1">@L["ServiceRequest_ResponseHint"]</p>
+
+        <button type="submit" class="btn btn-primary mt-4">
+            <i class="fa-solid fa-arrows-rotate"></i> @L["ServiceRequest_UpdateStatus"]
+        </button>
+    </form>
+
+    <form method="post" action="/service-requests/@Model.RequestId/status" class="mt-4 pt-4 border-t border-line"
+          data-confirm
+          data-confirm-title="@L["ServiceRequest_CancelTitle"]"
+          data-confirm-body="@L["ServiceRequest_CancelBody"]">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="status" value="@WorkConstants.ServiceRequestStatus.Cancelled" />
+        <button type="submit" class="btn btn-danger">
+            <i class="fa-solid fa-ban"></i> @L["ServiceRequest_Cancel"]
+        </button>
+    </form>
+</section>

@@ -17,5 +17,11 @@ public partial class VwContractDetail
 
     public decimal UnitPrice { get; set; }
 
+    public decimal TaxRate { get; set; }
+
+    public decimal? LineSubTotal { get; set; }
+
+    public decimal? LineTaxAmount { get; set; }
+
     public decimal? LineTotal { get; set; }
 }

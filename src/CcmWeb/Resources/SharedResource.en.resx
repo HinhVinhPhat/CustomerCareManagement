@@ -1,1303 +1,511 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    SharedResource.en.resx - the ENGLISH copy of every key in SharedResource.resx.
-    Both files must always carry exactly the same key set (a unit test enforces it).
-  -->
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-
-  <!-- Application shell -->
-  <data name="App_Name" xml:space="preserve">
-    <value>Customer Care Management</value>
-  </data>
-  <data name="Common_Save" xml:space="preserve">
-    <value>Save</value>
-  </data>
-  <data name="Common_BackToDashboard" xml:space="preserve">
-    <value>Back to the dashboard</value>
-  </data>
-
-  <!-- Sidebar -->
-  <data name="Nav_Dashboard" xml:space="preserve">
-    <value>Dashboard</value>
-  </data>
-  <data name="Nav_Customers" xml:space="preserve">
-    <value>Customers</value>
-  </data>
-  <data name="Nav_Contracts" xml:space="preserve">
-    <value>Contracts</value>
-  </data>
-  <data name="Nav_Contacts" xml:space="preserve">
-    <value>Contacts</value>
-  </data>
-  <data name="Nav_Care" xml:space="preserve">
-    <value>Care</value>
-  </data>
-  <data name="Nav_Feedback" xml:space="preserve">
-    <value>Feedback</value>
-  </data>
-  <data name="Nav_Reports" xml:space="preserve">
-    <value>Reports</value>
-  </data>
-  <data name="Nav_Administration" xml:space="preserve">
-    <value>Administration</value>
-  </data>
-  <data name="Nav_Settings" xml:space="preserve">
-    <value>Settings</value>
-  </data>
-  <data name="Nav_ComingSoon" xml:space="preserve">
-    <value>arrives in a later module</value>
-  </data>
-
-  <!-- Topbar -->
-  <data name="Topbar_OpenMenu" xml:space="preserve">
-    <value>Open menu</value>
-  </data>
-  <data name="Topbar_SearchPlaceholder" xml:space="preserve">
-    <value>Search customers by name, email or phone</value>
-  </data>
-  <data name="Topbar_SearchLabel" xml:space="preserve">
-    <value>Search customers</value>
-  </data>
-  <data name="Topbar_SignOut" xml:space="preserve">
-    <value>Sign out</value>
-  </data>
-  <data name="Topbar_Language" xml:space="preserve">
-    <value>Language</value>
-  </data>
-  <data name="Topbar_Theme" xml:space="preserve">
-    <value>Appearance</value>
-  </data>
-
-  <!-- Labels of coded values (see ccm-language section 4) -->
-  <data name="Setting_Language" xml:space="preserve">
-    <value>Display language</value>
-  </data>
-  <data name="Setting_Theme" xml:space="preserve">
-    <value>Appearance</value>
-  </data>
-  <data name="Language_vi" xml:space="preserve">
-    <value>Vietnamese</value>
-  </data>
-  <data name="Language_en" xml:space="preserve">
-    <value>English</value>
-  </data>
-  <data name="Theme_light" xml:space="preserve">
-    <value>Light</value>
-  </data>
-  <data name="Theme_dark" xml:space="preserve">
-    <value>Dark</value>
-  </data>
-  <data name="Role_Manager" xml:space="preserve">
-    <value>Manager</value>
-  </data>
-  <data name="Role_Sales" xml:space="preserve">
-    <value>Sales</value>
-  </data>
-  <data name="Role_Support" xml:space="preserve">
-    <value>Support</value>
-  </data>
-
-  <!-- Sign-in page -->
-  <data name="Login_Title" xml:space="preserve">
-    <value>Sign in</value>
-  </data>
-  <data name="Login_Subtitle" xml:space="preserve">
-    <value>Use your employee account.</value>
-  </data>
-  <data name="Login_Username" xml:space="preserve">
-    <value>Username</value>
-  </data>
-  <data name="Login_Password" xml:space="preserve">
-    <value>Password</value>
-  </data>
-  <data name="Login_ShowPassword" xml:space="preserve">
-    <value>Show password</value>
-  </data>
-  <data name="Login_Tagline" xml:space="preserve">
-    <value>Know what your customers need, before they have to ask.</value>
-  </data>
-  <data name="Login_TaglineDetail" xml:space="preserve">
-    <value>Expiring contracts, care schedules and feedback waiting to be handled — all in one place.</value>
-  </data>
-  <data name="Login_ProjectNote" xml:space="preserve">
-    <value>Database course project</value>
-  </data>
-  <data name="Login_DemoAccounts" xml:space="preserve">
-    <value>Demo accounts (password 123456):</value>
-  </data>
-  <data name="Validation_UsernameRequired" xml:space="preserve">
-    <value>Enter your username.</value>
-  </data>
-  <data name="Validation_PasswordRequired" xml:space="preserve">
-    <value>Enter your password.</value>
-  </data>
-  <data name="Error_InvalidCredentials" xml:space="preserve">
-    <value>Incorrect username or password.</value>
-  </data>
-  <data name="Error_AccountLocked" xml:space="preserve">
-    <value>This account has been locked. Please contact an administrator.</value>
-  </data>
-
-  <!-- Notification bell -->
-  <data name="Bell_Notifications" xml:space="preserve">
-    <value>Notifications</value>
-  </data>
-  <data name="Bell_NeedsAttention" xml:space="preserve">
-    <value>Needs attention</value>
-  </data>
-  <data name="Bell_ExpiringContracts" xml:space="preserve">
-    <value>Contracts expiring soon</value>
-  </data>
-  <data name="Bell_OverdueFeedback" xml:space="preserve">
-    <value>Overdue feedback</value>
-  </data>
-  <data name="Bell_CareDue" xml:space="preserve">
-    <value>Care due today or overdue</value>
-  </data>
-  <data name="Bell_DetailNote" xml:space="preserve">
-    <value>The detail lists arrive with their own modules.</value>
-  </data>
-
-  <!-- Landing page (replaced by the real dashboard in M05) -->
-  <data name="Dashboard_SignedInAs" xml:space="preserve">
-    <value>Signed in as {0} · {1}</value>
-  </data>
-  <data name="Dashboard_FrameTitle" xml:space="preserve">
-    <value>Application frame in place</value>
-  </data>
-  <data name="Dashboard_FrameBody" xml:space="preserve">
-    <value>The layout, the database connection, the audit-log hook and sign-in with role permissions are working. The figures, the chart and the three lists come from sp_DashboardSummary and are built in M05, together with the report pages.</value>
-  </data>
-
-  <!-- Error pages -->
-  <data name="Error_AccessDeniedTitle" xml:space="preserve">
-    <value>Access denied</value>
-  </data>
-  <data name="Error_AccessDeniedBody" xml:space="preserve">
-    <value>Your role ({0}) is not allowed to open this page. If you believe this is a mistake, ask a manager to check your account.</value>
-  </data>
-  <data name="Error_Title" xml:space="preserve">
-    <value>Something went wrong</value>
-  </data>
-  <data name="Error_Body" xml:space="preserve">
-    <value>The action could not be completed. Nothing was saved. Please try again, and tell the administrator if it keeps happening.</value>
-  </data>
-  <data name="Error_Reference" xml:space="preserve">
-    <value>Reference</value>
-  </data>
-
-  <!-- Settings page -->
-  <data name="Settings_SystemTitle" xml:space="preserve">
-    <value>System defaults</value>
-  </data>
-  <data name="Settings_SystemHint" xml:space="preserve">
-    <value>Used by every employee who has not chosen a value of their own.</value>
-  </data>
-  <data name="Settings_Column_Setting" xml:space="preserve">
-    <value>Setting</value>
-  </data>
-  <data name="Settings_Column_Value" xml:space="preserve">
-    <value>Value</value>
-  </data>
-  <data name="Settings_Column_Updated" xml:space="preserve">
-    <value>Updated</value>
-  </data>
-  <data name="Settings_Saved" xml:space="preserve">
-    <value>Settings saved.</value>
-  </data>
-
-  <!-- Business messages (SQL errors and rules); never the raw text from SQL Server -->
-  <data name="Error_UnknownSetting" xml:space="preserve">
-    <value>That setting does not exist.</value>
-  </data>
-  <data name="Error_SettingValueInvalid" xml:space="preserve">
-    <value>That value is not allowed for this setting.</value>
-  </data>
-  <data name="Error_SettingAlreadyExists" xml:space="preserve">
-    <value>That setting already exists.</value>
-  </data>
-  <data name="Error_ContractHasNoLines" xml:space="preserve">
-    <value>A contract needs at least one detail line.</value>
-  </data>
-  <data name="Error_FeedbackNotFound" xml:space="preserve">
-    <value>Feedback not found.</value>
-  </data>
-  <data name="Error_EmployeeNotFound" xml:space="preserve">
-    <value>Employee not found.</value>
-  </data>
-  <data name="Error_FeedbackNeedsAssignee" xml:space="preserve">
-    <value>Assign an employee before moving the feedback to a processing status.</value>
-  </data>
-  <data name="Error_CustomerHasContracts" xml:space="preserve">
-    <value>This customer still has contracts and cannot be deleted.</value>
-  </data>
-  <data name="Error_CustomerNotActive" xml:space="preserve">
-    <value>The customer does not exist or is no longer active.</value>
-  </data>
-  <data name="Error_EmployeeInvalid" xml:space="preserve">
-    <value>Invalid employee.</value>
-  </data>
-  <data name="Error_ContractDetailInvalid" xml:space="preserve">
-    <value>The contract detail data is not valid.</value>
-  </data>
-  <data name="Error_ProductDuplicated" xml:space="preserve">
-    <value>The same product appears twice in one contract.</value>
-  </data>
-  <data name="Error_ProductNotFound" xml:space="preserve">
-    <value>Product not found.</value>
-  </data>
-  <data name="Error_QuantityInvalid" xml:space="preserve">
-    <value>Invalid quantity.</value>
-  </data>
-  <data name="Error_FeedbackStatusInvalid" xml:space="preserve">
-    <value>Invalid feedback status.</value>
-  </data>
-  <data name="Error_ContractNotFound" xml:space="preserve">
-    <value>Contract not found.</value>
-  </data>
-  <data name="Error_ContractStatusForbids" xml:space="preserve">
-    <value>The contract status does not allow this action.</value>
-  </data>
-  <data name="Error_DateInvalid" xml:space="preserve">
-    <value>Invalid date.</value>
-  </data>
-  <data name="Error_BusinessCustomerNoGender" xml:space="preserve">
-    <value>A business customer cannot have a gender or a date of birth.</value>
-  </data>
-  <data name="Error_CustomerNeedsContact" xml:space="preserve">
-    <value>Enter at least an email or a phone number.</value>
-  </data>
-  <data name="Error_SurveyScoreOnly" xml:space="preserve">
-    <value>The 1-5 satisfaction score is only used for the Survey care type.</value>
-  </data>
-  <data name="Error_NextAppointmentBeforeCare" xml:space="preserve">
-    <value>The next appointment date cannot be before the care date.</value>
-  </data>
-  <data name="Error_RecordReferenced" xml:space="preserve">
-    <value>This record is still referenced elsewhere.</value>
-  </data>
-  <data name="Error_DatabaseRule" xml:space="preserve">
-    <value>The data does not satisfy a database rule.</value>
-  </data>
-  <data name="Error_CustomerEmailTaken" xml:space="preserve">
-    <value>This email already belongs to another customer.</value>
-  </data>
-  <data name="Error_DepartmentHasManager" xml:space="preserve">
-    <value>This department already has a manager.</value>
-  </data>
-  <data name="Error_DuplicateData" xml:space="preserve">
-    <value>Duplicate data (email, phone, name...).</value>
-  </data>
-  <data name="Error_Unexpected" xml:space="preserve">
-    <value>Something went wrong; the action was not completed.</value>
-  </data>
-
-  <!-- ===== M02: shared by the lists (M03-M06 reuse these) ===== -->
-  <data name="Common_Search" xml:space="preserve">
-    <value>Search</value>
-  </data>
-  <data name="Common_ClearFilters" xml:space="preserve">
-    <value>Clear filters</value>
-  </data>
-  <data name="Common_Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="Common_Confirm" xml:space="preserve">
-    <value>Confirm</value>
-  </data>
-  <data name="Common_Edit" xml:space="preserve">
-    <value>Edit</value>
-  </data>
-  <data name="Common_View" xml:space="preserve">
-    <value>View</value>
-  </data>
-  <data name="Common_ViewAll" xml:space="preserve">
-    <value>View all</value>
-  </data>
-  <data name="Common_Actions" xml:space="preserve">
-    <value>Actions</value>
-  </data>
-  <data name="Common_TryAgain" xml:space="preserve">
-    <value>Please try again, or tell an administrator.</value>
-  </data>
-  <data name="Common_FirstPage" xml:space="preserve">
-    <value>First page</value>
-  </data>
-  <data name="List_ShowingRange" xml:space="preserve">
-    <value>Showing {0}-{1} of {2} results</value>
-  </data>
-  <data name="List_RowsPerPage" xml:space="preserve">
-    <value>Rows per page</value>
-  </data>
-  <data name="List_Pagination" xml:space="preserve">
-    <value>Pagination</value>
-  </data>
-  <data name="List_PreviousPage" xml:space="preserve">
-    <value>Previous page</value>
-  </data>
-  <data name="List_NextPage" xml:space="preserve">
-    <value>Next page</value>
-  </data>
-
-  <!-- ===== M02: customer screens ===== -->
-  <data name="Customer_Add" xml:space="preserve">
-    <value>Add customer</value>
-  </data>
-  <data name="Customer_EditTitle" xml:space="preserve">
-    <value>Edit customer</value>
-  </data>
-  <data name="Customer_BackToList" xml:space="preserve">
-    <value>Customer list</value>
-  </data>
-  <data name="Customer_BackToDetail" xml:space="preserve">
-    <value>Customer detail</value>
-  </data>
-  <data name="Customer_SearchLabel" xml:space="preserve">
-    <value>Search</value>
-  </data>
-  <data name="Customer_SearchPlaceholder" xml:space="preserve">
-    <value>Name, email or phone</value>
-  </data>
-  <data name="Customer_AllTiers" xml:space="preserve">
-    <value>All tiers</value>
-  </data>
-  <data name="Customer_AllOwners" xml:space="preserve">
-    <value>All employees</value>
-  </data>
-  <data name="Customer_OnlyMine" xml:space="preserve">
-    <value>Only my customers</value>
-  </data>
-  <data name="Customer_IncludeInactive" xml:space="preserve">
-    <value>Include deactivated customers</value>
-  </data>
-  <data name="Customer_Field_Name" xml:space="preserve">
-    <value>Customer name</value>
-  </data>
-  <data name="Customer_Field_Contact" xml:space="preserve">
-    <value>Contact</value>
-  </data>
-  <data name="Customer_Field_Email" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="Customer_Field_Phone" xml:space="preserve">
-    <value>Phone number</value>
-  </data>
-  <data name="Customer_Field_Type" xml:space="preserve">
-    <value>Customer type</value>
-  </data>
-  <data name="Customer_Field_Gender" xml:space="preserve">
-    <value>Gender</value>
-  </data>
-  <data name="Customer_Field_DateOfBirth" xml:space="preserve">
-    <value>Date of birth</value>
-  </data>
-  <data name="Customer_Field_Address" xml:space="preserve">
-    <value>Address</value>
-  </data>
-  <data name="Customer_Field_Province" xml:space="preserve">
-    <value>Province/City</value>
-  </data>
-  <data name="Customer_Field_Ward" xml:space="preserve">
-    <value>Ward/Commune</value>
-  </data>
-  <data name="Customer_Field_AddressDetail" xml:space="preserve">
-    <value>Street address</value>
-  </data>
-  <data name="Customer_Address_SelectProvince" xml:space="preserve">
-    <value>-- Select a province/city --</value>
-  </data>
-  <data name="Customer_Address_SelectWard" xml:space="preserve">
-    <value>-- Select a ward/commune --</value>
-  </data>
-  <data name="Customer_Address_DetailPlaceholder" xml:space="preserve">
-    <value>e.g. 12 Le Loi</value>
-  </data>
-  <data name="Customer_Address_LegacyHint" xml:space="preserve">
-    <value>The old address is kept as it was. Choose a province/city and ward/commune only if you want to update it.</value>
-  </data>
-  <data name="Customer_Address_LoadError" xml:space="preserve">
-    <value>Could not load the ward list. Please try again.</value>
-  </data>
-  <data name="Customer_Field_Source" xml:space="preserve">
-    <value>Source</value>
-  </data>
-  <data name="Customer_Field_Owner" xml:space="preserve">
-    <value>Owner</value>
-  </data>
-  <data name="Customer_Field_Tier" xml:space="preserve">
-    <value>Tier</value>
-  </data>
-  <data name="Customer_Field_CreatedDate" xml:space="preserve">
-    <value>Created</value>
-  </data>
-  <data name="Customer_Field_TotalValue" xml:space="preserve">
-    <value>Total contract value</value>
-  </data>
-  <data name="Customer_Gender_Unset" xml:space="preserve">
-    <value>Not specified</value>
-  </data>
-  <data name="Customer_Owner_Unset" xml:space="preserve">
-    <value>Unassigned</value>
-  </data>
-  <data name="Customer_YearsOld" xml:space="preserve">
-    <value>{0} years old</value>
-  </data>
-  <data name="Customer_NoMatch" xml:space="preserve">
-    <value>No customer matches these filters</value>
-  </data>
-  <data name="Customer_NoMatchHint" xml:space="preserve">
-    <value>Try another keyword, or clear a filter.</value>
-  </data>
-  <data name="Customer_NoneYet" xml:space="preserve">
-    <value>There are no customers yet</value>
-  </data>
-  <data name="Customer_NoneYetHint" xml:space="preserve">
-    <value>Add the first customer to get started.</value>
-  </data>
-  <data name="Customer_NoPage" xml:space="preserve">
-    <value>This page has no data</value>
-  </data>
-  <data name="Customer_NoPageHint" xml:space="preserve">
-    <value>The list may have changed. Go back to the first page.</value>
-  </data>
-  <data name="Customer_Created" xml:space="preserve">
-    <value>The customer was added.</value>
-  </data>
-  <data name="Customer_Updated" xml:space="preserve">
-    <value>The changes were saved.</value>
-  </data>
-  <data name="Customer_Deactivate" xml:space="preserve">
-    <value>Deactivate</value>
-  </data>
-  <data name="Customer_Reactivate" xml:space="preserve">
-    <value>Reactivate</value>
-  </data>
-  <data name="Customer_DeactivateTitle" xml:space="preserve">
-    <value>Deactivate this customer?</value>
-  </data>
-  <data name="Customer_DeactivateBody" xml:space="preserve">
-    <value>The customer leaves the default list. The data is kept and it can be reactivated.</value>
-  </data>
-  <data name="Customer_ReactivateTitle" xml:space="preserve">
-    <value>Reactivate this customer?</value>
-  </data>
-  <data name="Customer_ReactivateBody" xml:space="preserve">
-    <value>The customer returns to the default list.</value>
-  </data>
-  <data name="Customer_Deactivated" xml:space="preserve">
-    <value>The customer was deactivated.</value>
-  </data>
-  <data name="Customer_Reactivated" xml:space="preserve">
-    <value>The customer was reactivated.</value>
-  </data>
-  <data name="Customer_Tabs" xml:space="preserve">
-    <value>Customer information</value>
-  </data>
-  <data name="Customer_TabOverview" xml:space="preserve">
-    <value>Overview</value>
-  </data>
-  <data name="Customer_TabContracts" xml:space="preserve">
-    <value>Contracts</value>
-  </data>
-  <data name="Customer_TabHistory" xml:space="preserve">
-    <value>Interaction history</value>
-  </data>
-  <data name="Customer_TabFeedback" xml:space="preserve">
-    <value>Feedback</value>
-  </data>
-  <data name="Customer_ContractCount" xml:space="preserve">
-    <value>Contracts</value>
-  </data>
-  <data name="Customer_AverageSatisfaction" xml:space="preserve">
-    <value>Average satisfaction</value>
-  </data>
-  <data name="Customer_NoScore" xml:space="preserve">
-    <value>No score yet</value>
-  </data>
-  <data name="Customer_OpenFeedback" xml:space="preserve">
-    <value>Open feedback</value>
-  </data>
-  <data name="Customer_NextAppointment" xml:space="preserve">
-    <value>Next appointment</value>
-  </data>
-  <data name="Customer_NoAppointment" xml:space="preserve">
-    <value>No appointment in the next seven days.</value>
-  </data>
-  <data name="Customer_NoContract" xml:space="preserve">
-    <value>This customer has no contract yet.</value>
-  </data>
-  <data name="Customer_NoInteraction" xml:space="preserve">
-    <value>No interaction has been recorded yet.</value>
-  </data>
-  <data name="Customer_NoFeedback" xml:space="preserve">
-    <value>This customer has no feedback yet.</value>
-  </data>
-
-  <!-- ===== Contract and feedback columns (M02 reads them, M03/M04 reuse them) ===== -->
-  <data name="Contract_Code" xml:space="preserve">
-    <value>Contract</value>
-  </data>
-  <data name="Contract_SignDate" xml:space="preserve">
-    <value>Sign date</value>
-  </data>
-  <data name="Contract_EndDate" xml:space="preserve">
-    <value>End date</value>
-  </data>
-  <data name="Contract_DaysRemaining" xml:space="preserve">
-    <value>{0} days left</value>
-  </data>
-  <data name="Contract_Status" xml:space="preserve">
-    <value>Status</value>
-  </data>
-  <data name="Contract_Value" xml:space="preserve">
-    <value>Value</value>
-  </data>
-  <data name="Contract_Employee" xml:space="preserve">
-    <value>Employee</value>
-  </data>
-  <data name="Contract_Note" xml:space="preserve">
-    <value>Note</value>
-  </data>
-  <data name="Feedback_CreatedTime" xml:space="preserve">
-    <value>Created</value>
-  </data>
-  <data name="Feedback_Type" xml:space="preserve">
-    <value>Type</value>
-  </data>
-  <data name="Feedback_Content" xml:space="preserve">
-    <value>Content</value>
-  </data>
-  <data name="Feedback_Priority" xml:space="preserve">
-    <value>Priority</value>
-  </data>
-  <data name="Feedback_Status" xml:space="preserve">
-    <value>Status</value>
-  </data>
-  <data name="Feedback_DueDate" xml:space="preserve">
-    <value>Due</value>
-  </data>
-  <data name="Feedback_AssignedTo" xml:space="preserve">
-    <value>Assignee</value>
-  </data>
-  <data name="Feedback_Unassigned" xml:space="preserve">
-    <value>Unassigned</value>
-  </data>
-  <data name="History_Result" xml:space="preserve">
-    <value>Result</value>
-  </data>
-
-  <!-- ===== Labels of the coded values (ccm-language section 4) ===== -->
-  <data name="CustomerType_Individual" xml:space="preserve">
-    <value>Individual</value>
-  </data>
-  <data name="CustomerType_Business" xml:space="preserve">
-    <value>Business</value>
-  </data>
-  <data name="Customer_Active" xml:space="preserve">
-    <value>Active</value>
-  </data>
-  <data name="Customer_Inactive" xml:space="preserve">
-    <value>Deactivated</value>
-  </data>
-  <data name="Tier_Standard" xml:space="preserve">
-    <value>Standard</value>
-  </data>
-  <data name="Tier_Silver" xml:space="preserve">
-    <value>Silver</value>
-  </data>
-  <data name="Tier_Gold" xml:space="preserve">
-    <value>Gold</value>
-  </data>
-  <data name="Tier_Diamond" xml:space="preserve">
-    <value>Diamond</value>
-  </data>
-  <data name="Gender_Male" xml:space="preserve">
-    <value>Male</value>
-  </data>
-  <data name="Gender_Female" xml:space="preserve">
-    <value>Female</value>
-  </data>
-  <data name="Gender_Other" xml:space="preserve">
-    <value>Other</value>
-  </data>
-  <data name="Contract_Status_Pending" xml:space="preserve">
-    <value>Pending signature</value>
-  </data>
-  <data name="Contract_Status_Active" xml:space="preserve">
-    <value>Active</value>
-  </data>
-  <data name="Contract_Status_Expired" xml:space="preserve">
-    <value>Expired</value>
-  </data>
-  <data name="Contract_Status_Cancelled" xml:space="preserve">
-    <value>Cancelled</value>
-  </data>
-  <data name="Channel_Phone" xml:space="preserve">
-    <value>Phone</value>
-  </data>
-  <data name="Channel_Email" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="Channel_Zalo" xml:space="preserve">
-    <value>Zalo</value>
-  </data>
-  <data name="Channel_InPerson" xml:space="preserve">
-    <value>In person</value>
-  </data>
-  <data name="Channel_Other" xml:space="preserve">
-    <value>Other</value>
-  </data>
-  <data name="CareType_Renewal" xml:space="preserve">
-    <value>Renewal</value>
-  </data>
-  <data name="CareType_Upsell" xml:space="preserve">
-    <value>Upsell</value>
-  </data>
-  <data name="CareType_Birthday" xml:space="preserve">
-    <value>Birthday</value>
-  </data>
-  <data name="CareType_Survey" xml:space="preserve">
-    <value>Survey</value>
-  </data>
-  <data name="CareType_RenewalReminder" xml:space="preserve">
-    <value>Renewal reminder</value>
-  </data>
-  <data name="CareType_Other" xml:space="preserve">
-    <value>Other</value>
-  </data>
-  <data name="FeedbackType_Complaint" xml:space="preserve">
-    <value>Complaint</value>
-  </data>
-  <data name="FeedbackType_Suggestion" xml:space="preserve">
-    <value>Suggestion</value>
-  </data>
-  <data name="FeedbackType_GeneralFeedback" xml:space="preserve">
-    <value>General feedback</value>
-  </data>
-  <data name="FeedbackType_Compliment" xml:space="preserve">
-    <value>Compliment</value>
-  </data>
-  <data name="FeedbackStatus_New" xml:space="preserve">
-    <value>New</value>
-  </data>
-  <data name="FeedbackStatus_InProgress" xml:space="preserve">
-    <value>In progress</value>
-  </data>
-  <data name="FeedbackStatus_Resolved" xml:space="preserve">
-    <value>Resolved</value>
-  </data>
-  <data name="FeedbackStatus_Closed" xml:space="preserve">
-    <value>Closed</value>
-  </data>
-  <data name="Priority_1" xml:space="preserve">
-    <value>High</value>
-  </data>
-  <data name="Priority_2" xml:space="preserve">
-    <value>Medium</value>
-  </data>
-  <data name="Priority_3" xml:space="preserve">
-    <value>Low</value>
-  </data>
-  <data name="ScheduleStatus_Overdue" xml:space="preserve">
-    <value>Overdue</value>
-  </data>
-  <data name="ScheduleStatus_Today" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="ScheduleStatus_Upcoming" xml:space="preserve">
-    <value>Upcoming</value>
-  </data>
-  <data name="HistoryCategory_Contact" xml:space="preserve">
-    <value>Contact</value>
-  </data>
-  <data name="HistoryCategory_Care" xml:space="preserve">
-    <value>Care</value>
-  </data>
-  <data name="HistoryCategory_Feedback" xml:space="preserve">
-    <value>Feedback</value>
-  </data>
-  <data name="Setting_PageSize" xml:space="preserve">
-    <value>Rows per page</value>
-  </data>
-
-  <!-- ===== M02: input validation and business errors ===== -->
-  <data name="Validation_CustomerNameRequired" xml:space="preserve">
-    <value>Enter the customer name.</value>
-  </data>
-  <data name="Validation_CustomerNameTooLong" xml:space="preserve">
-    <value>The customer name is at most 100 characters.</value>
-  </data>
-  <data name="Validation_CustomerEmailFormat" xml:space="preserve">
-    <value>Enter a valid email address.</value>
-  </data>
-  <data name="Validation_CustomerEmailTooLong" xml:space="preserve">
-    <value>The email is at most 100 characters.</value>
-  </data>
-  <data name="Validation_CustomerPhoneTooLong" xml:space="preserve">
-    <value>The phone number is at most 15 characters.</value>
-  </data>
-  <data name="Validation_CustomerAddressTooLong" xml:space="preserve">
-    <value>The address is at most 255 characters.</value>
-  </data>
-  <data name="Validation_CustomerWardRequiresProvince" xml:space="preserve">
-    <value>Choose a province/city before choosing a ward/commune.</value>
-  </data>
-  <data name="Error_CustomerProvinceInvalid" xml:space="preserve">
-    <value>Unknown province/city.</value>
-  </data>
-  <data name="Error_CustomerWardInvalid" xml:space="preserve">
-    <value>The ward/commune does not belong to the chosen province/city.</value>
-  </data>
-  <data name="Validation_CustomerSourceTooLong" xml:space="preserve">
-    <value>The source is at most 50 characters.</value>
-  </data>
-  <data name="Validation_CustomerTypeInvalid" xml:space="preserve">
-    <value>Unknown customer type.</value>
-  </data>
-  <data name="Validation_CustomerGenderInvalid" xml:space="preserve">
-    <value>Unknown gender.</value>
-  </data>
-  <data name="Validation_CustomerOwnerInvalid" xml:space="preserve">
-    <value>Unknown owner.</value>
-  </data>
-  <data name="Error_CustomerEmailInvalid" xml:space="preserve">
-    <value>Enter a valid email address.</value>
-  </data>
-  <data name="Error_CustomerPhoneInvalid" xml:space="preserve">
-    <value>The phone number must be 9 to 11 digits.</value>
-  </data>
-  <data name="Error_CustomerBirthDateInvalid" xml:space="preserve">
-    <value>The date of birth must be before today.</value>
-  </data>
-  <data name="Error_CustomerNotFound" xml:space="preserve">
-    <value>This customer does not exist.</value>
-  </data>
-
-  <!-- ===== M03: contracts ===== -->
-  <data name="Contract_Add" xml:space="preserve">
-    <value>Add contract</value>
-  </data>
-  <data name="Contract_BackToList" xml:space="preserve">
-    <value>Contract list</value>
-  </data>
-  <data name="Contract_SearchPlaceholder" xml:space="preserve">
-    <value>Customer name</value>
-  </data>
-  <data name="Contract_AllStatuses" xml:space="preserve">
-    <value>All statuses</value>
-  </data>
-  <data name="Contract_AllStaff" xml:space="preserve">
-    <value>All staff</value>
-  </data>
-  <data name="Contract_SignFrom" xml:space="preserve">
-    <value>Signed from</value>
-  </data>
-  <data name="Contract_SignTo" xml:space="preserve">
-    <value>Signed to</value>
-  </data>
-  <data name="Contract_ExpiringSoon" xml:space="preserve">
-    <value>Expiring soon (30 days)</value>
-  </data>
-  <data name="Contract_NoMatch" xml:space="preserve">
-    <value>No contract matches these filters</value>
-  </data>
-  <data name="Contract_NoMatchHint" xml:space="preserve">
-    <value>Try another keyword, or clear a filter.</value>
-  </data>
-  <data name="Contract_NoneYet" xml:space="preserve">
-    <value>There are no contracts yet</value>
-  </data>
-  <data name="Contract_NoneYetHint" xml:space="preserve">
-    <value>Add the first contract to get started.</value>
-  </data>
-  <data name="Contract_Created" xml:space="preserve">
-    <value>The contract was added.</value>
-  </data>
-  <data name="Contract_Signed" xml:space="preserve">
-    <value>The contract was signed.</value>
-  </data>
-  <data name="Contract_Renewed" xml:space="preserve">
-    <value>The contract was renewed.</value>
-  </data>
-  <data name="Contract_Cancelled" xml:space="preserve">
-    <value>The contract was cancelled.</value>
-  </data>
-  <data name="Contract_Customer" xml:space="preserve">
-    <value>Customer</value>
-  </data>
-  <data name="Contract_CustomerUnset" xml:space="preserve">
-    <value>Select a customer</value>
-  </data>
-  <data name="Contract_Staff" xml:space="preserve">
-    <value>Staff</value>
-  </data>
-  <data name="Contract_StaffUnset" xml:space="preserve">
-    <value>Select a staff member</value>
-  </data>
-      <data name="Contract_NewEndDate" xml:space="preserve">
-    <value>New end date</value>
-  </data>
-        <data name="Contract_TotalValue" xml:space="preserve">
-    <value>Total value</value>
-  </data>
-  <data name="Contract_Lines" xml:space="preserve">
-    <value>Product / service lines</value>
-  </data>
-  <data name="Contract_Product" xml:space="preserve">
-    <value>Product / service</value>
-  </data>
-  <data name="Contract_Quantity" xml:space="preserve">
-    <value>Quantity</value>
-  </data>
-  <data name="Contract_UnitPrice" xml:space="preserve">
-    <value>Unit price</value>
-  </data>
-  <data name="Contract_LineTotal" xml:space="preserve">
-    <value>Line total</value>
-  </data>
-  <data name="Contract_AddLine" xml:space="preserve">
-    <value>Add line</value>
-  </data>
-  <data name="Contract_GeneralInfo" xml:space="preserve">
-    <value>General information</value>
-  </data>
-    <data name="Contract_Type" xml:space="preserve">
-    <value>Type</value>
-  </data>
-  <data name="Contract_ChangeHistory" xml:space="preserve">
-    <value>Change history</value>
-  </data>
-  <data name="Contract_DetailTitle" xml:space="preserve">
-    <value>Contract #{0}</value>
-  </data>
-    <data name="Contract_Sign" xml:space="preserve">
-    <value>Sign contract</value>
-  </data>
-  <data name="Contract_Renew" xml:space="preserve">
-    <value>Renew</value>
-  </data>
-  <data name="Contract_RenewTitle" xml:space="preserve">
-    <value>Renew this contract?</value>
-  </data>
-  <data name="Contract_RenewBody" xml:space="preserve">
-    <value>Choose the new end date. The contract returns to Active.</value>
-  </data>
-  <data name="Contract_Cancel" xml:space="preserve">
-    <value>Cancel contract</value>
-  </data>
-  <data name="Contract_CancelTitle" xml:space="preserve">
-    <value>Cancel this contract?</value>
-  </data>
-  <data name="Contract_CancelBody" xml:space="preserve">
-    <value>The contract becomes Cancelled and cannot be restored.</value>
-  </data>
-  <data name="Contract_CancelReason" xml:space="preserve">
-    <value>Reason for cancelling (optional)</value>
-  </data>
-  <data name="AuditAction_Insert" xml:space="preserve">
-    <value>Created</value>
-  </data>
-  <data name="AuditAction_StatusChange" xml:space="preserve">
-    <value>Status change</value>
-  </data>
-  <data name="AuditAction_Delete" xml:space="preserve">
-    <value>Deleted</value>
-  </data>
-  <data name="AuditAction_Assign" xml:space="preserve">
-    <value>Assigned</value>
-  </data>
-  <data name="ProductType_Product" xml:space="preserve">
-    <value>Product</value>
-  </data>
-  <data name="ProductType_Service" xml:space="preserve">
-    <value>Service</value>
-  </data>
-  <data name="Validation_ContractCustomerRequired" xml:space="preserve">
-    <value>Select a customer.</value>
-  </data>
-  <data name="Validation_ContractStaffRequired" xml:space="preserve">
-    <value>Select the signing staff.</value>
-  </data>
-  <data name="Validation_ContractEndDateRequired" xml:space="preserve">
-    <value>Enter the end date.</value>
-  </data>
-  <data name="Validation_ContractNoteTooLong" xml:space="preserve">
-    <value>The note is at most 500 characters.</value>
-  </data>
-  <!-- M04: contacts, care, feedback -->
-  <data name="Common_Customer" xml:space="preserve">
-    <value>Customer</value>
-  </data>
-  <data name="Common_Staff" xml:space="preserve">
-    <value>Staff</value>
-  </data>
-  <data name="Common_Content" xml:space="preserve">
-    <value>Content</value>
-  </data>
-  <data name="Common_Result" xml:space="preserve">
-    <value>Result</value>
-  </data>
-  <data name="Common_FromDate" xml:space="preserve">
-    <value>From date</value>
-  </data>
-  <data name="Common_ToDate" xml:space="preserve">
-    <value>To date</value>
-  </data>
-  <data name="Contact_Subtitle" xml:space="preserve">
-    <value>Log every call, email and meeting with a customer.</value>
-  </data>
-  <data name="Contact_Add" xml:space="preserve">
-    <value>Record contact</value>
-  </data>
-  <data name="Contact_SearchLabel" xml:space="preserve">
-    <value>Customer</value>
-  </data>
-  <data name="Contact_SearchPlaceholder" xml:space="preserve">
-    <value>Search by customer name</value>
-  </data>
-  <data name="Contact_AllStaff" xml:space="preserve">
-    <value>All staff</value>
-  </data>
-  <data name="Contact_Channel" xml:space="preserve">
-    <value>Channel</value>
-  </data>
-  <data name="Contact_AllChannels" xml:space="preserve">
-    <value>All channels</value>
-  </data>
-  <data name="Contact_Time" xml:space="preserve">
-    <value>Time</value>
-  </data>
-  <data name="Contact_NoPage" xml:space="preserve">
-    <value>This page has no contacts</value>
-  </data>
-  <data name="Contact_NoPageHint" xml:space="preserve">
-    <value>The contacts are still on the previous page.</value>
-  </data>
-  <data name="Contact_NoMatch" xml:space="preserve">
-    <value>No contacts match</value>
-  </data>
-  <data name="Contact_NoMatchHint" xml:space="preserve">
-    <value>Try fewer filters or another name.</value>
-  </data>
-  <data name="Contact_NoneYet" xml:space="preserve">
-    <value>No contacts yet</value>
-  </data>
-  <data name="Contact_NoneYetHint" xml:space="preserve">
-    <value>Record the first call, email or meeting with a customer.</value>
-  </data>
-  <data name="Contact_AddHint" xml:space="preserve">
-    <value>The staff member and the time are filled in from the signed-in session.</value>
-  </data>
-  <data name="Contact_ChooseCustomer" xml:space="preserve">
-    <value>Choose a customer</value>
-  </data>
-  <data name="Contact_ChooseChannel" xml:space="preserve">
-    <value>Choose a channel</value>
-  </data>
-  <data name="Contact_Recorded" xml:space="preserve">
-    <value>Contact recorded.</value>
-  </data>
-  <data name="Validation_ContactCustomerRequired" xml:space="preserve">
-    <value>Select a customer.</value>
-  </data>
-  <data name="Validation_ContactChannelRequired" xml:space="preserve">
-    <value>Select a channel.</value>
-  </data>
-  <data name="Validation_ContactChannelInvalid" xml:space="preserve">
-    <value>The channel is not valid.</value>
-  </data>
-  <data name="Validation_ContentTooLong" xml:space="preserve">
-    <value>The content is at most 1000 characters.</value>
-  </data>
-  <data name="Validation_ResultTooLong" xml:space="preserve">
-    <value>The result is at most 200 characters.</value>
-  </data>
-  <data name="Care_Subtitle" xml:space="preserve">
-    <value>The care schedule and the care log.</value>
-  </data>
-  <data name="Care_Add" xml:space="preserve">
-    <value>Add care</value>
-  </data>
-  <data name="Care_Tabs" xml:space="preserve">
-    <value>Customer care</value>
-  </data>
-  <data name="Care_ScheduleTab" xml:space="preserve">
-    <value>Schedule to do</value>
-  </data>
-  <data name="Care_LogTab" xml:space="preserve">
-    <value>Care log</value>
-  </data>
-  <data name="Care_GroupCount" xml:space="preserve">
-    <value>{0} customers</value>
-  </data>
-  <data name="Care_Overdue" xml:space="preserve">
-    <value>Overdue</value>
-  </data>
-  <data name="Care_Today" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Care_Upcoming" xml:space="preserve">
-    <value>Next 7 days</value>
-  </data>
-  <data name="Care_EmptySchedule" xml:space="preserve">
-    <value>No care appointments</value>
-  </data>
-  <data name="Care_EmptyScheduleHint" xml:space="preserve">
-    <value>No customer needs care in the next 7 days.</value>
-  </data>
-  <data name="Care_SearchLabel" xml:space="preserve">
-    <value>Customer</value>
-  </data>
-  <data name="Care_SearchPlaceholder" xml:space="preserve">
-    <value>Search by customer name</value>
-  </data>
-  <data name="Care_AllStaff" xml:space="preserve">
-    <value>All staff</value>
-  </data>
-  <data name="Care_AllTypes" xml:space="preserve">
-    <value>All types</value>
-  </data>
-  <data name="Care_Type" xml:space="preserve">
-    <value>Care type</value>
-  </data>
-  <data name="Care_NextAppointment" xml:space="preserve">
-    <value>Next appointment</value>
-  </data>
-  <data name="Care_MarkCared" xml:space="preserve">
-    <value>Mark as cared for</value>
-  </data>
-  <data name="Care_Date" xml:space="preserve">
-    <value>Care date</value>
-  </data>
-  <data name="Care_DateHint" xml:space="preserve">
-    <value>The care date is today; earlier visits stay in the log.</value>
-  </data>
-  <data name="Care_Score" xml:space="preserve">
-    <value>Satisfaction score</value>
-  </data>
-  <data name="Care_ScoreHint" xml:space="preserve">
-    <value>Survey only, from 1 to 5.</value>
-  </data>
-  <data name="Care_GeneralInfo" xml:space="preserve">
-    <value>Care details</value>
-  </data>
-  <data name="Care_ChooseCustomer" xml:space="preserve">
-    <value>Choose a customer</value>
-  </data>
-  <data name="Care_ChooseType" xml:space="preserve">
-    <value>Choose a care type</value>
-  </data>
-  <data name="Care_Back" xml:space="preserve">
-    <value>Back to care</value>
-  </data>
-  <data name="Care_Created" xml:space="preserve">
-    <value>Care visit recorded.</value>
-  </data>
-  <data name="Care_NoPage" xml:space="preserve">
-    <value>This page has no care visits</value>
-  </data>
-  <data name="Care_NoPageHint" xml:space="preserve">
-    <value>The visits are still on the previous page.</value>
-  </data>
-  <data name="Care_NoMatch" xml:space="preserve">
-    <value>No care visits match</value>
-  </data>
-  <data name="Care_NoMatchHint" xml:space="preserve">
-    <value>Try fewer filters or another name.</value>
-  </data>
-  <data name="Care_NoneYet" xml:space="preserve">
-    <value>No care visits yet</value>
-  </data>
-  <data name="Care_NoneYetHint" xml:space="preserve">
-    <value>Record the first visit to start following a customer.</value>
-  </data>
-  <data name="Validation_CareCustomerRequired" xml:space="preserve">
-    <value>Select a customer.</value>
-  </data>
-  <data name="Validation_CareTypeRequired" xml:space="preserve">
-    <value>Select a care type.</value>
-  </data>
-  <data name="Validation_CareTypeInvalid" xml:space="preserve">
-    <value>The care type is not valid.</value>
-  </data>
-  <data name="Validation_SurveyScoreInvalid" xml:space="preserve">
-    <value>A satisfaction score is 1-5 and only for a Survey.</value>
-  </data>
-  <data name="Feedback_Subtitle" xml:space="preserve">
-    <value>Receive, assign and handle customer feedback.</value>
-  </data>
-  <data name="Feedback_Add" xml:space="preserve">
-    <value>New feedback</value>
-  </data>
-  <data name="Feedback_Back" xml:space="preserve">
-    <value>Back to feedback</value>
-  </data>
-  <data name="Feedback_CountNew" xml:space="preserve">
-    <value>New</value>
-  </data>
-  <data name="Feedback_CountInProgress" xml:space="preserve">
-    <value>In progress</value>
-  </data>
-  <data name="Feedback_CountOverdue" xml:space="preserve">
-    <value>Overdue</value>
-  </data>
-  <data name="Feedback_SearchLabel" xml:space="preserve">
-    <value>Customer</value>
-  </data>
-  <data name="Feedback_SearchPlaceholder" xml:space="preserve">
-    <value>Search by customer name</value>
-  </data>
-  <data name="Feedback_Open" xml:space="preserve">
-    <value>Open</value>
-  </data>
-  <data name="Feedback_AllPriorities" xml:space="preserve">
-    <value>All priorities</value>
-  </data>
-  <data name="Feedback_AllTypes" xml:space="preserve">
-    <value>All types</value>
-  </data>
-  <data name="Feedback_OverdueOnly" xml:space="preserve">
-    <value>Overdue only</value>
-  </data>
-  <data name="Feedback_Assign" xml:space="preserve">
-    <value>Assign</value>
-  </data>
-  <data name="Feedback_Reassign" xml:space="preserve">
-    <value>Reassign</value>
-  </data>
-  <data name="Feedback_AssignTitle" xml:space="preserve">
-    <value>Assign a staff member</value>
-  </data>
-  <data name="Feedback_AssignHint" xml:space="preserve">
-    <value>Choose the staff member who will handle this feedback.</value>
-  </data>
-  <data name="Feedback_Assigned" xml:space="preserve">
-    <value>Feedback assigned.</value>
-  </data>
-  <data name="Feedback_StatusTitle" xml:space="preserve">
-    <value>Change status</value>
-  </data>
-  <data name="Feedback_UpdateStatus" xml:space="preserve">
-    <value>Update</value>
-  </data>
-  <data name="Feedback_StatusUpdated" xml:space="preserve">
-    <value>Feedback status updated.</value>
-  </data>
-  <data name="Feedback_Note" xml:space="preserve">
-    <value>Note</value>
-  </data>
-  <data name="Feedback_NoteOptional" xml:space="preserve">
-    <value>Note (optional)</value>
-  </data>
-  <data name="Feedback_AddNote" xml:space="preserve">
-    <value>Add note</value>
-  </data>
-  <data name="Feedback_NoteAdded" xml:space="preserve">
-    <value>Note added.</value>
-  </data>
-  <data name="Feedback_NoteAppendHint" xml:space="preserve">
-    <value>A new note is appended to the existing one, up to 500 characters.</value>
-  </data>
-  <data name="Feedback_ResolvedDate" xml:space="preserve">
-    <value>Resolved date</value>
-  </data>
-  <data name="Feedback_ChooseAssignee" xml:space="preserve">
-    <value>Choose a staff member</value>
-  </data>
-  <data name="Feedback_ChooseCustomer" xml:space="preserve">
-    <value>Choose a customer</value>
-  </data>
-  <data name="Feedback_ChooseType" xml:space="preserve">
-    <value>Choose a feedback type</value>
-  </data>
-  <data name="Feedback_GeneralInfo" xml:space="preserve">
-    <value>Feedback details</value>
-  </data>
-  <data name="Feedback_DueDateHint" xml:space="preserve">
-    <value>Not before the day the feedback was created.</value>
-  </data>
-  <data name="Feedback_Created" xml:space="preserve">
-    <value>Feedback recorded.</value>
-  </data>
-  <data name="Feedback_DetailTitle" xml:space="preserve">
-    <value>Feedback #{0}</value>
-  </data>
-  <data name="Feedback_NeedsAssigneeHint" xml:space="preserve">
-    <value>Assign a staff member before moving this item out of New.</value>
-  </data>
-  <data name="Feedback_NoPage" xml:space="preserve">
-    <value>This page has no feedback</value>
-  </data>
-  <data name="Feedback_NoPageHint" xml:space="preserve">
-    <value>The feedback is still on the previous page.</value>
-  </data>
-  <data name="Feedback_NoMatch" xml:space="preserve">
-    <value>No feedback matches</value>
-  </data>
-  <data name="Feedback_NoMatchHint" xml:space="preserve">
-    <value>Try fewer filters or another name.</value>
-  </data>
-  <data name="Feedback_NoneYet" xml:space="preserve">
-    <value>No feedback yet</value>
-  </data>
-  <data name="Feedback_NoneYetHint" xml:space="preserve">
-    <value>Record the first feedback item to start following it.</value>
-  </data>
-  <data name="Validation_FeedbackCustomerRequired" xml:space="preserve">
-    <value>Select a customer.</value>
-  </data>
-  <data name="Validation_FeedbackTypeRequired" xml:space="preserve">
-    <value>Select a feedback type.</value>
-  </data>
-  <data name="Validation_FeedbackTypeInvalid" xml:space="preserve">
-    <value>The feedback type is not valid.</value>
-  </data>
-  <data name="Validation_FeedbackPriorityInvalid" xml:space="preserve">
-    <value>The priority is not valid.</value>
-  </data>
-  <data name="Validation_FeedbackContentTooLong" xml:space="preserve">
-    <value>The content is at most 2000 characters.</value>
-  </data>
-  <data name="Validation_FeedbackDueDateInvalid" xml:space="preserve">
-    <value>The due date cannot be before the created date.</value>
-  </data>
-  <data name="Validation_FeedbackNoteRequired" xml:space="preserve">
-    <value>Enter the note.</value>
-  </data>
-  <data name="Error_FeedbackDueDateInvalid" xml:space="preserve">
-    <value>The due date cannot be before the day the feedback was created.</value>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_Add" xml:space="preserve"><value>Add account</value></data>
+  <data name="Account_AllEmployeesHaveAccount" xml:space="preserve"><value>Every employee already has an account</value></data>
+  <data name="Account_AllEmployeesHaveAccountHint" xml:space="preserve"><value>Each employee has exactly one account. Add a new employee if another account is needed.</value></data>
+  <data name="Account_AllRoles" xml:space="preserve"><value>All roles</value></data>
+  <data name="Account_AllStates" xml:space="preserve"><value>All states</value></data>
+  <data name="Account_BackToList" xml:space="preserve"><value>Back to the account list</value></data>
+  <data name="Account_Created" xml:space="preserve"><value>Account created.</value></data>
+  <data name="Account_Edit" xml:space="preserve"><value>Edit account</value></data>
+  <data name="Account_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="Account_Employee_Unset" xml:space="preserve"><value>— Choose an employee —</value></data>
+  <data name="Account_IsActive" xml:space="preserve"><value>Active</value></data>
+  <data name="Account_IsActiveHint" xml:space="preserve"><value>Clear the box to lock the account. A locked account cannot sign in, and its data stays untouched.</value></data>
+  <data name="Account_PasswordReset" xml:space="preserve"><value>Password reset.</value></data>
+  <data name="Account_ResetPassword" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Account_ResetPasswordFor" xml:space="preserve"><value>Set a new password for {0} ({1}).</value></data>
+  <data name="Account_Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Account_Role_Unset" xml:space="preserve"><value>— Choose a role —</value></data>
+  <data name="Account_Saved" xml:space="preserve"><value>Account saved.</value></data>
+  <data name="Account_SearchPlaceholder" xml:space="preserve"><value>Search by username or employee</value></data>
+  <data name="Account_SelfHint" xml:space="preserve"><value>This is the account you are signed in with, so you cannot lock it or change its role yourself.</value></data>
+  <data name="Account_State" xml:space="preserve"><value>State</value></data>
+  <data name="Account_Subtitle" xml:space="preserve"><value>The login accounts and the role of each employee</value></data>
+  <data name="Account_ThisIsYou" xml:space="preserve"><value>Your account</value></data>
+  <data name="Account_Title" xml:space="preserve"><value>Account</value></data>
+  <data name="Account_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Account_UsernameHint" xml:space="preserve"><value>Letters, digits and the characters . _ - only</value></data>
+  <data name="AccountState_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="AccountState_Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="Admin_Tabs" xml:space="preserve"><value>Administration</value></data>
+  <data name="App_Name" xml:space="preserve"><value>Customer Care Management</value></data>
+  <data name="Audit_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Audit_AllActions" xml:space="preserve"><value>All actions</value></data>
+  <data name="Audit_AllEmployees" xml:space="preserve"><value>All employees</value></data>
+  <data name="Audit_AllTables" xml:space="preserve"><value>All tables</value></data>
+  <data name="Audit_Detail" xml:space="preserve"><value>Detail</value></data>
+  <data name="Audit_Employee" xml:space="preserve"><value>Actor</value></data>
+  <data name="Audit_RecordId" xml:space="preserve"><value>Record id</value></data>
+  <data name="Audit_Subtitle" xml:space="preserve"><value>Written by the database triggers; read-only</value></data>
+  <data name="Audit_SystemActor" xml:space="preserve"><value>System</value></data>
+  <data name="Audit_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="Audit_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="AuditAction_Assign" xml:space="preserve"><value>Assigned</value></data>
+  <data name="AuditAction_Delete" xml:space="preserve"><value>Deleted</value></data>
+  <data name="AuditAction_Insert" xml:space="preserve"><value>Created</value></data>
+  <data name="AuditAction_StatusChange" xml:space="preserve"><value>Status change</value></data>
+  <data name="AuditAction_Update" xml:space="preserve"><value>Updated</value></data>
+  <data name="Bell_CareDue" xml:space="preserve"><value>Care due today or overdue</value></data>
+  <data name="Bell_ChatWaiting" xml:space="preserve"><value>Messages waiting for a reply</value></data>
+  <data name="Bell_Detail_MyCareOverdue" xml:space="preserve"><value>Your care task</value></data>
+  <data name="Bell_DetailNote" xml:space="preserve"><value>The detail lists arrive with their own modules.</value></data>
   <data name="Bell_Empty" xml:space="preserve"><value>Nothing needs attention.</value></data>
+  <data name="Bell_ExpiringContracts" xml:space="preserve"><value>Contracts expiring soon</value></data>
   <data name="Bell_Item_Care" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Bell_Item_ChatLate" xml:space="preserve"><value>Late - waiting {0} min</value></data>
+  <data name="Bell_Item_ChatWaiting" xml:space="preserve"><value>Waiting {0} min</value></data>
   <data name="Bell_Item_Expiring" xml:space="preserve"><value>Expires {0} · {1} days left</value></data>
   <data name="Bell_Item_FeedbackOverdue" xml:space="preserve"><value>Due {0}</value></data>
+  <data name="Bell_Item_MyCareOverdue" xml:space="preserve"><value>Overdue since {0}</value></data>
+  <data name="Bell_Item_ServiceRequest" xml:space="preserve"><value>{0} · sent {1}</value></data>
+  <data name="Bell_MyCareOverdue" xml:space="preserve"><value>Overdue care tasks</value></data>
+  <data name="Bell_NeedsAttention" xml:space="preserve"><value>Needs attention</value></data>
   <data name="Bell_None" xml:space="preserve"><value>No items.</value></data>
+  <data name="Bell_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Bell_OverdueFeedback" xml:space="preserve"><value>Overdue feedback</value></data>
+  <data name="Bell_ServiceRequests" xml:space="preserve"><value>New service requests</value></data>
+  <data name="Care_Add" xml:space="preserve"><value>Add care</value></data>
+  <data name="Care_AddHint" xml:space="preserve"><value>Record a care task for a customer and assign it to a staff member.</value></data>
+  <data name="Care_AllStaff" xml:space="preserve"><value>All staff</value></data>
+  <data name="Care_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Care_Back" xml:space="preserve"><value>Back to care</value></data>
+  <data name="Care_Birthday_Age" xml:space="preserve"><value>{0} years old</value></data>
+  <data name="Care_Birthday_Hint" xml:space="preserve"><value>Send wishes and record a care visit for customers whose birthday is coming up.</value></data>
+  <data name="Care_Birthday_InDays" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="Care_Birthday_Title" xml:space="preserve"><value>Customer birthdays this month</value></data>
+  <data name="Care_Birthday_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Care_CancelReason" xml:space="preserve"><value>Cancellation reason</value></data>
+  <data name="Care_ChooseAssignee" xml:space="preserve"><value>Choose a staff member</value></data>
+  <data name="Care_ChooseCustomer" xml:space="preserve"><value>Choose a customer</value></data>
+  <data name="Care_ChooseType" xml:space="preserve"><value>Choose a care type</value></data>
+  <data name="Care_ContactPersonHint" xml:space="preserve"><value>The contact person to reach for this task (optional).</value></data>
+  <data name="Care_Created" xml:space="preserve"><value>Care visit recorded.</value></data>
+  <data name="Care_Date" xml:space="preserve"><value>Care date</value></data>
+  <data name="Care_DateHint" xml:space="preserve"><value>The care date is today; earlier visits stay in the log.</value></data>
+  <data name="Care_DaysSince" xml:space="preserve"><value>Days since last contact</value></data>
+  <data name="Care_EmptySchedule" xml:space="preserve"><value>No care appointments</value></data>
+  <data name="Care_EmptyScheduleHint" xml:space="preserve"><value>No customer needs care in the next 7 days.</value></data>
+  <data name="Care_GeneralInfo" xml:space="preserve"><value>Care details</value></data>
+  <data name="Care_GroupCount" xml:space="preserve"><value>{0} customers</value></data>
+  <data name="Care_Health" xml:space="preserve"><value>Customer care score</value></data>
+  <data name="Care_Health_AtRisk" xml:space="preserve"><value>At risk</value></data>
+  <data name="Care_Health_Good" xml:space="preserve"><value>Good</value></data>
+  <data name="Care_Health_Watch" xml:space="preserve"><value>Watch</value></data>
+  <data name="Care_HealthBreakdown" xml:space="preserve"><value>Recency {0} · Satisfaction {1} · Feedback {2} · Contract {3}</value></data>
+  <data name="Care_HealthParts" xml:space="preserve"><value>Score breakdown</value></data>
+  <data name="Care_HealthScore" xml:space="preserve"><value>Care score</value></data>
+  <data name="Care_HealthStatus" xml:space="preserve"><value>Care level</value></data>
+  <data name="Care_Insights" xml:space="preserve"><value>Care insights</value></data>
+  <data name="Care_InsightsHint" xml:space="preserve"><value>Neglected customers and care scores, to prioritise the right ones.</value></data>
+  <data name="Care_LastCare" xml:space="preserve"><value>Last contact</value></data>
+  <data name="Care_LogTab" xml:space="preserve"><value>Care log</value></data>
+  <data name="Care_MarkCared" xml:space="preserve"><value>Mark as cared for</value></data>
+  <data name="Care_MyTasksTab" xml:space="preserve"><value>My tasks</value></data>
+  <data name="Care_Neglected" xml:space="preserve"><value>Neglected customers</value></data>
+  <data name="Care_NextAppointment" xml:space="preserve"><value>Next appointment</value></data>
+  <data name="Care_NoContactPerson" xml:space="preserve"><value>No contact person</value></data>
+  <data name="Care_NoHealth" xml:space="preserve"><value>No care data yet.</value></data>
+  <data name="Care_NoMatch" xml:space="preserve"><value>No care visits match</value></data>
+  <data name="Care_NoMatchHint" xml:space="preserve"><value>Try fewer filters or another name.</value></data>
+  <data name="Care_NoNeglected" xml:space="preserve"><value>No customer has been neglected.</value></data>
+  <data name="Care_NoneYet" xml:space="preserve"><value>No care visits yet</value></data>
+  <data name="Care_NoneYetHint" xml:space="preserve"><value>Record the first visit to start following a customer.</value></data>
+  <data name="Care_NoOpenTasks" xml:space="preserve"><value>No open tasks.</value></data>
+  <data name="Care_NoOpenTasksHint" xml:space="preserve"><value>Completed or cancelled tasks are on the Log tab.</value></data>
+  <data name="Care_NoPage" xml:space="preserve"><value>This page has no care visits</value></data>
+  <data name="Care_NoPageHint" xml:space="preserve"><value>The visits are still on the previous page.</value></data>
+  <data name="Care_NoScore" xml:space="preserve"><value>No score</value></data>
+  <data name="Care_OnlyMine" xml:space="preserve"><value>Only my tasks</value></data>
+  <data name="Care_Overdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Care_OverLimit" xml:space="preserve"><value>Over limit</value></data>
+  <data name="Care_Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Care_ScheduleTab" xml:space="preserve"><value>Schedule to do</value></data>
+  <data name="Care_Score" xml:space="preserve"><value>Satisfaction score</value></data>
+  <data name="Care_ScoreHint" xml:space="preserve"><value>Survey only, from 1 to 5.</value></data>
+  <data name="Care_SearchLabel" xml:space="preserve"><value>Customer</value></data>
+  <data name="Care_SearchPlaceholder" xml:space="preserve"><value>Search by customer name</value></data>
+  <data name="Care_Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Care_Status_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Care_Status_Planned" xml:space="preserve"><value>Planned</value></data>
+  <data name="Care_Subtitle" xml:space="preserve"><value>The care schedule and the care log.</value></data>
+  <data name="Care_Tabs" xml:space="preserve"><value>Customer care</value></data>
+  <data name="Care_Task_Assignee" xml:space="preserve"><value>Assignee</value></data>
+  <data name="Care_Task_Cancel" xml:space="preserve"><value>Cancel task</value></data>
+  <data name="Care_Task_CancelBody" xml:space="preserve"><value>A cancelled task cannot be completed. Are you sure?</value></data>
+  <data name="Care_Task_CancelHint" xml:space="preserve"><value>Cancel when the task is no longer needed.</value></data>
+  <data name="Care_Task_CancelTitle" xml:space="preserve"><value>Cancel the care task</value></data>
+  <data name="Care_Task_Complete" xml:space="preserve"><value>Complete task</value></data>
+  <data name="Care_Task_CompleteHint" xml:space="preserve"><value>Record the result, a satisfaction score and the next appointment if any.</value></data>
+  <data name="Care_Task_CompleteTitle" xml:space="preserve"><value>Complete</value></data>
+  <data name="Care_Task_ContactPerson" xml:space="preserve"><value>Contact person</value></data>
+  <data name="Care_Task_Contract" xml:space="preserve"><value>Related contract</value></data>
+  <data name="Care_Task_Details" xml:space="preserve"><value>Care task details</value></data>
+  <data name="Care_Task_Feedback" xml:space="preserve"><value>Related feedback</value></data>
+  <data name="Care_Task_Info" xml:space="preserve"><value>Task information</value></data>
+  <data name="Care_Task_Open" xml:space="preserve"><value>Open task</value></data>
+  <data name="Care_Task_Reschedule" xml:space="preserve"><value>Reschedule</value></data>
+  <data name="Care_Task_RescheduleHint" xml:space="preserve"><value>Pick a new date and optionally change the assignee.</value></data>
+  <data name="Care_Task_RescheduleTitle" xml:space="preserve"><value>Reschedule the task</value></data>
+  <data name="Care_Task_ScheduledDate" xml:space="preserve"><value>Scheduled date</value></data>
+  <data name="Care_Task_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Care_Task_SourceManual" xml:space="preserve"><value>Created manually</value></data>
+  <data name="Care_TaskCancelled" xml:space="preserve"><value>The care task was cancelled.</value></data>
+  <data name="Care_TaskCompleted" xml:space="preserve"><value>The care task was completed.</value></data>
+  <data name="Care_TaskCompletedNext" xml:space="preserve"><value>Completed and the next task was created.</value></data>
+  <data name="Care_TaskCreated" xml:space="preserve"><value>The care task was created.</value></data>
+  <data name="Care_TaskRescheduled" xml:space="preserve"><value>The care task was rescheduled.</value></data>
+  <data name="Care_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Care_Type" xml:space="preserve"><value>Care type</value></data>
+  <data name="Care_Upcoming" xml:space="preserve"><value>Next 7 days</value></data>
+  <data name="Care_WholeTeam" xml:space="preserve"><value>Whole team</value></data>
+  <data name="CareType_Add" xml:space="preserve"><value>Add care type</value></data>
+  <data name="CareType_AfterSales" xml:space="preserve"><value>After-sales</value></data>
+  <data name="CareType_Birthday" xml:space="preserve"><value>Birthday</value></data>
+  <data name="CareType_Created" xml:space="preserve"><value>The care type was added.</value></data>
+  <data name="CareType_Edit" xml:space="preserve"><value>Edit care type</value></data>
+  <data name="CareType_FollowUp" xml:space="preserve"><value>Post-feedback follow-up</value></data>
+  <data name="CareType_Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="CareType_LockBody" xml:space="preserve"><value>A locked type is no longer offered by the care form; existing records keep it.</value></data>
+  <data name="CareType_Locked" xml:space="preserve"><value>The care type was locked.</value></data>
+  <data name="CareType_LockTitle" xml:space="preserve"><value>Lock care type</value></data>
+  <data name="CareType_Name" xml:space="preserve"><value>Type name</value></data>
+  <data name="CareType_NameHint" xml:space="preserve"><value>This is the code stored in the data, so keep it plain English without accents (for example Onboarding).</value></data>
+  <data name="CareType_NoTypes" xml:space="preserve"><value>No care types yet.</value></data>
+  <data name="CareType_NoTypesHint" xml:space="preserve"><value>Add at least one type so the care form has something to offer.</value></data>
+  <data name="CareType_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="CareType_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="CareType_PeriodicCheck" xml:space="preserve"><value>Periodic check-in</value></data>
+  <data name="CareType_Renewal" xml:space="preserve"><value>Renewal</value></data>
+  <data name="CareType_RenewalReminder" xml:space="preserve"><value>Renewal reminder</value></data>
+  <data name="CareType_RequiresSurvey" xml:space="preserve"><value>Requires a survey</value></data>
+  <data name="CareType_RequiresSurveyHint" xml:space="preserve"><value>This type allows a satisfaction score of 1-5.</value></data>
+  <data name="CareType_Saved" xml:space="preserve"><value>The care type was updated.</value></data>
+  <data name="CareType_SortOrder" xml:space="preserve"><value>Display order</value></data>
+  <data name="CareType_Subtitle" xml:space="preserve"><value>The care type catalogue the care form and the filter offer.</value></data>
+  <data name="CareType_Survey" xml:space="preserve"><value>Survey</value></data>
+  <data name="CareType_SurveyShort" xml:space="preserve"><value>Score 1-5</value></data>
+  <data name="CareType_Unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="CareType_UnlockBody" xml:space="preserve"><value>Offer this type in the care form again.</value></data>
+  <data name="CareType_Unlocked" xml:space="preserve"><value>The care type was unlocked.</value></data>
+  <data name="CareType_UnlockTitle" xml:space="preserve"><value>Unlock care type</value></data>
+  <data name="CareType_Upsell" xml:space="preserve"><value>Upsell</value></data>
+  <data name="CareType_Usage" xml:space="preserve"><value>Used</value></data>
+  <data name="CareType_Welcome" xml:space="preserve"><value>Welcome</value></data>
+  <data name="Channel_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Channel_InPerson" xml:space="preserve"><value>In person</value></data>
+  <data name="Channel_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Channel_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Channel_Zalo" xml:space="preserve"><value>Zalo</value></data>
+  <data name="Chart_MoneyUnit" xml:space="preserve"><value>M</value></data>
+  <data name="Chat_Assign" xml:space="preserve"><value>Hand over</value></data>
+  <data name="Chat_AssignDone" xml:space="preserve"><value>The conversation was handed over.</value></data>
+  <data name="Chat_Assigned" xml:space="preserve"><value>Conversation assignee</value></data>
+  <data name="Chat_AssignHint" xml:space="preserve"><value>Only a manager can hand a conversation to somebody else.</value></data>
+  <data name="Chat_AssignTitle" xml:space="preserve"><value>Hand over</value></data>
+  <data name="Chat_AssignTo" xml:space="preserve"><value>Choose an employee</value></data>
+  <data name="Chat_BackToInbox" xml:space="preserve"><value>Back to inbox</value></data>
+  <data name="Chat_Close" xml:space="preserve"><value>Close conversation</value></data>
+  <data name="Chat_CloseConfirm" xml:space="preserve"><value>Close this conversation? After that, a new customer message opens a different one.</value></data>
+  <data name="Chat_Closed" xml:space="preserve"><value>The conversation was closed.</value></data>
+  <data name="Chat_ClosedHint" xml:space="preserve"><value>This conversation is closed. A new customer message opens a new one.</value></data>
+  <data name="Chat_CloseHint" xml:space="preserve"><value>Close it once the question is answered. A new customer message opens a new one.</value></data>
+  <data name="Chat_CloseTitle" xml:space="preserve"><value>Close the conversation</value></data>
+  <data name="Chat_CustomerInfo" xml:space="preserve"><value>Conversation details</value></data>
+  <data name="Chat_EmptyMine" xml:space="preserve"><value>You are not handling any conversation</value></data>
+  <data name="Chat_EmptyMineHint" xml:space="preserve"><value>Take one from the "Waiting" tab by answering the customer.</value></data>
+  <data name="Chat_EmptyWaiting" xml:space="preserve"><value>Nothing is waiting for a reply</value></data>
+  <data name="Chat_EmptyWaitingHint" xml:space="preserve"><value>Every customer message has been answered.</value></data>
+  <data name="Chat_Escalation1" xml:space="preserve"><value>Late reply</value></data>
+  <data name="Chat_Escalation2" xml:space="preserve"><value>Escalated to level 2</value></data>
+  <data name="Chat_FirstResponse" xml:space="preserve"><value>First response</value></data>
+  <data name="Chat_NewMessage" xml:space="preserve"><value>The customer just sent a new message.</value></data>
+  <data name="Chat_NoFirstResponse" xml:space="preserve"><value>Not answered</value></data>
+  <data name="Chat_NoMessages" xml:space="preserve"><value>No message yet. Send the first one.</value></data>
+  <data name="Chat_NoOwner" xml:space="preserve"><value>Not assigned</value></data>
+  <data name="Chat_NotAssigneeHint" xml:space="preserve"><value>Somebody else is handling this conversation. Only that person or a manager may reply.</value></data>
+  <data name="Chat_Opened" xml:space="preserve"><value>Opened</value></data>
+  <data name="Chat_Owner" xml:space="preserve"><value>Customer owner</value></data>
+  <data name="Chat_ReplyLabel" xml:space="preserve"><value>Reply</value></data>
+  <data name="Chat_ReplyPlaceholder" xml:space="preserve"><value>Type your reply…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Chat_Sla" xml:space="preserve"><value>Waiting time</value></data>
+  <data name="Chat_Started" xml:space="preserve"><value>The conversation was started.</value></data>
+  <data name="Chat_Status_Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Chat_Status_New" xml:space="preserve"><value>No message yet</value></data>
+  <data name="Chat_Status_WaitingCustomer" xml:space="preserve"><value>Waiting for the customer</value></data>
+  <data name="Chat_Status_WaitingStaff" xml:space="preserve"><value>Waiting for a staff reply</value></data>
+  <data name="Chat_Title" xml:space="preserve"><value>Conversation</value></data>
+  <data name="Chat_Unassigned" xml:space="preserve"><value>Nobody yet</value></data>
+  <data name="Chat_WaitHours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Chat_WaitMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Chat_WithinSla" xml:space="preserve"><value>On time</value></data>
+  <data name="Common_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Common_BackToDashboard" xml:space="preserve"><value>Back to the dashboard</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_ClearFilters" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Common_Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Common_Content" xml:space="preserve"><value>Content</value></data>
+  <data name="Common_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common_FirstPage" xml:space="preserve"><value>First page</value></data>
+  <data name="Common_FromDate" xml:space="preserve"><value>From date</value></data>
+  <data name="Common_No" xml:space="preserve"><value>No</value></data>
+  <data name="Common_RequiredHint" xml:space="preserve"><value>Fields marked * are required</value></data>
+  <data name="Common_Result" xml:space="preserve"><value>Result</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common_Staff" xml:space="preserve"><value>Staff</value></data>
+  <data name="Common_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Common_ToDate" xml:space="preserve"><value>To date</value></data>
+  <data name="Common_TryAgain" xml:space="preserve"><value>Please try again, or tell an administrator.</value></data>
+  <data name="Common_View" xml:space="preserve"><value>View</value></data>
+  <data name="Common_ViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Contact_Add" xml:space="preserve"><value>Record contact</value></data>
+  <data name="Contact_AddHint" xml:space="preserve"><value>The staff member and the time are filled in from the signed-in session.</value></data>
+  <data name="Contact_AllChannels" xml:space="preserve"><value>All channels</value></data>
+  <data name="Contact_AllStaff" xml:space="preserve"><value>All staff</value></data>
+  <data name="Contact_Channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="Contact_ChooseChannel" xml:space="preserve"><value>Choose a channel</value></data>
+  <data name="Contact_ChooseCustomer" xml:space="preserve"><value>Choose a customer</value></data>
+  <data name="Contact_Direction_Inbound" xml:space="preserve"><value>Inbound</value></data>
+  <data name="Contact_Direction_Outbound" xml:space="preserve"><value>Outbound</value></data>
+  <data name="Contact_NoMatch" xml:space="preserve"><value>No contacts match</value></data>
+  <data name="Contact_NoMatchHint" xml:space="preserve"><value>Try fewer filters or another name.</value></data>
+  <data name="Contact_NoneYet" xml:space="preserve"><value>No contacts yet</value></data>
+  <data name="Contact_NoneYetHint" xml:space="preserve"><value>Record the first call, email or meeting with a customer.</value></data>
+  <data name="Contact_NoPage" xml:space="preserve"><value>This page has no contacts</value></data>
+  <data name="Contact_NoPageHint" xml:space="preserve"><value>The contacts are still on the previous page.</value></data>
+  <data name="Contact_Recorded" xml:space="preserve"><value>Contact recorded.</value></data>
+  <data name="Contact_SearchLabel" xml:space="preserve"><value>Customer</value></data>
+  <data name="Contact_SearchPlaceholder" xml:space="preserve"><value>Search by customer name</value></data>
+  <data name="Contact_Subtitle" xml:space="preserve"><value>Log every call, email and meeting with a customer.</value></data>
+  <data name="Contact_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="ContactPerson_ActivateBody" xml:space="preserve"><value>Reactivate this contact person for care tasks?</value></data>
+  <data name="ContactPerson_Activated" xml:space="preserve"><value>The contact person was reactivated.</value></data>
+  <data name="ContactPerson_ActivateTitle" xml:space="preserve"><value>Reactivate contact person</value></data>
+  <data name="ContactPerson_Add" xml:space="preserve"><value>Add contact person</value></data>
+  <data name="ContactPerson_ContactHint" xml:space="preserve"><value>At least an email or a phone number is required.</value></data>
+  <data name="ContactPerson_Created" xml:space="preserve"><value>The contact person was added.</value></data>
+  <data name="ContactPerson_DeactivateBody" xml:space="preserve"><value>Deactivate this contact person? Existing tasks are unchanged.</value></data>
+  <data name="ContactPerson_Deactivated" xml:space="preserve"><value>The contact person was deactivated.</value></data>
+  <data name="ContactPerson_DeactivateTitle" xml:space="preserve"><value>Deactivate contact person</value></data>
+  <data name="ContactPerson_Edit" xml:space="preserve"><value>Edit contact person</value></data>
+  <data name="ContactPerson_Empty" xml:space="preserve"><value>This customer has no contact person yet.</value></data>
+  <data name="ContactPerson_Info" xml:space="preserve"><value>Contact person information</value></data>
+  <data name="ContactPerson_IsPrimary" xml:space="preserve"><value>Primary contact</value></data>
+  <data name="ContactPerson_Name" xml:space="preserve"><value>Full name</value></data>
+  <data name="ContactPerson_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="ContactPerson_Primary" xml:space="preserve"><value>Primary</value></data>
+  <data name="ContactPerson_Role_Accounting" xml:space="preserve"><value>Accounting</value></data>
+  <data name="ContactPerson_Role_Decision" xml:space="preserve"><value>Decision maker</value></data>
+  <data name="ContactPerson_Role_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="ContactPerson_Role_Technical" xml:space="preserve"><value>Technical</value></data>
+  <data name="ContactPerson_Updated" xml:space="preserve"><value>The contact person was updated.</value></data>
+  <data name="Contract_Actor_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Contract_Actor_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="Contract_Actor_System" xml:space="preserve"><value>System</value></data>
+  <data name="Contract_Add" xml:space="preserve"><value>Add contract</value></data>
+  <data name="Contract_AddLine" xml:space="preserve"><value>Add line</value></data>
+  <data name="Contract_AllStaff" xml:space="preserve"><value>All staff</value></data>
+  <data name="Contract_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Contract_BackToList" xml:space="preserve"><value>Contract list</value></data>
+  <data name="Contract_Cancel" xml:space="preserve"><value>Cancel contract</value></data>
+  <data name="Contract_CancelBody" xml:space="preserve"><value>The contract becomes Cancelled and cannot be restored.</value></data>
+  <data name="Contract_Cancelled" xml:space="preserve"><value>The contract was cancelled.</value></data>
+  <data name="Contract_CancelReason" xml:space="preserve"><value>Reason for cancelling (optional)</value></data>
+  <data name="Contract_CancelTitle" xml:space="preserve"><value>Cancel this contract?</value></data>
+  <data name="Contract_ChangeHistory" xml:space="preserve"><value>Change history</value></data>
+  <data name="Contract_Code" xml:space="preserve"><value>Contract</value></data>
+  <data name="Contract_ConfirmPayment" xml:space="preserve"><value>Confirm payment</value></data>
+  <data name="Contract_ConfirmPaymentBody" xml:space="preserve"><value>The contract becomes "Active" and the invoice becomes "Paid".</value></data>
+  <data name="Contract_ConfirmPaymentTitle" xml:space="preserve"><value>Confirm the money arrived?</value></data>
+  <data name="Contract_Created" xml:space="preserve"><value>The contract was added.</value></data>
+  <data name="Contract_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Contract_CustomerUnset" xml:space="preserve"><value>Select a customer</value></data>
+  <data name="Contract_DaysRemaining" xml:space="preserve"><value>{0} days left</value></data>
+  <data name="Contract_DetailTitle" xml:space="preserve"><value>Contract #{0}</value></data>
+  <data name="Contract_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="Contract_EndDate" xml:space="preserve"><value>End date</value></data>
+  <data name="Contract_Event_Accepted" xml:space="preserve"><value>Customer accepted</value></data>
+  <data name="Contract_Event_Cancelled" xml:space="preserve"><value>Contract cancelled</value></data>
+  <data name="Contract_Event_Created" xml:space="preserve"><value>Contract created</value></data>
+  <data name="Contract_Event_Expired" xml:space="preserve"><value>Contract expired</value></data>
+  <data name="Contract_Event_InvoiceIssued" xml:space="preserve"><value>Invoice issued</value></data>
+  <data name="Contract_Event_PaymentConfirmed" xml:space="preserve"><value>Payment confirmed</value></data>
+  <data name="Contract_Event_PaymentRejected" xml:space="preserve"><value>Payment rejected</value></data>
+  <data name="Contract_Event_PaymentSubmitted" xml:space="preserve"><value>Customer submitted a proof</value></data>
+  <data name="Contract_Event_Rejected" xml:space="preserve"><value>Customer rejected</value></data>
+  <data name="Contract_Event_Renewed" xml:space="preserve"><value>Contract renewed</value></data>
+  <data name="Contract_Event_Sent" xml:space="preserve"><value>Sent to customer</value></data>
+  <data name="Contract_EventTimeline" xml:space="preserve"><value>Contract activity</value></data>
+  <data name="Contract_ExpiringSoon" xml:space="preserve"><value>Expiring soon (30 days)</value></data>
+  <data name="Contract_GeneralInfo" xml:space="preserve"><value>General information</value></data>
+  <data name="Contract_Invoice" xml:space="preserve"><value>Invoice</value></data>
+  <data name="Contract_InvoiceDueDate" xml:space="preserve"><value>Due date</value></data>
+  <data name="Contract_InvoiceIssued" xml:space="preserve"><value>The invoice was issued.</value></data>
+  <data name="Contract_InvoiceIssuedDate" xml:space="preserve"><value>Issued on</value></data>
+  <data name="Contract_InvoiceNo" xml:space="preserve"><value>Invoice number</value></data>
+  <data name="Contract_InvoiceTotal" xml:space="preserve"><value>Total amount</value></data>
+  <data name="Contract_IssueInvoice" xml:space="preserve"><value>Issue invoice</value></data>
+  <data name="Contract_IssueInvoiceBody" xml:space="preserve"><value>The invoice copies the contract's pre-tax amount and VAT, with a QR code for the bank transfer.</value></data>
+  <data name="Contract_IssueInvoiceTitle" xml:space="preserve"><value>Issue an invoice for this contract?</value></data>
+  <data name="Contract_Lines" xml:space="preserve"><value>Product / service lines</value></data>
+  <data name="Contract_LinesRequiredHint" xml:space="preserve"><value>At least one product / service line is required</value></data>
+  <data name="Contract_LineTotal" xml:space="preserve"><value>Line total</value></data>
+  <data name="Contract_NewEndDate" xml:space="preserve"><value>New end date</value></data>
+  <data name="Contract_NoMatch" xml:space="preserve"><value>No contract matches these filters</value></data>
+  <data name="Contract_NoMatchHint" xml:space="preserve"><value>Try another keyword, or clear a filter.</value></data>
+  <data name="Contract_NoneYet" xml:space="preserve"><value>There are no contracts yet</value></data>
+  <data name="Contract_NoneYetHint" xml:space="preserve"><value>Add the first contract to get started.</value></data>
+  <data name="Contract_NoPaymentYet" xml:space="preserve"><value>No payment yet</value></data>
+  <data name="Contract_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Contract_PaymentConfirmed" xml:space="preserve"><value>The payment was confirmed.</value></data>
+  <data name="Contract_PaymentRejected" xml:space="preserve"><value>The payment was rejected.</value></data>
+  <data name="Contract_PaymentStatus" xml:space="preserve"><value>Payment status</value></data>
+  <data name="Contract_Product" xml:space="preserve"><value>Product / service</value></data>
+  <data name="Contract_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Contract_RejectPayment" xml:space="preserve"><value>Reject payment</value></data>
+  <data name="Contract_RejectPaymentBody" xml:space="preserve"><value>The contract goes back to "Awaiting payment" so the customer can submit another proof.</value></data>
+  <data name="Contract_RejectPaymentReason" xml:space="preserve"><value>Reason for rejecting (required)</value></data>
+  <data name="Contract_RejectPaymentTitle" xml:space="preserve"><value>Reject this payment proof?</value></data>
+  <data name="Contract_RejectReason" xml:space="preserve"><value>Customer's rejection reason</value></data>
+  <data name="Contract_Renew" xml:space="preserve"><value>Renew</value></data>
+  <data name="Contract_RenewBody" xml:space="preserve"><value>Choose the new end date. The contract returns to Active.</value></data>
+  <data name="Contract_Renewed" xml:space="preserve"><value>The contract was renewed.</value></data>
+  <data name="Contract_RenewTitle" xml:space="preserve"><value>Renew this contract?</value></data>
+  <data name="Contract_SearchPlaceholder" xml:space="preserve"><value>Customer name</value></data>
+  <data name="Contract_Send" xml:space="preserve"><value>Send to customer</value></data>
+  <data name="Contract_SendBody" xml:space="preserve"><value>The contract becomes "Sent" so the customer can accept or reject it in the customer portal.</value></data>
+  <data name="Contract_SendTitle" xml:space="preserve"><value>Send this contract to the customer?</value></data>
+  <data name="Contract_Sent" xml:space="preserve"><value>The contract was sent to the customer.</value></data>
+  <data name="Contract_SentDate" xml:space="preserve"><value>Sent to customer on</value></data>
+  <data name="Contract_Sign" xml:space="preserve"><value>Sign contract</value></data>
+  <data name="Contract_SignDate" xml:space="preserve"><value>Sign date</value></data>
+  <data name="Contract_Signed" xml:space="preserve"><value>The contract was signed.</value></data>
+  <data name="Contract_SignFrom" xml:space="preserve"><value>Signed from</value></data>
+  <data name="Contract_SignTo" xml:space="preserve"><value>Signed to</value></data>
+  <data name="Contract_Staff" xml:space="preserve"><value>Staff</value></data>
+  <data name="Contract_StaffUnset" xml:space="preserve"><value>Select a staff member</value></data>
+  <data name="Contract_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Contract_Status_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Contract_Status_AwaitingPayment" xml:space="preserve"><value>Awaiting payment</value></data>
+  <data name="Contract_Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Contract_Status_Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Contract_Status_Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Contract_Status_PaymentSubmitted" xml:space="preserve"><value>Payment under review</value></data>
+  <data name="Contract_Status_Rejected" xml:space="preserve"><value>Rejected by customer</value></data>
+  <data name="Contract_Status_Sent" xml:space="preserve"><value>Sent to customer</value></data>
+  <data name="Contract_SubTotal" xml:space="preserve"><value>Subtotal (before tax)</value></data>
+  <data name="Contract_TaxAmount" xml:space="preserve"><value>VAT</value></data>
+  <data name="Contract_TaxRate" xml:space="preserve"><value>Tax rate</value></data>
+  <data name="Contract_TotalValue" xml:space="preserve"><value>Total amount</value></data>
+  <data name="Contract_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Contract_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="Contract_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Customer_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Customer_Add" xml:space="preserve"><value>Add customer</value></data>
+  <data name="Customer_Address_DetailPlaceholder" xml:space="preserve"><value>e.g. 12 Le Loi</value></data>
+  <data name="Customer_Address_LegacyHint" xml:space="preserve"><value>The old address is kept as it was. Choose a province/city and ward/commune only if you want to update it.</value></data>
+  <data name="Customer_Address_LoadError" xml:space="preserve"><value>Could not load the ward list. Please try again.</value></data>
+  <data name="Customer_Address_SelectProvince" xml:space="preserve"><value>-- Select a province/city --</value></data>
+  <data name="Customer_Address_SelectWard" xml:space="preserve"><value>-- Select a ward/commune --</value></data>
+  <data name="Customer_AllOwners" xml:space="preserve"><value>All employees</value></data>
+  <data name="Customer_AllTiers" xml:space="preserve"><value>All tiers</value></data>
+  <data name="Customer_AverageSatisfaction" xml:space="preserve"><value>Average satisfaction</value></data>
+  <data name="Customer_BackToDetail" xml:space="preserve"><value>Customer detail</value></data>
+  <data name="Customer_BackToList" xml:space="preserve"><value>Customer list</value></data>
+  <data name="Customer_ContactRequiredHint" xml:space="preserve"><value>Enter at least one of email or phone</value></data>
+  <data name="Customer_ContractCount" xml:space="preserve"><value>Contracts</value></data>
+  <data name="Customer_Created" xml:space="preserve"><value>The customer was added.</value></data>
+  <data name="Customer_Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="Customer_DeactivateBody" xml:space="preserve"><value>The customer leaves the default list. The data is kept and it can be reactivated.</value></data>
+  <data name="Customer_Deactivated" xml:space="preserve"><value>The customer was deactivated.</value></data>
+  <data name="Customer_DeactivateTitle" xml:space="preserve"><value>Deactivate this customer?</value></data>
+  <data name="Customer_EditTitle" xml:space="preserve"><value>Edit customer</value></data>
+  <data name="Customer_Field_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Customer_Field_AddressDetail" xml:space="preserve"><value>Street address</value></data>
+  <data name="Customer_Field_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Customer_Field_CreatedDate" xml:space="preserve"><value>Created</value></data>
+  <data name="Customer_Field_DateOfBirth" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="Customer_Field_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Customer_Field_Gender" xml:space="preserve"><value>Gender</value></data>
+  <data name="Customer_Field_Name" xml:space="preserve"><value>Customer name</value></data>
+  <data name="Customer_Field_Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Customer_Field_Phone" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Customer_Field_Province" xml:space="preserve"><value>Province/City</value></data>
+  <data name="Customer_Field_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Customer_Field_Tier" xml:space="preserve"><value>Tier</value></data>
+  <data name="Customer_Field_TotalValue" xml:space="preserve"><value>Total contract value</value></data>
+  <data name="Customer_Field_Type" xml:space="preserve"><value>Customer type</value></data>
+  <data name="Customer_Field_Ward" xml:space="preserve"><value>Ward/Commune</value></data>
+  <data name="Customer_Gender_Unset" xml:space="preserve"><value>Not specified</value></data>
+  <data name="Customer_Inactive" xml:space="preserve"><value>Deactivated</value></data>
+  <data name="Customer_IncludeInactive" xml:space="preserve"><value>Include deactivated customers</value></data>
+  <data name="Customer_NextAppointment" xml:space="preserve"><value>Next appointment</value></data>
+  <data name="Customer_NoAppointment" xml:space="preserve"><value>No appointment in the next seven days.</value></data>
+  <data name="Customer_NoContract" xml:space="preserve"><value>This customer has no contract yet.</value></data>
+  <data name="Customer_NoFeedback" xml:space="preserve"><value>This customer has no feedback yet.</value></data>
+  <data name="Customer_NoInteraction" xml:space="preserve"><value>No interaction has been recorded yet.</value></data>
+  <data name="Customer_NoInvoice" xml:space="preserve"><value>This customer has no invoice yet.</value></data>
+  <data name="Customer_NoMatch" xml:space="preserve"><value>No customer matches these filters</value></data>
+  <data name="Customer_NoMatchHint" xml:space="preserve"><value>Try another keyword, or clear a filter.</value></data>
+  <data name="Customer_NoneYet" xml:space="preserve"><value>There are no customers yet</value></data>
+  <data name="Customer_NoneYetHint" xml:space="preserve"><value>Add the first customer to get started.</value></data>
+  <data name="Customer_NoPage" xml:space="preserve"><value>This page has no data</value></data>
+  <data name="Customer_NoPageHint" xml:space="preserve"><value>The list may have changed. Go back to the first page.</value></data>
+  <data name="Customer_NoScore" xml:space="preserve"><value>No score yet</value></data>
+  <data name="Customer_OnlyMine" xml:space="preserve"><value>Only my customers</value></data>
+  <data name="Customer_OpenFeedback" xml:space="preserve"><value>Open feedback</value></data>
+  <data name="Customer_Owner_Unset" xml:space="preserve"><value>Unassigned</value></data>
+  <data name="Customer_Reactivate" xml:space="preserve"><value>Reactivate</value></data>
+  <data name="Customer_ReactivateBody" xml:space="preserve"><value>The customer returns to the default list.</value></data>
+  <data name="Customer_Reactivated" xml:space="preserve"><value>The customer was reactivated.</value></data>
+  <data name="Customer_ReactivateTitle" xml:space="preserve"><value>Reactivate this customer?</value></data>
+  <data name="Customer_SearchLabel" xml:space="preserve"><value>Search</value></data>
+  <data name="Customer_SearchPlaceholder" xml:space="preserve"><value>Name, email or phone</value></data>
+  <data name="Customer_TabContacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="Customer_TabContracts" xml:space="preserve"><value>Contracts</value></data>
+  <data name="Customer_TabFeedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Customer_TabHistory" xml:space="preserve"><value>Interaction history</value></data>
+  <data name="Customer_TabInvoices" xml:space="preserve"><value>Invoices</value></data>
+  <data name="Customer_TabOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Customer_Tabs" xml:space="preserve"><value>Customer information</value></data>
+  <data name="Customer_Tier" xml:space="preserve"><value>Tier</value></data>
+  <data name="Customer_Updated" xml:space="preserve"><value>The changes were saved.</value></data>
+  <data name="Customer_YearsOld" xml:space="preserve"><value>{0} years old</value></data>
+  <data name="CustomerType_Business" xml:space="preserve"><value>Business</value></data>
+  <data name="CustomerType_Individual" xml:space="preserve"><value>Individual</value></data>
   <data name="Dashboard_CareTitle" xml:space="preserve"><value>Care schedule</value></data>
   <data name="Dashboard_DueDate" xml:space="preserve"><value>Due: {0}</value></data>
   <data name="Dashboard_ExpiringTitle" xml:space="preserve"><value>Contracts expiring soon</value></data>
   <data name="Dashboard_FeedbackTitle" xml:space="preserve"><value>Feedback to handle</value></data>
+  <data name="Dashboard_FrameBody" xml:space="preserve"><value>The layout, the database connection, the audit-log hook and sign-in with role permissions are working. The figures, the chart and the three lists come from sp_DashboardSummary and are built in M05, together with the report pages.</value></data>
+  <data name="Dashboard_FrameTitle" xml:space="preserve"><value>Application frame in place</value></data>
   <data name="Dashboard_Kpi_ActiveContracts" xml:space="preserve"><value>Active contracts</value></data>
   <data name="Dashboard_Kpi_ActiveContractsHint" xml:space="preserve"><value>Currently active</value></data>
+  <data name="Dashboard_Kpi_AwaitingPayment" xml:space="preserve"><value>Awaiting payment</value></data>
+  <data name="Dashboard_Kpi_AwaitingPaymentHint" xml:space="preserve"><value>Accepted, waiting for the transfer</value></data>
   <data name="Dashboard_Kpi_ExpiringContracts" xml:space="preserve"><value>Expiring contracts</value></data>
   <data name="Dashboard_Kpi_ExpiringContractsHint" xml:space="preserve"><value>Within the next 30 days</value></data>
   <data name="Dashboard_Kpi_NewCustomers" xml:space="preserve"><value>New customers</value></data>
   <data name="Dashboard_Kpi_NewCustomersHint" xml:space="preserve"><value>Last 30 days</value></data>
   <data name="Dashboard_Kpi_OpenFeedback" xml:space="preserve"><value>Open feedback</value></data>
+  <data name="Dashboard_Kpi_OpenRequests" xml:space="preserve"><value>Service requests</value></data>
+  <data name="Dashboard_Kpi_OpenRequestsHint" xml:space="preserve"><value>New or in progress</value></data>
   <data name="Dashboard_Kpi_OverdueCount" xml:space="preserve"><value>{0} overdue</value></data>
+  <data name="Dashboard_Kpi_PendingConfirmation" xml:space="preserve"><value>Awaiting confirmation</value></data>
+  <data name="Dashboard_Kpi_PendingConfirmationHint" xml:space="preserve"><value>Sent to the customer, waiting for a decision</value></data>
   <data name="Dashboard_Kpi_Revenue" xml:space="preserve"><value>Revenue this year</value></data>
   <data name="Dashboard_Kpi_RevenueHint" xml:space="preserve"><value>Contracts signed this year</value></data>
+  <data name="Dashboard_Kpi_RevenueNote" xml:space="preserve"><value>VAT included</value></data>
+  <data name="Dashboard_Kpi_RevenueSplit" xml:space="preserve"><value>Pre-tax {0} · Tax {1}</value></data>
   <data name="Dashboard_Kpi_TotalCustomers" xml:space="preserve"><value>Total customers</value></data>
   <data name="Dashboard_Kpi_TotalCustomersHint" xml:space="preserve"><value>Active</value></data>
   <data name="Dashboard_NoCare" xml:space="preserve"><value>No care scheduled.</value></data>
@@ -1307,13 +515,522 @@
   <data name="Dashboard_NoTopCustomers" xml:space="preserve"><value>No customers yet.</value></data>
   <data name="Dashboard_Overdue" xml:space="preserve"><value>Overdue</value></data>
   <data name="Dashboard_RevenueChartAria" xml:space="preserve"><value>Monthly revenue for {0}</value></data>
-  <data name="Chart_MoneyUnit" xml:space="preserve"><value>M</value></data>
   <data name="Dashboard_RevenueSubtitle" xml:space="preserve"><value>Year {0}</value></data>
   <data name="Dashboard_RevenueTitle" xml:space="preserve"><value>Revenue by month</value></data>
+  <data name="Dashboard_SignedInAs" xml:space="preserve"><value>Signed in as {0} · {1}</value></data>
   <data name="Dashboard_TopCustomers" xml:space="preserve"><value>Top customers</value></data>
   <data name="Dashboard_TopCustomersHint" xml:space="preserve"><value>Top {0} by contract value</value></data>
   <data name="Dashboard_ViewYear" xml:space="preserve"><value>View year</value></data>
   <data name="Dashboard_YearLabel" xml:space="preserve"><value>Year</value></data>
+  <data name="Department_Add" xml:space="preserve"><value>Add department</value></data>
+  <data name="Department_Count" xml:space="preserve"><value>{0} department(s)</value></data>
+  <data name="Department_Created" xml:space="preserve"><value>Department added.</value></data>
+  <data name="Department_Headcount" xml:space="preserve"><value>{0} employee(s)</value></data>
+  <data name="Department_Name" xml:space="preserve"><value>Department name</value></data>
+  <data name="Department_NamePlaceholder" xml:space="preserve"><value>For example: Sales</value></data>
+  <data name="Department_NoneYetHint" xml:space="preserve"><value>There is no department yet. Add one before adding an employee.</value></data>
+  <data name="Department_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Department_Renamed" xml:space="preserve"><value>Department renamed.</value></data>
+  <data name="Department_Title" xml:space="preserve"><value>Departments</value></data>
+  <data name="Employee_Add" xml:space="preserve"><value>Add employee</value></data>
+  <data name="Employee_AllDepartments" xml:space="preserve"><value>All departments</value></data>
+  <data name="Employee_AllPositions" xml:space="preserve"><value>All positions</value></data>
+  <data name="Employee_BackToList" xml:space="preserve"><value>Back to the employee list</value></data>
+  <data name="Employee_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Employee_CreateAccount" xml:space="preserve"><value>Create an account</value></data>
+  <data name="Employee_Created" xml:space="preserve"><value>Employee added.</value></data>
+  <data name="Employee_Department" xml:space="preserve"><value>Department</value></data>
+  <data name="Employee_Department_Unset" xml:space="preserve"><value>— Choose a department —</value></data>
+  <data name="Employee_Edit" xml:space="preserve"><value>Edit employee</value></data>
+  <data name="Employee_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Employee_FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Employee_Gender" xml:space="preserve"><value>Gender</value></data>
+  <data name="Employee_Gender_Unset" xml:space="preserve"><value>— Choose a gender —</value></data>
+  <data name="Employee_HasAccount" xml:space="preserve"><value>Has an account</value></data>
+  <data name="Employee_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Employee_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Employee_Position_Unset" xml:space="preserve"><value>— Choose a position —</value></data>
+  <data name="Employee_PositionHint" xml:space="preserve"><value>The level inside the department; the sign-in role of the account is a different thing.</value></data>
+  <data name="Employee_Saved" xml:space="preserve"><value>Employee saved.</value></data>
+  <data name="Employee_SearchPlaceholder" xml:space="preserve"><value>Search by name, e-mail or phone</value></data>
+  <data name="Employee_Subtitle" xml:space="preserve"><value>The people and departments of the company</value></data>
+  <data name="EmployeeGender_Female" xml:space="preserve"><value>Female</value></data>
+  <data name="EmployeeGender_Male" xml:space="preserve"><value>Male</value></data>
+  <data name="EmployeeGender_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Error_AccessDeniedBody" xml:space="preserve"><value>Your role ({0}) is not allowed to open this page. If you believe this is a mistake, ask a manager to check your account.</value></data>
+  <data name="Error_AccessDeniedTitle" xml:space="preserve"><value>Access denied</value></data>
+  <data name="Error_AccountLocked" xml:space="preserve"><value>This account has been locked. Please contact an administrator.</value></data>
+  <data name="Error_AccountNotFound" xml:space="preserve"><value>Account not found.</value></data>
+  <data name="Error_AccountRoleInvalid" xml:space="preserve"><value>That role is not valid.</value></data>
+  <data name="Error_BankAccountInactive" xml:space="preserve"><value>That bank account is locked.</value></data>
+  <data name="Error_BankAccountNotFound" xml:space="preserve"><value>The bank account was not found.</value></data>
+  <data name="Error_BankAccountNumberInvalid" xml:space="preserve"><value>The account number is not valid.</value></data>
+  <data name="Error_BankDefaultInUse" xml:space="preserve"><value>The default account cannot be locked; set another account as the default first.</value></data>
+  <data name="Error_BankNotFound" xml:space="preserve"><value>That bank does not exist.</value></data>
+  <data name="Error_Body" xml:space="preserve"><value>The action could not be completed. Nothing was saved. Please try again, and tell the administrator if it keeps happening.</value></data>
+  <data name="Error_BusinessCustomerNoGender" xml:space="preserve"><value>A business customer cannot have a gender or a date of birth.</value></data>
+  <data name="Error_CareTaskDuplicate" xml:space="preserve"><value>A care task of this type already exists for the customer on that date.</value></data>
+  <data name="Error_CareTaskNotFound" xml:space="preserve"><value>The care task was not found.</value></data>
+  <data name="Error_CareTaskNotPlanned" xml:space="preserve"><value>Only a planned task can be completed, rescheduled or cancelled.</value></data>
+  <data name="Error_CareTaskShapeInvalid" xml:space="preserve"><value>The care task data is not valid.</value></data>
+  <data name="Error_CareTypeInUse" xml:space="preserve"><value>The care type does not exist or is still in use.</value></data>
+  <data name="Error_CareTypeInvalid" xml:space="preserve"><value>The care type is invalid or locked.</value></data>
+  <data name="Error_CareTypeNameTaken" xml:space="preserve"><value>That care type name already exists.</value></data>
+  <data name="Error_CareTypeNotFound" xml:space="preserve"><value>The care type does not exist or is locked.</value></data>
+  <data name="Error_ChatAlreadyOpen" xml:space="preserve"><value>The customer already has an open conversation.</value></data>
+  <data name="Error_ChatBodyInvalid" xml:space="preserve"><value>Please type a message, at most 2000 characters.</value></data>
+  <data name="Error_ChatConversationClosed" xml:space="preserve"><value>The conversation is closed; no more messages can be sent.</value></data>
+  <data name="Error_ChatConversationNotFound" xml:space="preserve"><value>Conversation not found.</value></data>
+  <data name="Error_ChatNotAssignee" xml:space="preserve"><value>You are not the assignee of this conversation.</value></data>
+  <data name="Error_ChatWrongCustomer" xml:space="preserve"><value>The customer does not belong to this conversation.</value></data>
+  <data name="Error_CompanyBankMissing" xml:space="preserve"><value>The company bank account is not configured.</value></data>
+  <data name="Error_ContactDirectionInvalid" xml:space="preserve"><value>The contact direction is not valid.</value></data>
+  <data name="Error_ContactPersonInvalid" xml:space="preserve"><value>The contact person data is not valid.</value></data>
+  <data name="Error_ContactPersonNotFound" xml:space="preserve"><value>The contact person was not found.</value></data>
+  <data name="Error_ContractDetailInvalid" xml:space="preserve"><value>The contract detail data is not valid.</value></data>
+  <data name="Error_ContractHasNoLines" xml:space="preserve"><value>A contract needs at least one detail line.</value></data>
+  <data name="Error_ContractNotFound" xml:space="preserve"><value>Contract not found.</value></data>
+  <data name="Error_ContractStatusForbids" xml:space="preserve"><value>The contract status does not allow this action.</value></data>
+  <data name="Error_CurrentPasswordWrong" xml:space="preserve"><value>The current password is not correct.</value></data>
+  <data name="Error_CustomerAccountExists" xml:space="preserve"><value>The username or email is already in use.</value></data>
+  <data name="Error_CustomerAccountNotApproved" xml:space="preserve"><value>This account has not been approved yet. Please contact the company to have it activated.</value></data>
+  <data name="Error_CustomerBirthDateInvalid" xml:space="preserve"><value>The date of birth must be before today.</value></data>
+  <data name="Error_CustomerEmailInvalid" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Error_CustomerEmailTaken" xml:space="preserve"><value>This email already belongs to a customer of the company. Please contact the company to get an account.</value></data>
+  <data name="Error_CustomerHasContracts" xml:space="preserve"><value>This customer still has contracts and cannot be deleted.</value></data>
+  <data name="Error_CustomerNeedsContact" xml:space="preserve"><value>Enter at least an email or a phone number.</value></data>
+  <data name="Error_CustomerNotActive" xml:space="preserve"><value>The customer does not exist or is no longer active.</value></data>
+  <data name="Error_CustomerNotFound" xml:space="preserve"><value>This customer does not exist.</value></data>
+  <data name="Error_CustomerPhoneInvalid" xml:space="preserve"><value>The phone number must be 9 to 11 digits.</value></data>
+  <data name="Error_CustomerProvinceInvalid" xml:space="preserve"><value>Unknown province/city.</value></data>
+  <data name="Error_CustomerWardInvalid" xml:space="preserve"><value>The ward/commune does not belong to the chosen province/city.</value></data>
+  <data name="Error_DatabaseRule" xml:space="preserve"><value>The data does not satisfy a database rule.</value></data>
+  <data name="Error_DateInPast" xml:space="preserve"><value>The scheduled date cannot be in the past.</value></data>
+  <data name="Error_DateInvalid" xml:space="preserve"><value>Invalid date.</value></data>
+  <data name="Error_DepartmentHasManager" xml:space="preserve"><value>This department already has a manager.</value></data>
+  <data name="Error_DepartmentNameTaken" xml:space="preserve"><value>That department name is already taken.</value></data>
+  <data name="Error_DepartmentNotFound" xml:space="preserve"><value>Department not found.</value></data>
+  <data name="Error_DuplicateData" xml:space="preserve"><value>Duplicate data (email, phone, name...).</value></data>
+  <data name="Error_EmployeeEmailInvalid" xml:space="preserve"><value>That e-mail address is not valid.</value></data>
+  <data name="Error_EmployeeEmailTaken" xml:space="preserve"><value>Another employee already uses that e-mail address.</value></data>
+  <data name="Error_EmployeeGenderInvalid" xml:space="preserve"><value>That gender is not valid.</value></data>
+  <data name="Error_EmployeeHasAccount" xml:space="preserve"><value>That employee already has an account.</value></data>
+  <data name="Error_EmployeeInvalid" xml:space="preserve"><value>Invalid employee.</value></data>
+  <data name="Error_EmployeeNotFound" xml:space="preserve"><value>Employee not found.</value></data>
+  <data name="Error_EmployeePhoneInvalid" xml:space="preserve"><value>A phone number must be 9 to 11 digits.</value></data>
+  <data name="Error_EmployeePhoneTaken" xml:space="preserve"><value>Another employee already uses that phone number.</value></data>
+  <data name="Error_EmployeePositionInvalid" xml:space="preserve"><value>That position is not valid.</value></data>
+  <data name="Error_FeedbackDueDateInvalid" xml:space="preserve"><value>The due date cannot be before the day the feedback was created.</value></data>
+  <data name="Error_FeedbackNeedsAssignee" xml:space="preserve"><value>Assign an employee before moving the feedback to a processing status.</value></data>
+  <data name="Error_FeedbackNotFound" xml:space="preserve"><value>Feedback not found.</value></data>
+  <data name="Error_FeedbackStatusInvalid" xml:space="preserve"><value>Invalid feedback status.</value></data>
+  <data name="Error_InvalidCredentials" xml:space="preserve"><value>Incorrect username or password.</value></data>
+  <data name="Error_InvoiceAlreadyOpen" xml:space="preserve"><value>The contract already has an open invoice.</value></data>
+  <data name="Error_InvoiceNotFound" xml:space="preserve"><value>Invoice not found.</value></data>
+  <data name="Error_LastManager" xml:space="preserve"><value>This is the last active Manager, so it cannot be locked or demoted.</value></data>
+  <data name="Error_LinkWrongCustomer" xml:space="preserve"><value>The contract or feedback belongs to another customer.</value></data>
+  <data name="Error_NextAppointmentBeforeCare" xml:space="preserve"><value>The next appointment date cannot be before the care date.</value></data>
+  <data name="Error_NotOwner" xml:space="preserve"><value>You are not allowed to access this data.</value></data>
+  <data name="Error_PasswordMismatch" xml:space="preserve"><value>The two passwords do not match.</value></data>
+  <data name="Error_PasswordSameAsOld" xml:space="preserve"><value>The new password must differ from the current one.</value></data>
+  <data name="Error_PasswordTooShort" xml:space="preserve"><value>A password must be 8 to 100 characters long.</value></data>
+  <data name="Error_PaymentAmountInvalid" xml:space="preserve"><value>Invalid payment amount.</value></data>
+  <data name="Error_PaymentNotFound" xml:space="preserve"><value>Payment not found.</value></data>
+  <data name="Error_PaymentNotPending" xml:space="preserve"><value>This payment is not waiting for confirmation.</value></data>
+  <data name="Error_PortalFeedbackLinkInvalid" xml:space="preserve"><value>The selected service request does not belong to you.</value></data>
+  <data name="Error_PortalRequestNotFound" xml:space="preserve"><value>Service request not found.</value></data>
+  <data name="Error_PortalRequestState" xml:space="preserve"><value>Only a request in the New state can be cancelled.</value></data>
+  <data name="Error_ProductDuplicated" xml:space="preserve"><value>The same product appears twice in one contract.</value></data>
+  <data name="Error_ProductInUse" xml:space="preserve"><value>The product is already used by a contract, so it cannot be deleted.</value></data>
+  <data name="Error_ProductNameTaken" xml:space="preserve"><value>That product name is already taken.</value></data>
+  <data name="Error_ProductNotFound" xml:space="preserve"><value>Product not found.</value></data>
+  <data name="Error_ProductPriceInvalid" xml:space="preserve"><value>That unit price is not valid.</value></data>
+  <data name="Error_ProductTypeInvalid" xml:space="preserve"><value>That product type is not valid.</value></data>
+  <data name="Error_QuantityInvalid" xml:space="preserve"><value>Invalid quantity.</value></data>
+  <data name="Error_ReasonRequired" xml:space="preserve"><value>Please enter a reason.</value></data>
+  <data name="Error_RecordReferenced" xml:space="preserve"><value>This record is still referenced elsewhere.</value></data>
+  <data name="Error_Reference" xml:space="preserve"><value>Reference</value></data>
+  <data name="Error_Required" xml:space="preserve"><value>Please fill this in.</value></data>
+  <data name="Error_SelfLockout" xml:space="preserve"><value>You cannot lock, or change the role of, the account you are signed in with.</value></data>
+  <data name="Error_ServiceRequestNotFound" xml:space="preserve"><value>Service request not found.</value></data>
+  <data name="Error_ServiceRequestStatusInvalid" xml:space="preserve"><value>Invalid service request status.</value></data>
+  <data name="Error_ServiceTypeInUse" xml:space="preserve"><value>The service type does not exist or is still in use.</value></data>
+  <data name="Error_SettingAlreadyExists" xml:space="preserve"><value>That setting already exists.</value></data>
+  <data name="Error_SettingValueInvalid" xml:space="preserve"><value>That value is not allowed for this setting.</value></data>
+  <data name="Error_SurveyExists" xml:space="preserve"><value>This care task has already been surveyed.</value></data>
+  <data name="Error_SurveyScoreInvalid" xml:space="preserve"><value>The survey score is not valid.</value></data>
+  <data name="Error_SurveyScoreOnly" xml:space="preserve"><value>The 1-5 satisfaction score is only used for the Survey care type.</value></data>
+  <data name="Error_SurveySourceInvalid" xml:space="preserve"><value>Only a survey care task can be surveyed.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Error_TooLong" xml:space="preserve"><value>This is too long.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Something went wrong; the action was not completed.</value></data>
+  <data name="Error_UnknownSetting" xml:space="preserve"><value>That setting does not exist.</value></data>
+  <data name="Error_UsernameInvalid" xml:space="preserve"><value>A username may only use letters, digits and the characters . _ -</value></data>
+  <data name="Error_UsernameTaken" xml:space="preserve"><value>That username is already taken.</value></data>
+  <data name="Error_ValidationFailed" xml:space="preserve"><value>The data entered is not valid, please check it again.</value></data>
+  <data name="Feedback_Add" xml:space="preserve"><value>New feedback</value></data>
+  <data name="Feedback_AddNote" xml:space="preserve"><value>Add note</value></data>
+  <data name="Feedback_AllPriorities" xml:space="preserve"><value>All priorities</value></data>
+  <data name="Feedback_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Feedback_Assign" xml:space="preserve"><value>Assign</value></data>
+  <data name="Feedback_Assigned" xml:space="preserve"><value>Feedback assigned.</value></data>
+  <data name="Feedback_AssignedTo" xml:space="preserve"><value>Assignee</value></data>
+  <data name="Feedback_AssignHint" xml:space="preserve"><value>Choose the staff member who will handle this feedback.</value></data>
+  <data name="Feedback_AssignTitle" xml:space="preserve"><value>Assign a staff member</value></data>
+  <data name="Feedback_Back" xml:space="preserve"><value>Back to feedback</value></data>
+  <data name="Feedback_ChangedBy" xml:space="preserve"><value>Changed by {0}</value></data>
+  <data name="Feedback_Channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="Feedback_Channel_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Feedback_Channel_InPerson" xml:space="preserve"><value>In person</value></data>
+  <data name="Feedback_Channel_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Feedback_Channel_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Feedback_Channel_Portal" xml:space="preserve"><value>Portal</value></data>
+  <data name="Feedback_Channel_Survey" xml:space="preserve"><value>Survey</value></data>
+  <data name="Feedback_Channel_Zalo" xml:space="preserve"><value>Zalo</value></data>
+  <data name="Feedback_ChooseAssignee" xml:space="preserve"><value>Choose a staff member</value></data>
+  <data name="Feedback_ChooseCustomer" xml:space="preserve"><value>Choose a customer</value></data>
+  <data name="Feedback_ChooseType" xml:space="preserve"><value>Choose a feedback type</value></data>
+  <data name="Feedback_Content" xml:space="preserve"><value>Content</value></data>
+  <data name="Feedback_CountInProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="Feedback_CountNew" xml:space="preserve"><value>New</value></data>
+  <data name="Feedback_CountOverdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Feedback_Created" xml:space="preserve"><value>Feedback recorded.</value></data>
+  <data name="Feedback_CreatedTime" xml:space="preserve"><value>Created</value></data>
+  <data name="Feedback_DetailTitle" xml:space="preserve"><value>Feedback #{0}</value></data>
+  <data name="Feedback_DueDate" xml:space="preserve"><value>Due</value></data>
+  <data name="Feedback_DueDateHint" xml:space="preserve"><value>Not before the day the feedback was created.</value></data>
+  <data name="Feedback_Escalation" xml:space="preserve"><value>Escalation</value></data>
+  <data name="Feedback_EscalationLevel" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="Feedback_EscalationNone" xml:space="preserve"><value>Not escalated</value></data>
+  <data name="Feedback_FirstResponse" xml:space="preserve"><value>First response</value></data>
+  <data name="Feedback_FirstResponseDue" xml:space="preserve"><value>Response due {0}</value></data>
+  <data name="Feedback_GeneralInfo" xml:space="preserve"><value>Feedback details</value></data>
+  <data name="Feedback_HistoryAssignee" xml:space="preserve"><value>Assignee: {0} → {1}</value></data>
+  <data name="Feedback_HistoryCreated" xml:space="preserve"><value>Created ({0})</value></data>
+  <data name="Feedback_HistoryStatus" xml:space="preserve"><value>Status: {0} → {1}</value></data>
+  <data name="Feedback_HoursLate" xml:space="preserve"><value>{0} hours late</value></data>
+  <data name="Feedback_HoursLeft" xml:space="preserve"><value>{0} hours left</value></data>
+  <data name="Feedback_NeedsAssigneeHint" xml:space="preserve"><value>Assign a staff member before moving this item out of New.</value></data>
+  <data name="Feedback_NoFirstResponse" xml:space="preserve"><value>Not answered yet</value></data>
+  <data name="Feedback_NoHistory" xml:space="preserve"><value>No changes yet.</value></data>
+  <data name="Feedback_NoMatch" xml:space="preserve"><value>No feedback matches</value></data>
+  <data name="Feedback_NoMatchHint" xml:space="preserve"><value>Try fewer filters or another name.</value></data>
+  <data name="Feedback_NoneYet" xml:space="preserve"><value>No feedback yet</value></data>
+  <data name="Feedback_NoneYetHint" xml:space="preserve"><value>Record the first feedback item to start following it.</value></data>
+  <data name="Feedback_NoPage" xml:space="preserve"><value>This page has no feedback</value></data>
+  <data name="Feedback_NoPageHint" xml:space="preserve"><value>The feedback is still on the previous page.</value></data>
+  <data name="Feedback_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Feedback_NoteAdded" xml:space="preserve"><value>Note added.</value></data>
+  <data name="Feedback_NoteAppendHint" xml:space="preserve"><value>A new note is appended to the existing one, up to 500 characters.</value></data>
+  <data name="Feedback_NoteOptional" xml:space="preserve"><value>Note (optional)</value></data>
+  <data name="Feedback_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Feedback_OverdueOnly" xml:space="preserve"><value>Overdue only</value></data>
+  <data name="Feedback_Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Feedback_Reassign" xml:space="preserve"><value>Reassign</value></data>
+  <data name="Feedback_ResolvedDate" xml:space="preserve"><value>Resolved date</value></data>
+  <data name="Feedback_SearchLabel" xml:space="preserve"><value>Customer</value></data>
+  <data name="Feedback_SearchPlaceholder" xml:space="preserve"><value>Search by customer name</value></data>
+  <data name="Feedback_Sla" xml:space="preserve"><value>Service level (SLA)</value></data>
+  <data name="Feedback_SlaClosed" xml:space="preserve"><value>The item is closed, so no deadline applies.</value></data>
+  <data name="Feedback_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Feedback_StatusTitle" xml:space="preserve"><value>Change status</value></data>
+  <data name="Feedback_StatusUpdated" xml:space="preserve"><value>Feedback status updated.</value></data>
+  <data name="Feedback_Subtitle" xml:space="preserve"><value>Receive, assign and handle customer feedback.</value></data>
+  <data name="Feedback_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Feedback_Unassigned" xml:space="preserve"><value>Unassigned</value></data>
+  <data name="Feedback_UpdateStatus" xml:space="preserve"><value>Update</value></data>
+  <data name="FeedbackStatus_Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="FeedbackStatus_InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="FeedbackStatus_New" xml:space="preserve"><value>New</value></data>
+  <data name="FeedbackStatus_Resolved" xml:space="preserve"><value>Resolved</value></data>
+  <data name="FeedbackType_Complaint" xml:space="preserve"><value>Complaint</value></data>
+  <data name="FeedbackType_Compliment" xml:space="preserve"><value>Compliment</value></data>
+  <data name="FeedbackType_GeneralFeedback" xml:space="preserve"><value>General feedback</value></data>
+  <data name="FeedbackType_Suggestion" xml:space="preserve"><value>Suggestion</value></data>
+  <data name="Gender_Female" xml:space="preserve"><value>Female</value></data>
+  <data name="Gender_Male" xml:space="preserve"><value>Male</value></data>
+  <data name="Gender_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="History_Result" xml:space="preserve"><value>Result</value></data>
+  <data name="HistoryCategory_Care" xml:space="preserve"><value>Care</value></data>
+  <data name="HistoryCategory_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="HistoryCategory_Feedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Inbox_ColAssignee" xml:space="preserve"><value>Assignee</value></data>
+  <data name="Inbox_ColLastMessage" xml:space="preserve"><value>Last message</value></data>
+  <data name="Inbox_ColWaiting" xml:space="preserve"><value>Waiting for</value></data>
+  <data name="Inbox_NewWaiting" xml:space="preserve"><value>A new conversation is waiting for a reply.</value></data>
+  <data name="Inbox_NoMatch" xml:space="preserve"><value>No conversation found</value></data>
+  <data name="Inbox_NoMatchHint" xml:space="preserve"><value>Try another customer name or clear the filter.</value></data>
+  <data name="Inbox_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Inbox_SearchLabel" xml:space="preserve"><value>Find a customer</value></data>
+  <data name="Inbox_SearchPlaceholder" xml:space="preserve"><value>Customer name or phone number</value></data>
+  <data name="Inbox_Start" xml:space="preserve"><value>Start a conversation</value></data>
+  <data name="Inbox_StartBody" xml:space="preserve"><value>Message</value></data>
+  <data name="Inbox_StartCustomer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Inbox_StartCustomerPlaceholder" xml:space="preserve"><value>Type a customer name to search</value></data>
+  <data name="Inbox_StartHint" xml:space="preserve"><value>Use it to reach out first. A customer who already has an open conversation cannot get a second one.</value></data>
+  <data name="Inbox_StartTitle" xml:space="preserve"><value>Start a conversation with a customer</value></data>
+  <data name="Inbox_Subtitle" xml:space="preserve"><value>Messages from customers. Whoever answers first takes the conversation; a reply that is late is escalated to a manager.</value></data>
+  <data name="Inbox_Tab_Mine" xml:space="preserve"><value>Mine</value></data>
+  <data name="Inbox_Tab_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Invoice_AccountHolder" xml:space="preserve"><value>Account holder</value></data>
+  <data name="Invoice_AccountNumber" xml:space="preserve"><value>Account number</value></data>
+  <data name="Invoice_Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Invoice_BackToContract" xml:space="preserve"><value>Back to contract</value></data>
+  <data name="Invoice_Bank" xml:space="preserve"><value>Bank</value></data>
+  <data name="Invoice_Content" xml:space="preserve"><value>Transfer reference</value></data>
+  <data name="Invoice_DecisionBody" xml:space="preserve"><value>Check the transfer proof, then confirm or reject it.</value></data>
+  <data name="Invoice_DecisionTitle" xml:space="preserve"><value>Decide the payment</value></data>
+  <data name="Invoice_NoBank" xml:space="preserve"><value>No default bank account is configured, so no QR code can be drawn. Please contact an administrator.</value></data>
+  <data name="Invoice_NoProof" xml:space="preserve"><value>No proof file yet.</value></data>
+  <data name="Invoice_Proof" xml:space="preserve"><value>Payment proof</value></data>
+  <data name="Invoice_ProofSubmitted" xml:space="preserve"><value>Submitted at</value></data>
+  <data name="Invoice_QrClosed" xml:space="preserve"><value>The invoice is closed, so there is no QR code any more.</value></data>
+  <data name="Invoice_QrHint" xml:space="preserve"><value>Scan the code with a banking app to fill in the details. Keep the transfer reference unchanged so the system can match it.</value></data>
+  <data name="Invoice_Status" xml:space="preserve"><value>Invoice status</value></data>
+  <data name="Invoice_Status_Issued" xml:space="preserve"><value>Issued</value></data>
+  <data name="Invoice_Status_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Invoice_Status_Void" xml:space="preserve"><value>Void</value></data>
+  <data name="Invoice_Summary" xml:space="preserve"><value>Invoice details</value></data>
+  <data name="Invoice_Title" xml:space="preserve"><value>Invoice</value></data>
+  <data name="Invoice_TransferInfo" xml:space="preserve"><value>Transfer details</value></data>
+  <data name="Invoice_ViewProof" xml:space="preserve"><value>View proof</value></data>
+  <data name="Invoice_ViewQr" xml:space="preserve"><value>View invoice &amp; QR</value></data>
+  <data name="Language_en" xml:space="preserve"><value>English</value></data>
+  <data name="Language_vi" xml:space="preserve"><value>Vietnamese</value></data>
+  <data name="List_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="List_NoMatch" xml:space="preserve"><value>Nothing matches</value></data>
+  <data name="List_NoMatchHint" xml:space="preserve"><value>Try fewer filters or another keyword.</value></data>
+  <data name="List_Pagination" xml:space="preserve"><value>Pagination</value></data>
+  <data name="List_PastEnd" xml:space="preserve"><value>This page has no rows</value></data>
+  <data name="List_PastEndHint" xml:space="preserve"><value>The rows are still there; the page you opened is past the last one.</value></data>
+  <data name="List_PreviousPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="List_RowsPerPage" xml:space="preserve"><value>Rows per page</value></data>
+  <data name="List_ShowingRange" xml:space="preserve"><value>Showing {0}-{1} of {2} results</value></data>
+  <data name="Login_DemoAccounts" xml:space="preserve"><value>Demo accounts (password 123456):</value></data>
+  <data name="Login_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Login_ProjectNote" xml:space="preserve"><value>Database course project</value></data>
+  <data name="Login_ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="Login_Subtitle" xml:space="preserve"><value>Use your employee or customer account.</value></data>
+  <data name="Login_Tagline" xml:space="preserve"><value>Know what your customers need, before they have to ask.</value></data>
+  <data name="Login_TaglineDetail" xml:space="preserve"><value>Expiring contracts, care schedules and feedback waiting to be handled — all in one place.</value></data>
+  <data name="Login_Title" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Login_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Nav_AdminAccounts" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Nav_AdminAuditLogs" xml:space="preserve"><value>Audit log</value></data>
+  <data name="Nav_AdminCareTypes" xml:space="preserve"><value>Care types</value></data>
+  <data name="Nav_AdminEmployees" xml:space="preserve"><value>Employees</value></data>
+  <data name="Nav_Administration" xml:space="preserve"><value>Administration</value></data>
+  <data name="Nav_AdminProducts" xml:space="preserve"><value>Products</value></data>
+  <data name="Nav_Care" xml:space="preserve"><value>Care</value></data>
+  <data name="Nav_ComingSoon" xml:space="preserve"><value>arrives in a later module</value></data>
+  <data name="Nav_Contacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="Nav_Contracts" xml:space="preserve"><value>Contracts</value></data>
+  <data name="Nav_Customers" xml:space="preserve"><value>Customers</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav_Feedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Nav_Inbox" xml:space="preserve"><value>Inbox</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>My profile</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Nav_ServiceRequests" xml:space="preserve"><value>Service requests</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Password_Change" xml:space="preserve"><value>Change password</value></data>
+  <data name="Password_Confirm" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Password_Current" xml:space="preserve"><value>Current password</value></data>
+  <data name="Password_LengthHint" xml:space="preserve"><value>Between 8 and 100 characters.</value></data>
+  <data name="Password_New" xml:space="preserve"><value>New password</value></data>
+  <data name="Payment_AccountHolder" xml:space="preserve"><value>Account holder</value></data>
+  <data name="Payment_AccountNumber" xml:space="preserve"><value>Account number</value></data>
+  <data name="Payment_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Payment_Add" xml:space="preserve"><value>Add account</value></data>
+  <data name="Payment_Bank" xml:space="preserve"><value>Bank</value></data>
+  <data name="Payment_Created" xml:space="preserve"><value>The account was added.</value></data>
+  <data name="Payment_Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Payment_DefaultSet" xml:space="preserve"><value>The default account was set.</value></data>
+  <data name="Payment_Edit" xml:space="preserve"><value>Edit account</value></data>
+  <data name="Payment_Inactive" xml:space="preserve"><value>Locked</value></data>
+  <data name="Payment_Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="Payment_LockBody" xml:space="preserve"><value>A locked account will not be used for new invoices.</value></data>
+  <data name="Payment_Locked" xml:space="preserve"><value>The account was locked.</value></data>
+  <data name="Payment_LockTitle" xml:space="preserve"><value>Lock account</value></data>
+  <data name="Payment_NoAccounts" xml:space="preserve"><value>No accounts yet.</value></data>
+  <data name="Payment_NoAccountsHint" xml:space="preserve"><value>Add at least one account and make it the default to issue invoices.</value></data>
+  <data name="Payment_NoDefaultWarning" xml:space="preserve"><value>There is no active default account, so invoices will have no QR code until you make one account the default.</value></data>
+  <data name="Payment_NotDefault" xml:space="preserve"><value>Standard</value></data>
+  <data name="Payment_SetAsDefault" xml:space="preserve"><value>Make this the default account</value></data>
+  <data name="Payment_SetDefault" xml:space="preserve"><value>Set default</value></data>
+  <data name="Payment_State" xml:space="preserve"><value>State</value></data>
+  <data name="Payment_Status_Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Payment_Status_Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Payment_Status_Submitted" xml:space="preserve"><value>Submitted</value></data>
+  <data name="Payment_Subtitle" xml:space="preserve"><value>The company's banks and accounts for receiving transfers; an invoice prints the active default account.</value></data>
+  <data name="Payment_Title" xml:space="preserve"><value>Receiving accounts</value></data>
+  <data name="Payment_Unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="Payment_UnlockBody" xml:space="preserve"><value>Turn the account back on for invoicing.</value></data>
+  <data name="Payment_Unlocked" xml:space="preserve"><value>The account was unlocked.</value></data>
+  <data name="Payment_UnlockTitle" xml:space="preserve"><value>Unlock account</value></data>
+  <data name="Payment_Updated" xml:space="preserve"><value>The account was updated.</value></data>
+  <data name="Portal_Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="Portal_BackToContracts" xml:space="preserve"><value>Back to contracts</value></data>
+  <data name="Portal_BackToFeedbacks" xml:space="preserve"><value>Back to feedback</value></data>
+  <data name="Portal_BackToRequests" xml:space="preserve"><value>Back to requests</value></data>
+  <data name="Portal_Bell_AwaitingPayment" xml:space="preserve"><value>Contracts awaiting payment</value></data>
+  <data name="Portal_Bell_Detail_AwaitingPayment" xml:space="preserve"><value>Awaiting payment {0}</value></data>
+  <data name="Portal_Bell_Detail_Due" xml:space="preserve"><value>Due {0}</value></data>
+  <data name="Portal_Bell_Detail_Pending" xml:space="preserve"><value>Waiting for your decision</value></data>
+  <data name="Portal_Bell_Detail_Reply" xml:space="preserve"><value>Request is {0}</value></data>
+  <data name="Portal_Bell_Detail_Survey" xml:space="preserve"><value>Care visit on {0}</value></data>
+  <data name="Portal_Bell_InvoiceDue" xml:space="preserve"><value>Invoices due soon</value></data>
+  <data name="Portal_Bell_Item_Contract" xml:space="preserve"><value>Contract #{0}</value></data>
+  <data name="Portal_Bell_PendingConfirmation" xml:space="preserve"><value>Contracts awaiting your decision</value></data>
+  <data name="Portal_Bell_PendingSurveys" xml:space="preserve"><value>Surveys waiting</value></data>
+  <data name="Portal_Bell_RequestReplies" xml:space="preserve"><value>New replies</value></data>
+  <data name="Portal_Care_Date" xml:space="preserve"><value>Care date</value></data>
+  <data name="Portal_Care_NextAppointment" xml:space="preserve"><value>Next appointment</value></data>
+  <data name="Portal_Care_NoNext" xml:space="preserve"><value>No appointment yet</value></data>
+  <data name="Portal_Care_Staff" xml:space="preserve"><value>Staff member</value></data>
+  <data name="Portal_Care_Subtitle" xml:space="preserve"><value>Care visits you have received and your next appointments.</value></data>
+  <data name="Portal_Care_Title" xml:space="preserve"><value>My care visits</value></data>
+  <data name="Portal_Care_Type" xml:space="preserve"><value>Care type</value></data>
+  <data name="Portal_Chat_Empty" xml:space="preserve"><value>No message yet</value></data>
+  <data name="Portal_Chat_EmptyHint" xml:space="preserve"><value>Send your first question and we will answer as soon as we can.</value></data>
+  <data name="Portal_Chat_NewMessage" xml:space="preserve"><value>You have a new message from our staff.</value></data>
+  <data name="Portal_Chat_Placeholder" xml:space="preserve"><value>Type your question…</value></data>
+  <data name="Portal_Chat_ReplyLabel" xml:space="preserve"><value>Message</value></data>
+  <data name="Portal_Chat_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Portal_Chat_Staff" xml:space="preserve"><value>Handled by: {0}</value></data>
+  <data name="Portal_Chat_Subtitle" xml:space="preserve"><value>Message us and read every earlier conversation.</value></data>
+  <data name="Portal_Chat_Team" xml:space="preserve"><value>Our customer care team will answer as soon as possible.</value></data>
+  <data name="Portal_ContractsSubtitle" xml:space="preserve"><value>The contracts you signed with the company.</value></data>
+  <data name="Portal_DecisionBody" xml:space="preserve"><value>Accept to continue to payment, or reject with a reason if you do not agree with the terms.</value></data>
+  <data name="Portal_DecisionTitle" xml:space="preserve"><value>This contract is waiting for your decision</value></data>
+  <data name="Portal_Feedback_Created" xml:space="preserve"><value>Feedback sent.</value></data>
+  <data name="Portal_Feedback_CreateHint" xml:space="preserve"><value>Tell us your suggestions, complaints or compliments.</value></data>
+  <data name="Portal_Feedback_CreateTitle" xml:space="preserve"><value>Send feedback</value></data>
+  <data name="Portal_Feedback_New" xml:space="preserve"><value>New feedback</value></data>
+  <data name="Portal_Feedback_NoRequest" xml:space="preserve"><value>Not linked to any request</value></data>
+  <data name="Portal_Feedback_RelatedRequest" xml:space="preserve"><value>Related service request</value></data>
+  <data name="Portal_Feedback_Send" xml:space="preserve"><value>Send feedback</value></data>
+  <data name="Portal_FeedbackCode" xml:space="preserve"><value>Feedback code</value></data>
+  <data name="Portal_Feedbacks" xml:space="preserve"><value>My feedback</value></data>
+  <data name="Portal_FeedbacksSubtitle" xml:space="preserve"><value>The feedback you sent and how it is handled.</value></data>
+  <data name="Portal_Kpi_ActiveContracts" xml:space="preserve"><value>Active contracts</value></data>
+  <data name="Portal_Kpi_ActiveContractsHint" xml:space="preserve"><value>Within their term today</value></data>
+  <data name="Portal_Kpi_AwaitingPayment" xml:space="preserve"><value>Awaiting payment</value></data>
+  <data name="Portal_Kpi_AwaitingPaymentHint" xml:space="preserve"><value>Accepted, transfer needed</value></data>
+  <data name="Portal_Kpi_EffectiveValue" xml:space="preserve"><value>Signed contract value</value></data>
+  <data name="Portal_Kpi_EffectiveValueHint" xml:space="preserve"><value>Includes VAT</value></data>
+  <data name="Portal_Kpi_OpenFeedbacks" xml:space="preserve"><value>Open feedback</value></data>
+  <data name="Portal_Kpi_OpenFeedbacksHint" xml:space="preserve"><value>New or in progress</value></data>
+  <data name="Portal_Kpi_OpenRequests" xml:space="preserve"><value>Open service requests</value></data>
+  <data name="Portal_Kpi_OpenRequestsHint" xml:space="preserve"><value>New or in progress</value></data>
+  <data name="Portal_Kpi_PendingConfirmation" xml:space="preserve"><value>Awaiting your decision</value></data>
+  <data name="Portal_Kpi_PendingConfirmationHint" xml:space="preserve"><value>Sent contracts waiting for your answer</value></data>
+  <data name="Portal_LastLogin" xml:space="preserve"><value>Last sign-in</value></data>
+  <data name="Portal_MyContracts" xml:space="preserve"><value>My contracts</value></data>
+  <data name="Portal_MyRequests" xml:space="preserve"><value>My service requests</value></data>
+  <data name="Portal_Nav_Care" xml:space="preserve"><value>Care</value></data>
+  <data name="Portal_Nav_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Portal_Nav_Contracts" xml:space="preserve"><value>Contracts</value></data>
+  <data name="Portal_Nav_Dashboard" xml:space="preserve"><value>Overview</value></data>
+  <data name="Portal_Nav_Feedbacks" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Portal_Nav_Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Portal_Nav_Requests" xml:space="preserve"><value>Service requests</value></data>
+  <data name="Portal_Nav_Surveys" xml:space="preserve"><value>Surveys</value></data>
+  <data name="Portal_NoCares" xml:space="preserve"><value>You have no care visits yet.</value></data>
+  <data name="Portal_NoContracts" xml:space="preserve"><value>You have no contracts yet.</value></data>
+  <data name="Portal_NoFeedbacks" xml:space="preserve"><value>You have not sent any feedback yet.</value></data>
+  <data name="Portal_NoRequests" xml:space="preserve"><value>You have not sent any service request yet.</value></data>
+  <data name="Portal_OpenRequests" xml:space="preserve"><value>Open requests</value></data>
+  <data name="Portal_PaymentSubmitted" xml:space="preserve"><value>Proof submitted, waiting for the company to confirm.</value></data>
+  <data name="Portal_ProfileHint" xml:space="preserve"><value>Need a change? Contact the company to update it.</value></data>
+  <data name="Portal_ProfileSubtitle" xml:space="preserve"><value>Your customer profile and sign-in account.</value></data>
+  <data name="Portal_RecentContracts" xml:space="preserve"><value>Recent contracts</value></data>
+  <data name="Portal_Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Portal_RejectBody" xml:space="preserve"><value>The contract will be marked as rejected and cannot continue. Please state a reason.</value></data>
+  <data name="Portal_RejectTitle" xml:space="preserve"><value>Reject this contract?</value></data>
+  <data name="Portal_Reload" xml:space="preserve"><value>Reload page</value></data>
+  <data name="Portal_Request_Cancel" xml:space="preserve"><value>Cancel request</value></data>
+  <data name="Portal_Request_CancelBody" xml:space="preserve"><value>A cancelled request will not be handled further.</value></data>
+  <data name="Portal_Request_Cancelled" xml:space="preserve"><value>Service request cancelled.</value></data>
+  <data name="Portal_Request_CancelTitle" xml:space="preserve"><value>Cancel this request?</value></data>
+  <data name="Portal_Request_ChooseType" xml:space="preserve"><value>Choose a service type</value></data>
+  <data name="Portal_Request_Completed" xml:space="preserve"><value>Completed date</value></data>
+  <data name="Portal_Request_Created" xml:space="preserve"><value>Service request sent.</value></data>
+  <data name="Portal_Request_CreateHint" xml:space="preserve"><value>Describe what you need and the company will respond as soon as possible.</value></data>
+  <data name="Portal_Request_CreateTitle" xml:space="preserve"><value>Send a service request</value></data>
+  <data name="Portal_Request_DetailTitle" xml:space="preserve"><value>Request #{0}</value></data>
+  <data name="Portal_Request_New" xml:space="preserve"><value>New request</value></data>
+  <data name="Portal_Request_NoContract" xml:space="preserve"><value>Not linked to a contract</value></data>
+  <data name="Portal_Request_NoResponse" xml:space="preserve"><value>No response yet.</value></data>
+  <data name="Portal_Request_Response" xml:space="preserve"><value>Response from the company</value></data>
+  <data name="Portal_Request_Send" xml:space="preserve"><value>Send request</value></data>
+  <data name="Portal_Request_SentTime" xml:space="preserve"><value>Sent on</value></data>
+  <data name="Portal_RequestCode" xml:space="preserve"><value>Request code</value></data>
+  <data name="Portal_RequestContent" xml:space="preserve"><value>Content</value></data>
+  <data name="Portal_RequestContract" xml:space="preserve"><value>Related contract</value></data>
+  <data name="Portal_RequestsSubtitle" xml:space="preserve"><value>The service requests you sent and how they are handled.</value></data>
+  <data name="Portal_RequestTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="Portal_RequestType" xml:space="preserve"><value>Service type</value></data>
+  <data name="Portal_RespondAccepted" xml:space="preserve"><value>You accepted the contract. Please wait for the company to issue the invoice.</value></data>
+  <data name="Portal_RespondRejected" xml:space="preserve"><value>You rejected the contract.</value></data>
+  <data name="Portal_SubmitPayment" xml:space="preserve"><value>Submit payment proof</value></data>
+  <data name="Portal_Subtitle" xml:space="preserve"><value>Hello {0}. This is the overview of your contracts and service requests.</value></data>
+  <data name="Portal_Survey_Answer" xml:space="preserve"><value>Answer</value></data>
+  <data name="Portal_Survey_Answered" xml:space="preserve"><value>Answered</value></data>
+  <data name="Portal_Survey_AnsweredOn" xml:space="preserve"><value>Answered on</value></data>
+  <data name="Portal_Survey_AnswerTitle" xml:space="preserve"><value>Answer the survey</value></data>
+  <data name="Portal_Survey_Back" xml:space="preserve"><value>Back to surveys</value></data>
+  <data name="Portal_Survey_By" xml:space="preserve"><value>by {0}</value></data>
+  <data name="Portal_Survey_CommentHint" xml:space="preserve"><value>Tell us more (optional).</value></data>
+  <data name="Portal_Survey_CsatHint" xml:space="preserve"><value>Overall satisfaction, 1 is very unhappy, 5 is very happy.</value></data>
+  <data name="Portal_Survey_NoAnswers" xml:space="preserve"><value>You have not answered any survey yet.</value></data>
+  <data name="Portal_Survey_NoPending" xml:space="preserve"><value>No survey is waiting.</value></data>
+  <data name="Portal_Survey_NpsHint" xml:space="preserve"><value>How likely are you to recommend us? 0 is not at all, 10 is very likely.</value></data>
+  <data name="Portal_Survey_Pending" xml:space="preserve"><value>Waiting for your answer</value></data>
+  <data name="Portal_Survey_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Portal_Survey_Submit" xml:space="preserve"><value>Submit survey</value></data>
+  <data name="Portal_Survey_Subtitle" xml:space="preserve"><value>Tell us how your recent care visits went.</value></data>
+  <data name="Portal_Survey_Thanks" xml:space="preserve"><value>Thank you for answering the survey.</value></data>
+  <data name="Portal_Survey_Title" xml:space="preserve"><value>My surveys</value></data>
+  <data name="Portal_Survey_VisitOn" xml:space="preserve"><value>Care visit on {0}</value></data>
+  <data name="Portal_Title" xml:space="preserve"><value>Customer portal</value></data>
+  <data name="Portal_Todo_Title" xml:space="preserve"><value>To do</value></data>
+  <data name="Portal_UploadProof" xml:space="preserve"><value>Upload payment proof</value></data>
+  <data name="Portal_UploadProofHint" xml:space="preserve"><value>JPG, PNG or PDF files, up to 5 MB.</value></data>
+  <data name="Portal_WaitingInvoice" xml:space="preserve"><value>The contract is confirmed</value></data>
+  <data name="Portal_WaitingInvoiceHint" xml:space="preserve"><value>The company is issuing the invoice. Once it exists, this page will show the QR code and the payment-proof upload. Please reload in a few minutes.</value></data>
+  <data name="Position_Manager" xml:space="preserve"><value>Manager</value></data>
+  <data name="Position_Staff" xml:space="preserve"><value>Staff</value></data>
+  <data name="Priority_1" xml:space="preserve"><value>High</value></data>
+  <data name="Priority_2" xml:space="preserve"><value>Medium</value></data>
+  <data name="Priority_3" xml:space="preserve"><value>Low</value></data>
+  <data name="Product_Add" xml:space="preserve"><value>Add product</value></data>
+  <data name="Product_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Product_BackToList" xml:space="preserve"><value>Back to the catalogue</value></data>
+  <data name="Product_Created" xml:space="preserve"><value>Product added.</value></data>
+  <data name="Product_DeleteBody" xml:space="preserve"><value>Delete “{0}”? This cannot be undone.</value></data>
+  <data name="Product_Deleted" xml:space="preserve"><value>Product deleted.</value></data>
+  <data name="Product_DeleteTitle" xml:space="preserve"><value>Delete product</value></data>
+  <data name="Product_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Product_Edit" xml:space="preserve"><value>Edit product</value></data>
+  <data name="Product_InUse" xml:space="preserve"><value>Used in {0} contract line(s)</value></data>
+  <data name="Product_InUseHint" xml:space="preserve"><value>A product that a contract already contains can be edited but not deleted.</value></data>
+  <data name="Product_Name" xml:space="preserve"><value>Product name</value></data>
+  <data name="Product_Saved" xml:space="preserve"><value>Product saved.</value></data>
+  <data name="Product_SearchPlaceholder" xml:space="preserve"><value>Search by name or description</value></data>
+  <data name="Product_Subtitle" xml:space="preserve"><value>The products and services sold to customers</value></data>
+  <data name="Product_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Product_Type_Unset" xml:space="preserve"><value>— Choose a type —</value></data>
+  <data name="Product_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="Product_UnitPriceHint" xml:space="preserve"><value>Applies to new contracts; an old contract keeps the price it was sold at.</value></data>
+  <data name="ProductType_Product" xml:space="preserve"><value>Product</value></data>
+  <data name="ProductType_Service" xml:space="preserve"><value>Service</value></data>
+  <data name="Profile_ChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="Profile_ChangePasswordHint" xml:space="preserve"><value>Enter your current password, then the new one.</value></data>
+  <data name="Profile_InfoHint" xml:space="preserve"><value>Need a change? Ask an administrator.</value></data>
+  <data name="Profile_MyInfo" xml:space="preserve"><value>My information</value></data>
+  <data name="Profile_PasswordChanged" xml:space="preserve"><value>Password changed.</value></data>
+  <data name="Profile_Subtitle" xml:space="preserve"><value>Your own information and your sign-in password</value></data>
   <data name="Reports_ApplyFilter" xml:space="preserve"><value>Apply</value></data>
   <data name="Reports_Care_Chart" xml:space="preserve"><value>Care visits for {0}</value></data>
   <data name="Reports_Care_Month" xml:space="preserve"><value>Month</value></data>
@@ -1334,162 +1051,276 @@
   <data name="Reports_ExportCare" xml:space="preserve"><value>Export CSV</value></data>
   <data name="Reports_ExportCustomers" xml:space="preserve"><value>Export CSV</value></data>
   <data name="Reports_ExportRevenue" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="Reports_Kpi_AtRisk" xml:space="preserve"><value>At-risk customers</value></data>
+  <data name="Reports_Kpi_AvgResolveDays" xml:space="preserve"><value>Avg. resolve days</value></data>
+  <data name="Reports_Kpi_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Reports_Kpi_CareOnTimeRate" xml:space="preserve"><value>On-time rate</value></data>
+  <data name="Reports_Kpi_Csat" xml:space="preserve"><value>Avg. CSAT</value></data>
+  <data name="Reports_Kpi_Csat90" xml:space="preserve"><value>CSAT (90 days)</value></data>
+  <data name="Reports_Kpi_Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Reports_Kpi_Export" xml:space="preserve"><value>Export KPI CSV</value></data>
+  <data name="Reports_Kpi_FeedbackReceived" xml:space="preserve"><value>Feedback received</value></data>
+  <data name="Reports_Kpi_FeedbackResolved" xml:space="preserve"><value>Feedback resolved</value></data>
+  <data name="Reports_Kpi_Late" xml:space="preserve"><value>Done late</value></data>
+  <data name="Reports_Kpi_Month" xml:space="preserve"><value>Month</value></data>
+  <data name="Reports_Kpi_Neglected" xml:space="preserve"><value>Neglected customers</value></data>
+  <data name="Reports_Kpi_Nps" xml:space="preserve"><value>NPS</value></data>
+  <data name="Reports_Kpi_Nps90" xml:space="preserve"><value>NPS (90 days)</value></data>
+  <data name="Reports_Kpi_OnTime" xml:space="preserve"><value>Done on time</value></data>
+  <data name="Reports_Kpi_Planned" xml:space="preserve"><value>Planned</value></data>
+  <data name="Reports_Kpi_RenewalRate" xml:space="preserve"><value>Renewal rate</value></data>
+  <data name="Reports_Kpi_Renewed" xml:space="preserve"><value>Renewed</value></data>
+  <data name="Reports_Kpi_SlaBreach" xml:space="preserve"><value>Feedback breaching SLA</value></data>
+  <data name="Reports_Kpi_SlaOnTimeRate" xml:space="preserve"><value>SLA on-time rate</value></data>
+  <data name="Reports_Kpi_StillOverdue" xml:space="preserve"><value>Still overdue</value></data>
+  <data name="Reports_Kpi_Subtitle" xml:space="preserve"><value>Monthly customer care indicators.</value></data>
+  <data name="Reports_Kpi_Surveys" xml:space="preserve"><value>Surveys</value></data>
+  <data name="Reports_Kpi_TasksNext7" xml:space="preserve"><value>Tasks next 7 days</value></data>
+  <data name="Reports_Kpi_TasksOverdue" xml:space="preserve"><value>Overdue tasks</value></data>
+  <data name="Reports_Kpi_TasksToday" xml:space="preserve"><value>Tasks today</value></data>
   <data name="Reports_Revenue_Amount" xml:space="preserve"><value>Revenue</value></data>
   <data name="Reports_Revenue_Chart" xml:space="preserve"><value>Revenue for {0}</value></data>
   <data name="Reports_Revenue_Contracts" xml:space="preserve"><value>Contracts</value></data>
   <data name="Reports_Revenue_Month" xml:space="preserve"><value>Month</value></data>
   <data name="Reports_Revenue_Subtitle" xml:space="preserve"><value>Monthly revenue for {0}</value></data>
+  <data name="Reports_Revenue_SubTotal" xml:space="preserve"><value>Subtotal (before tax)</value></data>
+  <data name="Reports_Revenue_Tax" xml:space="preserve"><value>VAT</value></data>
   <data name="Reports_Revenue_Total" xml:space="preserve"><value>Total</value></data>
   <data name="Reports_Tab_Care" xml:space="preserve"><value>Care</value></data>
+  <data name="Reports_Tab_CareKpi" xml:space="preserve"><value>Care KPI</value></data>
   <data name="Reports_Tab_Customers" xml:space="preserve"><value>Customers</value></data>
   <data name="Reports_Tab_Revenue" xml:space="preserve"><value>Revenue</value></data>
   <data name="Reports_Tabs" xml:space="preserve"><value>Report tabs</value></data>
   <data name="Reports_ViewYear" xml:space="preserve"><value>View year</value></data>
   <data name="Reports_YearLabel" xml:space="preserve"><value>Year</value></data>
+  <data name="Role_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Role_Manager" xml:space="preserve"><value>Manager</value></data>
+  <data name="Role_Sales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Role_Support" xml:space="preserve"><value>Support</value></data>
+  <data name="ScheduleStatus_Overdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="ScheduleStatus_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="ScheduleStatus_Upcoming" xml:space="preserve"><value>Upcoming</value></data>
   <data name="Search_NoResults" xml:space="preserve"><value>No customers found.</value></data>
-  <data name="Nav_AdminProducts" xml:space="preserve"><value>Products</value></data>
-  <data name="Nav_AdminEmployees" xml:space="preserve"><value>Employees</value></data>
-  <data name="Nav_AdminAccounts" xml:space="preserve"><value>Accounts</value></data>
-  <data name="Nav_AdminAuditLogs" xml:space="preserve"><value>Audit log</value></data>
-  <data name="Nav_Profile" xml:space="preserve"><value>My profile</value></data>
-  <data name="Admin_Tabs" xml:space="preserve"><value>Administration</value></data>
-  <data name="Product_Subtitle" xml:space="preserve"><value>The products and services sold to customers</value></data>
-  <data name="Product_Add" xml:space="preserve"><value>Add product</value></data>
-  <data name="Product_Edit" xml:space="preserve"><value>Edit product</value></data>
-  <data name="Product_BackToList" xml:space="preserve"><value>Back to the catalogue</value></data>
-  <data name="Product_SearchPlaceholder" xml:space="preserve"><value>Search by name or description</value></data>
-  <data name="Product_AllTypes" xml:space="preserve"><value>All types</value></data>
-  <data name="Product_Name" xml:space="preserve"><value>Product name</value></data>
-  <data name="Product_Type" xml:space="preserve"><value>Type</value></data>
-  <data name="Product_Type_Unset" xml:space="preserve"><value>— Choose a type —</value></data>
-  <data name="Product_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
-  <data name="Product_UnitPriceHint" xml:space="preserve"><value>Applies to new contracts; an old contract keeps the price it was sold at.</value></data>
-  <data name="Product_Description" xml:space="preserve"><value>Description</value></data>
-  <data name="Product_DeleteTitle" xml:space="preserve"><value>Delete product</value></data>
-  <data name="Product_DeleteBody" xml:space="preserve"><value>Delete “{0}”? This cannot be undone.</value></data>
-  <data name="Product_InUse" xml:space="preserve"><value>Used in {0} contract line(s)</value></data>
-  <data name="Product_InUseHint" xml:space="preserve"><value>A product that a contract already contains can be edited but not deleted.</value></data>
-  <data name="Product_Created" xml:space="preserve"><value>Product added.</value></data>
-  <data name="Product_Saved" xml:space="preserve"><value>Product saved.</value></data>
-  <data name="Product_Deleted" xml:space="preserve"><value>Product deleted.</value></data>
-  <data name="Employee_Subtitle" xml:space="preserve"><value>The people and departments of the company</value></data>
-  <data name="Employee_Add" xml:space="preserve"><value>Add employee</value></data>
-  <data name="Employee_Edit" xml:space="preserve"><value>Edit employee</value></data>
-  <data name="Employee_BackToList" xml:space="preserve"><value>Back to the employee list</value></data>
-  <data name="Employee_SearchPlaceholder" xml:space="preserve"><value>Search by name, e-mail or phone</value></data>
-  <data name="Employee_AllDepartments" xml:space="preserve"><value>All departments</value></data>
-  <data name="Employee_AllPositions" xml:space="preserve"><value>All positions</value></data>
-  <data name="Employee_FullName" xml:space="preserve"><value>Full name</value></data>
-  <data name="Employee_Email" xml:space="preserve"><value>E-mail</value></data>
-  <data name="Employee_Phone" xml:space="preserve"><value>Phone</value></data>
-  <data name="Employee_Gender" xml:space="preserve"><value>Gender</value></data>
-  <data name="Employee_Gender_Unset" xml:space="preserve"><value>— Choose a gender —</value></data>
-  <data name="Employee_Department" xml:space="preserve"><value>Department</value></data>
-  <data name="Employee_Department_Unset" xml:space="preserve"><value>— Choose a department —</value></data>
-  <data name="Employee_Position" xml:space="preserve"><value>Position</value></data>
-  <data name="Employee_Position_Unset" xml:space="preserve"><value>— Choose a position —</value></data>
-  <data name="Employee_PositionHint" xml:space="preserve"><value>The level inside the department; the sign-in role of the account is a different thing.</value></data>
-  <data name="Employee_Contact" xml:space="preserve"><value>Contact</value></data>
-  <data name="Employee_HasAccount" xml:space="preserve"><value>Has an account</value></data>
-  <data name="Employee_CreateAccount" xml:space="preserve"><value>Create an account</value></data>
-  <data name="Employee_Created" xml:space="preserve"><value>Employee added.</value></data>
-  <data name="Employee_Saved" xml:space="preserve"><value>Employee saved.</value></data>
-  <data name="Department_Title" xml:space="preserve"><value>Departments</value></data>
-  <data name="Department_Count" xml:space="preserve"><value>{0} department(s)</value></data>
-  <data name="Department_Name" xml:space="preserve"><value>Department name</value></data>
-  <data name="Department_NamePlaceholder" xml:space="preserve"><value>For example: Sales</value></data>
-  <data name="Department_Add" xml:space="preserve"><value>Add department</value></data>
-  <data name="Department_Rename" xml:space="preserve"><value>Rename</value></data>
-  <data name="Department_Headcount" xml:space="preserve"><value>{0} employee(s)</value></data>
-  <data name="Department_NoneYetHint" xml:space="preserve"><value>There is no department yet. Add one before adding an employee.</value></data>
-  <data name="Department_Created" xml:space="preserve"><value>Department added.</value></data>
-  <data name="Department_Renamed" xml:space="preserve"><value>Department renamed.</value></data>
-  <data name="Account_Title" xml:space="preserve"><value>Account</value></data>
-  <data name="Account_Subtitle" xml:space="preserve"><value>The login accounts and the role of each employee</value></data>
-  <data name="Account_Add" xml:space="preserve"><value>Add account</value></data>
-  <data name="Account_Edit" xml:space="preserve"><value>Edit account</value></data>
-  <data name="Account_BackToList" xml:space="preserve"><value>Back to the account list</value></data>
-  <data name="Account_SearchPlaceholder" xml:space="preserve"><value>Search by username or employee</value></data>
-  <data name="Account_AllRoles" xml:space="preserve"><value>All roles</value></data>
-  <data name="Account_AllStates" xml:space="preserve"><value>All states</value></data>
-  <data name="Account_Username" xml:space="preserve"><value>Username</value></data>
-  <data name="Account_UsernameHint" xml:space="preserve"><value>Letters, digits and the characters . _ - only</value></data>
-  <data name="Account_Employee" xml:space="preserve"><value>Employee</value></data>
-  <data name="Account_Employee_Unset" xml:space="preserve"><value>— Choose an employee —</value></data>
-  <data name="Account_Role" xml:space="preserve"><value>Role</value></data>
-  <data name="Account_Role_Unset" xml:space="preserve"><value>— Choose a role —</value></data>
-  <data name="Account_State" xml:space="preserve"><value>State</value></data>
-  <data name="Account_IsActive" xml:space="preserve"><value>Active</value></data>
-  <data name="Account_IsActiveHint" xml:space="preserve"><value>Clear the box to lock the account. A locked account cannot sign in, and its data stays untouched.</value></data>
-  <data name="Account_ThisIsYou" xml:space="preserve"><value>Your account</value></data>
-  <data name="Account_SelfHint" xml:space="preserve"><value>This is the account you are signed in with, so you cannot lock it or change its role yourself.</value></data>
-  <data name="Account_ResetPassword" xml:space="preserve"><value>Reset password</value></data>
-  <data name="Account_ResetPasswordFor" xml:space="preserve"><value>Set a new password for {0} ({1}).</value></data>
-  <data name="Account_AllEmployeesHaveAccount" xml:space="preserve"><value>Every employee already has an account</value></data>
-  <data name="Account_AllEmployeesHaveAccountHint" xml:space="preserve"><value>Each employee has exactly one account. Add a new employee if another account is needed.</value></data>
-  <data name="Account_Created" xml:space="preserve"><value>Account created.</value></data>
-  <data name="Account_Saved" xml:space="preserve"><value>Account saved.</value></data>
-  <data name="Account_PasswordReset" xml:space="preserve"><value>Password reset.</value></data>
-  <data name="AccountState_Active" xml:space="preserve"><value>Active</value></data>
-  <data name="AccountState_Locked" xml:space="preserve"><value>Locked</value></data>
-  <data name="Audit_Subtitle" xml:space="preserve"><value>Written by the database triggers; read-only</value></data>
-  <data name="Audit_Employee" xml:space="preserve"><value>Actor</value></data>
-  <data name="Audit_AllEmployees" xml:space="preserve"><value>All employees</value></data>
-  <data name="Audit_Table" xml:space="preserve"><value>Table</value></data>
-  <data name="Audit_AllTables" xml:space="preserve"><value>All tables</value></data>
-  <data name="Audit_Action" xml:space="preserve"><value>Action</value></data>
-  <data name="Audit_AllActions" xml:space="preserve"><value>All actions</value></data>
-  <data name="Audit_Time" xml:space="preserve"><value>Time</value></data>
-  <data name="Audit_RecordId" xml:space="preserve"><value>Record id</value></data>
-  <data name="Audit_Detail" xml:space="preserve"><value>Detail</value></data>
-  <data name="Audit_SystemActor" xml:space="preserve"><value>System</value></data>
+  <data name="ServiceRequest_AllAssignees" xml:space="preserve"><value>All employees</value></data>
+  <data name="ServiceRequest_AllPriorities" xml:space="preserve"><value>All priorities</value></data>
+  <data name="ServiceRequest_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="ServiceRequest_AllTypes" xml:space="preserve"><value>All service types</value></data>
+  <data name="ServiceRequest_Assign" xml:space="preserve"><value>Assign</value></data>
+  <data name="ServiceRequest_Assigned" xml:space="preserve"><value>The service request was assigned.</value></data>
+  <data name="ServiceRequest_AssignedTo" xml:space="preserve"><value>Assigned to</value></data>
+  <data name="ServiceRequest_AssignHint" xml:space="preserve"><value>A new request moves to In progress as soon as it is assigned.</value></data>
+  <data name="ServiceRequest_AssignTitle" xml:space="preserve"><value>Assign an owner</value></data>
+  <data name="ServiceRequest_Back" xml:space="preserve"><value>Back to the list</value></data>
+  <data name="ServiceRequest_Cancel" xml:space="preserve"><value>Cancel request</value></data>
+  <data name="ServiceRequest_CancelBody" xml:space="preserve"><value>The request becomes Cancelled and gets its closing date. This cannot be undone.</value></data>
+  <data name="ServiceRequest_CancelTitle" xml:space="preserve"><value>Cancel the service request</value></data>
+  <data name="ServiceRequest_ChooseAssignee" xml:space="preserve"><value>— Choose an employee —</value></data>
+  <data name="ServiceRequest_ClosedHint" xml:space="preserve"><value>This request is closed; it can no longer be assigned or changed.</value></data>
+  <data name="ServiceRequest_CompletedDate" xml:space="preserve"><value>Completed on</value></data>
+  <data name="ServiceRequest_Content" xml:space="preserve"><value>Request content</value></data>
+  <data name="ServiceRequest_Contract" xml:space="preserve"><value>Related contract</value></data>
+  <data name="ServiceRequest_CreatedTime" xml:space="preserve"><value>Sent at</value></data>
+  <data name="ServiceRequest_DetailTitle" xml:space="preserve"><value>Service request #{0}</value></data>
+  <data name="ServiceRequest_Empty" xml:space="preserve"><value>No service requests yet.</value></data>
+  <data name="ServiceRequest_NeedsAssigneeHint" xml:space="preserve"><value>Assign an employee before moving to In progress or Completed.</value></data>
+  <data name="ServiceRequest_NoContract" xml:space="preserve"><value>No contract</value></data>
+  <data name="ServiceRequest_NoMatch" xml:space="preserve"><value>No request matches the filters.</value></data>
+  <data name="ServiceRequest_NoResponse" xml:space="preserve"><value>No reply yet.</value></data>
+  <data name="ServiceRequest_Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="ServiceRequest_Reassign" xml:space="preserve"><value>Change owner</value></data>
+  <data name="ServiceRequest_Response" xml:space="preserve"><value>Reply to the customer</value></data>
+  <data name="ServiceRequest_ResponseHint" xml:space="preserve"><value>Leave empty to keep the previous reply.</value></data>
+  <data name="ServiceRequest_ResponseLabel" xml:space="preserve"><value>Reply to the customer (optional)</value></data>
+  <data name="ServiceRequest_ResponsePlaceholder" xml:space="preserve"><value>What the customer will read in the portal</value></data>
+  <data name="ServiceRequest_SearchLabel" xml:space="preserve"><value>Search</value></data>
+  <data name="ServiceRequest_SearchPlaceholder" xml:space="preserve"><value>Title or customer name</value></data>
+  <data name="ServiceRequest_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="ServiceRequest_Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="ServiceRequest_Status_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="ServiceRequest_Status_InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="ServiceRequest_Status_New" xml:space="preserve"><value>New</value></data>
+  <data name="ServiceRequest_StatusTitle" xml:space="preserve"><value>Handle and reply</value></data>
+  <data name="ServiceRequest_StatusUpdated" xml:space="preserve"><value>The service request status was updated.</value></data>
+  <data name="ServiceRequest_Subtitle" xml:space="preserve"><value>Requests sent from the customer portal: assign, handle and answer.</value></data>
+  <data name="ServiceRequest_Title" xml:space="preserve"><value>Title</value></data>
+  <data name="ServiceRequest_Type" xml:space="preserve"><value>Service type</value></data>
+  <data name="ServiceRequest_Unassigned" xml:space="preserve"><value>Unassigned</value></data>
+  <data name="ServiceRequest_UpdateStatus" xml:space="preserve"><value>Update status</value></data>
+  <data name="Setting_Language" xml:space="preserve"><value>Display language</value></data>
+  <data name="Setting_PageSize" xml:space="preserve"><value>Rows per page</value></data>
+  <data name="Setting_Theme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Column_Setting" xml:space="preserve"><value>Setting</value></data>
+  <data name="Settings_Column_Updated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Settings_Column_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Settings_SystemHint" xml:space="preserve"><value>Used by every employee who has not chosen a value of their own.</value></data>
+  <data name="Settings_SystemTitle" xml:space="preserve"><value>System defaults</value></data>
+  <data name="Survey_Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="Survey_Csat" xml:space="preserve"><value>Satisfaction score (1-5)</value></data>
+  <data name="Survey_Nps" xml:space="preserve"><value>Recommendation score (0-10)</value></data>
+  <data name="TableName_ACCOUNT" xml:space="preserve"><value>Account</value></data>
   <data name="TableName_CONTRACT" xml:space="preserve"><value>Contract</value></data>
+  <data name="TableName_EMPLOYEE" xml:space="preserve"><value>Employee</value></data>
   <data name="TableName_FEEDBACK" xml:space="preserve"><value>Feedback</value></data>
   <data name="TableName_PRODUCT_SERVICE" xml:space="preserve"><value>Product</value></data>
-  <data name="TableName_EMPLOYEE" xml:space="preserve"><value>Employee</value></data>
-  <data name="TableName_ACCOUNT" xml:space="preserve"><value>Account</value></data>
-  <data name="AuditAction_Update" xml:space="preserve"><value>Updated</value></data>
-  <data name="Position_Manager" xml:space="preserve"><value>Manager</value></data>
-  <data name="Position_Staff" xml:space="preserve"><value>Staff</value></data>
-  <data name="EmployeeGender_Male" xml:space="preserve"><value>Male</value></data>
-  <data name="EmployeeGender_Female" xml:space="preserve"><value>Female</value></data>
-  <data name="EmployeeGender_Other" xml:space="preserve"><value>Other</value></data>
-  <data name="Profile_Subtitle" xml:space="preserve"><value>Your own information and your sign-in password</value></data>
-  <data name="Profile_MyInfo" xml:space="preserve"><value>My information</value></data>
-  <data name="Profile_InfoHint" xml:space="preserve"><value>Need a change? Ask an administrator.</value></data>
-  <data name="Profile_ChangePassword" xml:space="preserve"><value>Change password</value></data>
-  <data name="Profile_ChangePasswordHint" xml:space="preserve"><value>Enter your current password, then the new one.</value></data>
-  <data name="Profile_PasswordChanged" xml:space="preserve"><value>Password changed.</value></data>
-  <data name="Password_Change" xml:space="preserve"><value>Change password</value></data>
-  <data name="Password_LengthHint" xml:space="preserve"><value>Between 8 and 100 characters.</value></data>
-  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
-  <data name="List_PastEnd" xml:space="preserve"><value>This page has no rows</value></data>
-  <data name="List_PastEndHint" xml:space="preserve"><value>The rows are still there; the page you opened is past the last one.</value></data>
-  <data name="List_NoMatch" xml:space="preserve"><value>Nothing matches</value></data>
-  <data name="List_NoMatchHint" xml:space="preserve"><value>Try fewer filters or another keyword.</value></data>
-  <data name="Error_Required" xml:space="preserve"><value>Please fill this in.</value></data>
-  <data name="Error_TooLong" xml:space="preserve"><value>This is too long.</value></data>
-  <data name="Error_ProductInUse" xml:space="preserve"><value>The product is already used by a contract, so it cannot be deleted.</value></data>
-  <data name="Error_ProductNameTaken" xml:space="preserve"><value>That product name is already taken.</value></data>
-  <data name="Error_ProductPriceInvalid" xml:space="preserve"><value>That unit price is not valid.</value></data>
-  <data name="Error_ProductTypeInvalid" xml:space="preserve"><value>That product type is not valid.</value></data>
-  <data name="Error_EmployeeGenderInvalid" xml:space="preserve"><value>That gender is not valid.</value></data>
-  <data name="Error_EmployeePositionInvalid" xml:space="preserve"><value>That position is not valid.</value></data>
-  <data name="Error_EmployeePhoneInvalid" xml:space="preserve"><value>A phone number must be 9 to 11 digits.</value></data>
-  <data name="Error_EmployeeEmailInvalid" xml:space="preserve"><value>That e-mail address is not valid.</value></data>
-  <data name="Error_EmployeeEmailTaken" xml:space="preserve"><value>Another employee already uses that e-mail address.</value></data>
-  <data name="Error_EmployeePhoneTaken" xml:space="preserve"><value>Another employee already uses that phone number.</value></data>
-  <data name="Error_EmployeeHasAccount" xml:space="preserve"><value>That employee already has an account.</value></data>
-  <data name="Error_DepartmentNotFound" xml:space="preserve"><value>Department not found.</value></data>
-  <data name="Error_DepartmentNameTaken" xml:space="preserve"><value>That department name is already taken.</value></data>
-  <data name="Error_AccountNotFound" xml:space="preserve"><value>Account not found.</value></data>
-  <data name="Error_AccountRoleInvalid" xml:space="preserve"><value>That role is not valid.</value></data>
-  <data name="Error_UsernameInvalid" xml:space="preserve"><value>A username may only use letters, digits and the characters . _ -</value></data>
-  <data name="Error_UsernameTaken" xml:space="preserve"><value>That username is already taken.</value></data>
-  <data name="Error_PasswordTooShort" xml:space="preserve"><value>A password must be 8 to 100 characters long.</value></data>
-  <data name="Error_PasswordMismatch" xml:space="preserve"><value>The two passwords do not match.</value></data>
-  <data name="Error_PasswordSameAsOld" xml:space="preserve"><value>The new password must differ from the current one.</value></data>
-  <data name="Error_CurrentPasswordWrong" xml:space="preserve"><value>The current password is not correct.</value></data>
-  <data name="Error_SelfLockout" xml:space="preserve"><value>You cannot lock, or change the role of, the account you are signed in with.</value></data>
-  <data name="Error_LastManager" xml:space="preserve"><value>This is the last active Manager, so it cannot be locked or demoted.</value></data>
+  <data name="Theme_dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_light" xml:space="preserve"><value>Light</value></data>
+  <data name="Tier_Diamond" xml:space="preserve"><value>Diamond</value></data>
+  <data name="Tier_Gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="Tier_Silver" xml:space="preserve"><value>Silver</value></data>
+  <data name="Tier_Standard" xml:space="preserve"><value>Standard</value></data>
+  <data name="Topbar_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Topbar_OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+  <data name="Topbar_SearchLabel" xml:space="preserve"><value>Search customers</value></data>
+  <data name="Topbar_SearchPlaceholder" xml:space="preserve"><value>Search customers by name, email or phone</value></data>
+  <data name="Topbar_SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Topbar_Theme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Validation_CareCustomerRequired" xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Validation_CareResultRequired" xml:space="preserve"><value>Please enter a result.</value></data>
+  <data name="Validation_CareTaskAssigneeRequired" xml:space="preserve"><value>Please choose an assignee.</value></data>
+  <data name="Validation_CareTaskDateRequired" xml:space="preserve"><value>Please choose a scheduled date.</value></data>
+  <data name="Validation_CareTypeInvalid" xml:space="preserve"><value>The care type is not valid.</value></data>
+  <data name="Validation_CareTypeNameRequired" xml:space="preserve"><value>Please enter a care type name.</value></data>
+  <data name="Validation_CareTypeNameTooLong" xml:space="preserve"><value>The type name can be at most 80 characters.</value></data>
+  <data name="Validation_CareTypeRequired" xml:space="preserve"><value>Select a care type.</value></data>
+  <data name="Validation_CareTypeSortInvalid" xml:space="preserve"><value>The order must be 0 to 999.</value></data>
+  <data name="Validation_ContactChannelInvalid" xml:space="preserve"><value>The channel is not valid.</value></data>
+  <data name="Validation_ContactChannelRequired" xml:space="preserve"><value>Select a channel.</value></data>
+  <data name="Validation_ContactCustomerRequired" xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Validation_ContactDirectionInvalid" xml:space="preserve"><value>The contact direction is not valid.</value></data>
+  <data name="Validation_ContactDirectionRequired" xml:space="preserve"><value>Please choose a direction.</value></data>
+  <data name="Validation_ContactPersonContactRequired" xml:space="preserve"><value>An email or a phone number is required.</value></data>
+  <data name="Validation_ContactPersonNameRequired" xml:space="preserve"><value>Please enter the full name.</value></data>
+  <data name="Validation_ContactPersonRoleRequired" xml:space="preserve"><value>Please choose a role.</value></data>
+  <data name="Validation_ContentTooLong" xml:space="preserve"><value>The content is at most 1000 characters.</value></data>
+  <data name="Validation_ContractCustomerRequired" xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Validation_ContractEndDateRequired" xml:space="preserve"><value>Enter the end date.</value></data>
+  <data name="Validation_ContractNoteTooLong" xml:space="preserve"><value>The note is at most 500 characters.</value></data>
+  <data name="Validation_ContractStaffRequired" xml:space="preserve"><value>Select the signing staff.</value></data>
+  <data name="Validation_CustomerAddressTooLong" xml:space="preserve"><value>The address is at most 255 characters.</value></data>
+  <data name="Validation_CustomerEmailFormat" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Validation_CustomerEmailTooLong" xml:space="preserve"><value>The email is at most 100 characters.</value></data>
+  <data name="Validation_CustomerGenderInvalid" xml:space="preserve"><value>Unknown gender.</value></data>
+  <data name="Validation_CustomerNameRequired" xml:space="preserve"><value>Enter the customer name.</value></data>
+  <data name="Validation_CustomerNameTooLong" xml:space="preserve"><value>The customer name is at most 100 characters.</value></data>
+  <data name="Validation_CustomerOwnerInvalid" xml:space="preserve"><value>Unknown owner.</value></data>
+  <data name="Validation_CustomerPhoneTooLong" xml:space="preserve"><value>The phone number is at most 15 characters.</value></data>
+  <data name="Validation_CustomerSourceTooLong" xml:space="preserve"><value>The source is at most 50 characters.</value></data>
+  <data name="Validation_CustomerTypeInvalid" xml:space="preserve"><value>Unknown customer type.</value></data>
+  <data name="Validation_CustomerWardRequiresProvince" xml:space="preserve"><value>Choose a province/city before choosing a ward/commune.</value></data>
+  <data name="Validation_EmailInvalid" xml:space="preserve"><value>The email address is not valid.</value></data>
+  <data name="Validation_FeedbackContentTooLong" xml:space="preserve"><value>The content is at most 2000 characters.</value></data>
+  <data name="Validation_FeedbackCustomerRequired" xml:space="preserve"><value>Select a customer.</value></data>
+  <data name="Validation_FeedbackDueDateInvalid" xml:space="preserve"><value>The due date cannot be before the created date.</value></data>
+  <data name="Validation_FeedbackNoteRequired" xml:space="preserve"><value>Enter the note.</value></data>
+  <data name="Validation_FeedbackPriorityInvalid" xml:space="preserve"><value>The priority is not valid.</value></data>
+  <data name="Validation_FeedbackTypeInvalid" xml:space="preserve"><value>The feedback type is not valid.</value></data>
+  <data name="Validation_FeedbackTypeRequired" xml:space="preserve"><value>Select a feedback type.</value></data>
+  <data name="Validation_PasswordRequired" xml:space="preserve"><value>Enter your password.</value></data>
+  <data name="Validation_PaymentAccountHolderRequired" xml:space="preserve"><value>Please enter the account holder.</value></data>
+  <data name="Validation_PaymentAccountHolderTooLong" xml:space="preserve"><value>The account holder can be at most 100 characters.</value></data>
+  <data name="Validation_PaymentAccountNumberInvalid" xml:space="preserve"><value>The account number must be 6 to 20 digits.</value></data>
+  <data name="Validation_PaymentAccountNumberRequired" xml:space="preserve"><value>Please enter the account number.</value></data>
+  <data name="Validation_PaymentBankRequired" xml:space="preserve"><value>Please choose a bank.</value></data>
+  <data name="Validation_PortalContractInvalid" xml:space="preserve"><value>The selected contract does not belong to you.</value></data>
+  <data name="Validation_PortalFeedbackContentRequired" xml:space="preserve"><value>Please enter the feedback content.</value></data>
+  <data name="Validation_PortalFeedbackContentTooLong" xml:space="preserve"><value>The content is at most 2000 characters.</value></data>
+  <data name="Validation_PortalFeedbackTypeInvalid" xml:space="preserve"><value>Please choose a feedback type.</value></data>
+  <data name="Validation_PortalProofRequired" xml:space="preserve"><value>Please choose a payment proof file.</value></data>
+  <data name="Validation_PortalProofTooLarge" xml:space="preserve"><value>The proof file must not exceed 5 MB.</value></data>
+  <data name="Validation_PortalProofType" xml:space="preserve"><value>Only JPG, PNG or PDF files are accepted.</value></data>
+  <data name="Validation_PortalRejectReasonRequired" xml:space="preserve"><value>Please enter a reason for the rejection.</value></data>
+  <data name="Validation_PortalRequestContentTooLong" xml:space="preserve"><value>The content is at most 2000 characters.</value></data>
+  <data name="Validation_PortalRequestTitleRequired" xml:space="preserve"><value>Please enter a request title.</value></data>
+  <data name="Validation_PortalRequestTitleTooLong" xml:space="preserve"><value>The title is at most 200 characters.</value></data>
+  <data name="Validation_PortalServiceTypeRequired" xml:space="preserve"><value>Please choose a service type.</value></data>
+  <data name="Validation_ReasonRequired" xml:space="preserve"><value>Please enter a reason.</value></data>
+  <data name="Validation_ResultTooLong" xml:space="preserve"><value>The result is at most 200 characters.</value></data>
+  <data name="Validation_ServiceRequestResponseTooLong" xml:space="preserve"><value>The reply can be at most 1000 characters.</value></data>
+  <data name="Validation_SurveyCsatRequired" xml:space="preserve"><value>Please choose a satisfaction score.</value></data>
+  <data name="Validation_SurveyNpsInvalid" xml:space="preserve"><value>The recommendation score must be between 0 and 10.</value></data>
+  <data name="Validation_SurveyScoreInvalid" xml:space="preserve"><value>A satisfaction score is 1-5 and only for a Survey.</value></data>
+  <data name="Validation_UsernameRequired" xml:space="preserve"><value>Enter your username.</value></data>
+  <data name="Nav_AdminCareRules" xml:space="preserve"><value>Care rules</value></data>
+  <data name="CareRule_Subtitle" xml:space="preserve"><value>Automatic task rules, the care interval per tier and feedback SLAs.</value></data>
+  <data name="CareRule_RunTitle" xml:space="preserve"><value>Apply the rules now?</value></data>
+  <data name="CareRule_RunBody" xml:space="preserve"><value>The system generates care tasks, escalates overdue feedback and records the care score history using the current configuration.</value></data>
+  <data name="CareRule_Run" xml:space="preserve"><value>Apply now</value></data>
+  <data name="CareRule_Section" xml:space="preserve"><value>Care task rules</value></data>
+  <data name="CareRule_SectionHint" xml:space="preserve"><value>Each rule turns an event into a planned care task. A change only affects the next run.</value></data>
+  <data name="CareRule_Add" xml:space="preserve"><value>Add rule</value></data>
+  <data name="CareRule_None" xml:space="preserve"><value>No rules yet</value></data>
+  <data name="CareRule_NoneHint" xml:space="preserve"><value>Add a rule so the system plans care tasks automatically.</value></data>
+  <data name="CareRule_Name" xml:space="preserve"><value>Rule name</value></data>
+  <data name="CareRule_Event" xml:space="preserve"><value>Event</value></data>
+  <data name="CareRule_Offset" xml:space="preserve"><value>Day offset</value></data>
+  <data name="CareRule_TierFilter" xml:space="preserve"><value>Tier filter</value></data>
+  <data name="CareRule_Days" xml:space="preserve"><value>days</value></data>
+  <data name="CareRule_AllTiers" xml:space="preserve"><value>All tiers</value></data>
+  <data name="CareRule_Edit" xml:space="preserve"><value>Edit rule</value></data>
+  <data name="CareRule_DisableTitle" xml:space="preserve"><value>Lock this rule?</value></data>
+  <data name="CareRule_DisableBody" xml:space="preserve"><value>The rule stops generating tasks; tasks already created stay as they are.</value></data>
+  <data name="CareRule_EnableTitle" xml:space="preserve"><value>Re-enable this rule?</value></data>
+  <data name="CareRule_EnableBody" xml:space="preserve"><value>The rule starts generating tasks again on the next run.</value></data>
+  <data name="CareRule_Disable" xml:space="preserve"><value>Lock</value></data>
+  <data name="CareRule_Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="CareRule_OffsetHint" xml:space="preserve"><value>Days away from the event; the sign follows the event (for example an expiring contract is negative).</value></data>
+  <data name="CareRule_IsActiveHint" xml:space="preserve"><value>Active</value></data>
+  <data name="CareRuleEvent_Birthday" xml:space="preserve"><value>Customer birthday</value></data>
+  <data name="CareRuleEvent_ContractActivated" xml:space="preserve"><value>Contract activated</value></data>
+  <data name="CareRuleEvent_ContractExpiring" xml:space="preserve"><value>Contract expiring</value></data>
+  <data name="CareRuleEvent_FeedbackResolved" xml:space="preserve"><value>Feedback resolved</value></data>
+  <data name="CareRuleEvent_NoRecentCare" xml:space="preserve"><value>No recent care</value></data>
+  <data name="CareRule_Created" xml:space="preserve"><value>The care rule was added.</value></data>
+  <data name="CareRule_Saved" xml:space="preserve"><value>The care rule was saved.</value></data>
+  <data name="CareRule_Enabled" xml:space="preserve"><value>The rule was re-enabled.</value></data>
+  <data name="CareRule_Disabled" xml:space="preserve"><value>The rule was locked.</value></data>
+  <data name="CareRule_JobsRun" xml:space="preserve"><value>The rules were applied and the care score history was recorded.</value></data>
+  <data name="CarePolicy_Section" xml:space="preserve"><value>Care interval per tier</value></data>
+  <data name="CarePolicy_SectionHint" xml:space="preserve"><value>The maximum number of days a customer may go without care before counting as neglected.</value></data>
+  <data name="CarePolicy_MaxDays" xml:space="preserve"><value>Maximum days</value></data>
+  <data name="CarePolicy_Saved" xml:space="preserve"><value>The tier care intervals were saved.</value></data>
+  <data name="SlaPolicy_Section" xml:space="preserve"><value>Feedback SLA</value></data>
+  <data name="SlaPolicy_SectionHint" xml:space="preserve"><value>First response hours and resolve hours per priority.</value></data>
+  <data name="SlaPolicy_FirstResponse" xml:space="preserve"><value>First response hours</value></data>
+  <data name="SlaPolicy_Resolve" xml:space="preserve"><value>Resolve hours</value></data>
+  <data name="SlaPolicy_Saved" xml:space="preserve"><value>The feedback SLA was saved.</value></data>
+  <data name="Validation_CareRuleNameRequired" xml:space="preserve"><value>Please enter the rule name.</value></data>
+  <data name="Validation_CareRuleNameTooLong" xml:space="preserve"><value>The rule name may be at most 100 characters.</value></data>
+  <data name="Validation_CareRuleTypeRequired" xml:space="preserve"><value>Please choose a care type.</value></data>
+  <data name="Validation_CareRuleEventRequired" xml:space="preserve"><value>Please choose an event.</value></data>
+  <data name="Validation_CareRuleEventInvalid" xml:space="preserve"><value>The event is not valid.</value></data>
+  <data name="Validation_CareRuleTierInvalid" xml:space="preserve"><value>The tier filter is not valid.</value></data>
+  <data name="Validation_CareRuleOffsetInvalid" xml:space="preserve"><value>The day offset does not fit the selected event.</value></data>
+  <data name="Validation_CarePolicyDaysInvalid" xml:space="preserve"><value>The number of days must be between 7 and 730.</value></data>
+  <data name="Validation_CarePolicyTierInvalid" xml:space="preserve"><value>The customer tier is not valid.</value></data>
+  <data name="Validation_SlaPriorityInvalid" xml:space="preserve"><value>The priority is not valid.</value></data>
+  <data name="Validation_SlaHoursInvalid" xml:space="preserve"><value>Resolve hours must be greater than 0 and not less than the first response hours.</value></data>
+  <data name="Error_CareRuleNotFound" xml:space="preserve"><value>The care rule was not found.</value></data>
+  <data name="Error_ContractFileRequired" xml:space="preserve"><value>Please choose a file.</value></data>
+  <data name="Error_ContractFileType" xml:space="preserve"><value>Only PDF, JPG, JPEG, PNG, DOC or DOCX files are accepted.</value></data>
+  <data name="Error_ContractFileTooLarge" xml:space="preserve"><value>The file is larger than 10 MB.</value></data>
+  <data name="Error_ContractFileNotFound" xml:space="preserve"><value>The attachment was not found.</value></data>
+  <data name="Care_Trend" xml:space="preserve"><value>Versus the previous snapshot</value></data>
+  <data name="Care_Trend_NoData" xml:space="preserve"><value>No data yet</value></data>
+  <data name="Care_Trend_Since" xml:space="preserve"><value>since {0}</value></data>
+  <data name="Bell_MyCareUpcoming" xml:space="preserve"><value>Upcoming care tasks</value></data>
+  <data name="Bell_Detail_MyCareUpcoming" xml:space="preserve"><value>Due within the next 3 days</value></data>
+  <data name="Bell_Item_MyCareUpcoming" xml:space="preserve"><value>Task on {0}</value></data>
+  <data name="ContractFile_Section" xml:space="preserve"><value>Contract attachments</value></data>
+  <data name="ContractFile_SectionHint" xml:space="preserve"><value>The signed scan, appendices and related documents.</value></data>
+  <data name="ContractFile_Upload" xml:space="preserve"><value>Upload file</value></data>
+  <data name="ContractFile_Limit" xml:space="preserve"><value>Up to 10 MB, PDF, JPG, JPEG, PNG, DOC or DOCX.</value></data>
+  <data name="ContractFile_Empty" xml:space="preserve"><value>No attachments yet</value></data>
+  <data name="ContractFile_EmptyHint" xml:space="preserve"><value>Upload the signed contract scan to keep it with the contract.</value></data>
+  <data name="ContractFile_Name" xml:space="preserve"><value>File name</value></data>
+  <data name="ContractFile_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="ContractFile_UploadedBy" xml:space="preserve"><value>Uploaded by</value></data>
+  <data name="ContractFile_UploadedTime" xml:space="preserve"><value>Uploaded</value></data>
+  <data name="ContractFile_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="ContractFile_DeleteTitle" xml:space="preserve"><value>Delete this attachment?</value></data>
+  <data name="ContractFile_DeleteBody" xml:space="preserve"><value>The file will be removed from the contract and cannot be restored.</value></data>
+  <data name="ContractFile_Uploaded" xml:space="preserve"><value>The file was uploaded to the contract.</value></data>
+  <data name="ContractFile_Deleted" xml:space="preserve"><value>The attachment was deleted.</value></data>
+  <data name="Portal_ContractFilesHint" xml:space="preserve"><value>Attachments of this contract.</value></data>
 </root>

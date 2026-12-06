@@ -1,0 +1,58 @@
+@model ContractDetailViewModel
+@* The customer portal shows the same attachments but only reads them (requirements.md 5). *@
+<section class="card overflow-hidden mb-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+        <div>
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-paperclip text-primary" aria-hidden="true"></i>
+                @L["ContractFile_Section"]
+            </h2>
+            <p class="text-sm text-muted mt-1">@L["Portal_ContractFilesHint"]</p>
+        </div>
+    </div>
+
+    @if (Model.Files.Count == 0)
+    {
+        <p class="p-4 text-sm text-muted">@L["ContractFile_Empty"]</p>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["ContractFile_Name"]</th>
+                        <th class="num">@L["ContractFile_Size"]</th>
+                        <th>@L["ContractFile_UploadedTime"]</th>
+                        <th class="text-right">@L["Common_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var file in Model.Files)
+                    {
+                        <tr>
+                            <td data-label="@L["ContractFile_Name"]" class="font-semibold break-all">
+                                @file.FileName
+                            </td>
+                            <td data-label="@L["ContractFile_Size"]" class="num">
+                                @Utils.FormatFileSize(file.FileSize)
+                            </td>
+                            <td data-label="@L["ContractFile_UploadedTime"]">
+                                @Utils.FormatDate(file.UploadedTime)
+                            </td>
+                            <td>
+                                <div class="flex justify-end">
+                                    <a href="/portal/contracts/@Model.Header.ContractId/files/@file.FileId"
+                                       class="btn">
+                                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                                        @L["ContractFile_Download"]
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

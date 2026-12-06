@@ -1,0 +1,57 @@
+@model PortalContractDetailViewModel
+@{
+    Layout = "_PortalLayout";
+    ViewData["Title"] = L["Contract_DetailTitle", Model.Detail.Header.ContractId];
+    ViewData["PageKey"] = "portal-contracts";
+}
+
+<header class="flex flex-wrap items-start justify-between gap-3 mb-5">
+    <div class="min-w-0">
+        <a href="/portal/contracts" class="text-sm text-muted">
+            <i class="fa-solid fa-arrow-left"></i> @L["Portal_BackToContracts"]
+        </a>
+        <h1 class="text-2xl font-bold mt-1">@L["Contract_DetailTitle", Model.Detail.Header.ContractId]</h1>
+    </div>
+    <partial name="_Badge" model="BadgeModel.ContractStatus(Model.Detail.Header.Status)" />
+</header>
+
+<partial name="_PortalContractSummary" model="Model.Detail" />
+
+@if (Model.CanRespond)
+{
+    <partial name="_PortalRespondActions" model="Model.Detail" />
+}
+
+<partial name="~/Views/Contracts/_DetailLines.cshtml" model="Model.Detail" />
+<partial name="_PortalContractFiles" model="Model.Detail" />
+
+@if (Model.Detail.Invoice is not null)
+{
+    <partial name="_PortalInvoice" model="Model" />
+}
+else if (Model.Detail.Header.Status == WorkConstants.ContractStatus.AwaitingPayment)
+{
+    <partial name="_PortalWaitingInvoice" model="Model" />
+}
+
+<partial name="_PortalTimeline" model="Model.Detail" />
+
+@section Scripts {
+    @if (Model.QrPayload is not null)
+    {
+        <script src="~/lib/qrcode/qrcode.min.js"></script>
+        <script>
+            (function () {
+                var el = document.getElementById('invoiceQr');
+                if (el && window.QRCode) {
+                    new QRCode(el, {
+                        text: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.QrPayload)),
+                        width: 220,
+                        height: 220,
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            })();
+        </script>
+    }
+}

@@ -74,6 +74,17 @@ public sealed record CustomerFeedbackRow(
     DateOnly? DueDate,
     string? OwnerName);
 
+/// <summary>One invoice of the customer, from <c>vw_InvoiceInfo</c>.</summary>
+public sealed record CustomerInvoiceRow(
+    int InvoiceId,
+    string InvoiceNo,
+    int ContractId,
+    DateOnly IssuedDate,
+    DateOnly DueDate,
+    decimal TotalAmount,
+    string Status,
+    string? PaymentStatus);
+
 /// <summary>
 /// The whole customer detail page. The three data tabs are read-only in M02: the buttons that
 /// create a contract (M03) and record a contact, care or feedback answer (M04) arrive with those
@@ -87,7 +98,12 @@ public sealed class CustomerDetailViewModel
 
     public IReadOnlyList<CustomerContractRow> Contracts { get; init; } = [];
 
+    public IReadOnlyList<CustomerInvoiceRow> Invoices { get; init; } = [];
+
     public IReadOnlyList<CustomerHistoryRow> History { get; init; } = [];
 
     public IReadOnlyList<CustomerFeedbackRow> Feedback { get; init; } = [];
+
+    /// <summary>Contact persons (file 07); loaded by the controller on the contacts tab.</summary>
+    public IReadOnlyList<ContactPersonRow> ContactPeople { get; set; } = [];
 }

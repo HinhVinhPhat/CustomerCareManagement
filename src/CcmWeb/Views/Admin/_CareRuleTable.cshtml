@@ -1,0 +1,100 @@
+@model CareConfigViewModel
+<section class="card overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+        <div>
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-wand-magic-sparkles text-primary" aria-hidden="true"></i>
+                @L["CareRule_Section"]
+            </h2>
+            <p class="text-sm text-muted mt-1">@L["CareRule_SectionHint"]</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-carerule data-mode="create">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> @L["CareRule_Add"]
+        </button>
+    </div>
+
+    @if (Model.Rules.Count == 0)
+    {
+        <div class="p-8 text-center">
+            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-muted" aria-hidden="true"></i>
+            <p class="mt-2 font-semibold">@L["CareRule_None"]</p>
+            <p class="text-sm text-muted mt-1">@L["CareRule_NoneHint"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["CareRule_Name"]</th>
+                        <th>@L["Care_Type"]</th>
+                        <th>@L["CareRule_Event"]</th>
+                        <th class="num">@L["CareRule_Offset"]</th>
+                        <th>@L["CareRule_TierFilter"]</th>
+                        <th>@L["Payment_State"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rules)
+                    {
+                        var typeLabel = L.Label("CareType", row.CareType);
+                        var eventLabel = L.Label("CareRuleEvent", row.TriggerEvent);
+                        <tr>
+                            <td data-label="@L["CareRule_Name"]" class="font-semibold">@row.RuleName</td>
+                            <td data-label="@L["Care_Type"]">
+                                @(typeLabel.ResourceNotFound ? row.CareType : typeLabel.Value)
+                            </td>
+                            <td data-label="@L["CareRule_Event"]">
+                                @(eventLabel.ResourceNotFound ? row.TriggerEvent : eventLabel.Value)
+                            </td>
+                            <td data-label="@L["CareRule_Offset"]" class="num">
+                                @(row.OffsetDays > 0 ? $"+{row.OffsetDays}" : row.OffsetDays.ToString())
+                                <span class="text-xs text-muted">@L["CareRule_Days"]</span>
+                            </td>
+                            <td data-label="@L["CareRule_TierFilter"]">
+                                @if (string.IsNullOrWhiteSpace(row.TierFilter))
+                                {
+                                    <span class="text-muted">@L["CareRule_AllTiers"]</span>
+                                }
+                                else
+                                {
+                                    <partial name="_Badge" model="BadgeModel.Tier(row.TierFilter)" />
+                                }
+                            </td>
+                            <td data-label="@L["Payment_State"]">
+                                <span class="badge @(row.IsActive ? "b-success" : "b-danger")">
+                                    @(row.IsActive ? L["Payment_Active"].Value : L["Payment_Inactive"].Value)
+                                </span>
+                            </td>
+                            <td>
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <button type="button" class="btn" data-open-carerule data-mode="edit"
+                                            data-id="@row.RuleId"
+                                            data-name="@row.RuleName"
+                                            data-type="@row.CareType"
+                                            data-event="@row.TriggerEvent"
+                                            data-offset="@row.OffsetDays"
+                                            data-tier="@row.TierFilter"
+                                            data-active="@row.IsActive.ToString().ToLowerInvariant()">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i> @L["Common_Edit"]
+                                    </button>
+                                    <form method="post" action="/admin/care-rules/@row.RuleId/toggle"
+                                          data-confirm
+                                          data-confirm-title="@(row.IsActive ? L["CareRule_DisableTitle"].Value : L["CareRule_EnableTitle"].Value)"
+                                          data-confirm-body="@(row.IsActive ? L["CareRule_DisableBody"].Value : L["CareRule_EnableBody"].Value)">
+                                        <input type="hidden" name="active" value="@((!row.IsActive).ToString().ToLowerInvariant())" />
+                                        <button type="submit" class="btn @(row.IsActive ? "btn-danger" : null)">
+                                            @(row.IsActive ? L["CareRule_Disable"].Value : L["CareRule_Enable"].Value)
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

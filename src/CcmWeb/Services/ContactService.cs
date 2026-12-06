@@ -77,6 +77,7 @@ public sealed class ContactService(ApplicationDbContext db, ILogger<ContactServi
                 c.EmployeeId,
                 c.Employee.FullName,
                 c.Channel,
+                c.Direction,
                 c.Content,
                 c.Result))
             .ToListAsync(ct);
@@ -96,6 +97,7 @@ public sealed class ContactService(ApplicationDbContext db, ILogger<ContactServi
             EmployeeId = employeeId,
             ContactTime = DateTime.Now,
             Channel = form.Channel!,
+            Direction = form.Direction ?? WorkConstants.ContactDirection.Outbound,
             Content = Trimmed(form.Content),
             Result = Trimmed(form.Result)
         };

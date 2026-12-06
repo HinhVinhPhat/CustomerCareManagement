@@ -1,0 +1,89 @@
+@model CustomerDetailViewModel
+@{
+    var customerId = Model.Customer.CustomerId;
+    var canEdit = User.IsInRole(WorkConstants.Roles.Manager) || User.IsInRole(WorkConstants.Roles.Sales);
+}
+<section class="card overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+        <h2 class="font-semibold">
+            <i class="fa-solid fa-address-book text-muted"></i> @L["Customer_TabContacts"]
+        </h2>
+        @if (canEdit)
+        {
+            <a href="/customers/@customerId/contacts/create" class="btn btn-primary !py-1.5 !text-xs">
+                <i class="fa-solid fa-plus"></i> @L["ContactPerson_Add"]
+            </a>
+        }
+    </div>
+
+    @if (Model.ContactPeople.Count == 0)
+    {
+        <p class="p-6 text-center text-sm text-muted">@L["ContactPerson_Empty"]</p>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["ContactPerson_Name"]</th>
+                        <th>@L["ContactPerson_Position"]</th>
+                        <th>@L["ContactPerson_Role"]</th>
+                        <th>@L["Customer_Field_Email"]</th>
+                        <th>@L["Customer_Field_Phone"]</th>
+                        <th>@L["Common_Status"]</th>
+                        @if (canEdit)
+                        {
+                            <th class="text-right">@L["Common_Actions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var person in Model.ContactPeople)
+                    {
+                        <tr class="@(person.IsActive ? null : "opacity-60")">
+                            <td data-label="@L["ContactPerson_Name"]">
+                                <span class="font-semibold">@person.FullName</span>
+                                @if (person.IsPrimary)
+                                {
+                                    <span class="badge b-info ml-1">@L["ContactPerson_Primary"]</span>
+                                }
+                            </td>
+                            <td data-label="@L["ContactPerson_Position"]">@person.Position</td>
+                            <td data-label="@L["ContactPerson_Role"]">
+                                <partial name="_Badge" model="BadgeModel.ContactRole(person.Role)" />
+                            </td>
+                            <td data-label="@L["Customer_Field_Email"]">@person.Email</td>
+                            <td data-label="@L["Customer_Field_Phone"]">@person.Phone</td>
+                            <td data-label="@L["Common_Status"]">
+                                <partial name="_Badge" model="BadgeModel.Active(person.IsActive)" />
+                            </td>
+                            @if (canEdit)
+                            {
+                                <td data-label="@L["Common_Actions"]" class="text-right whitespace-nowrap">
+                                    <a href="/customers/@customerId/contacts/@person.ContactPersonId/edit"
+                                       class="btn !py-1 !px-2.5 !text-xs">
+                                        <i class="fa-solid fa-pen"></i> @L["Common_Edit"]
+                                    </a>
+                                    <form method="post"
+                                          action="/customers/@customerId/contacts/@person.ContactPersonId/status"
+                                          class="inline"
+                                          data-confirm
+                                          data-confirm-title="@(person.IsActive ? L["ContactPerson_DeactivateTitle"] : L["ContactPerson_ActivateTitle"])"
+                                          data-confirm-body="@(person.IsActive ? L["ContactPerson_DeactivateBody"] : L["ContactPerson_ActivateBody"])">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="isActive" value="@(!person.IsActive ? "true" : "false")" />
+                                        <button type="submit" class="btn !py-1 !px-2.5 !text-xs">
+                                            <i class="fa-solid @(person.IsActive ? "fa-user-slash" : "fa-user-check")"></i>
+                                            @(person.IsActive ? L["Customer_Deactivate"] : L["Customer_Reactivate"])
+                                        </button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

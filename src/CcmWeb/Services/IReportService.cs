@@ -28,4 +28,10 @@ public interface IReportService
 
     /// <summary>Mười hai tháng của năm, đã xoay thành một dòng một tháng.</summary>
     Task<IReadOnlyList<CareMonthRow>> GetCareAsync(int year, CancellationToken ct = default);
+
+    /// <summary>The care KPI table of one year (<c>sp_CareKpiReport</c>).</summary>
+    Task<IReadOnlyList<CareKpiRow>> GetCareKpiAsync(int year, CancellationToken ct = default);
+
+    /// <summary>The eight headline numbers of <c>sp_CareDashboard</c>.</summary>
+    Task<CareDashboardRow?> GetCareDashboardAsync(CancellationToken ct = default);
 }

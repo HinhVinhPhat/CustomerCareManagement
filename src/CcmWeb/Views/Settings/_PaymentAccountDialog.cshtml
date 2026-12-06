@@ -1,0 +1,68 @@
+@model PaymentSettingsViewModel
+@* One dialog for both create and edit: the JS swaps the action and fills the fields from data-*. *@
+<dialog id="accountDialog" class="confirm-dialog card p-5">
+    <h2 class="font-semibold" id="accountDialogTitle">@L["Payment_Add"]</h2>
+    <form method="post" id="accountForm" action="/settings/payment/accounts" class="mt-4 space-y-3">
+        <div>
+            <label class="block text-sm font-semibold mb-1 req" for="accountBank">@L["Payment_Bank"]</label>
+            <select id="accountBank" name="BankBin" class="input" required>
+                @foreach (var bank in Model.Banks)
+                {
+                    <option value="@bank.BankBin">@bank.ShortName — @bank.BankName</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1 req" for="accountNumber">@L["Payment_AccountNumber"]</label>
+            <input id="accountNumber" name="AccountNumber" class="input" inputmode="numeric" maxlength="20" required />
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1 req" for="accountHolder">@L["Payment_AccountHolder"]</label>
+            <input id="accountHolder" name="AccountHolder" class="input" maxlength="100" required />
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="IsDefault" value="true" id="accountDefault" />
+            @L["Payment_SetAsDefault"]
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn" data-close-account>@L["Common_Cancel"]</button>
+            <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    (function () {
+        var dialog = document.getElementById('accountDialog');
+        var form = document.getElementById('accountForm');
+        var title = document.getElementById('accountDialogTitle');
+        var bank = document.getElementById('accountBank');
+        var number = document.getElementById('accountNumber');
+        var holder = document.getElementById('accountHolder');
+        var isDefault = document.getElementById('accountDefault');
+        var titleCreate = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Payment_Add"].Value));
+        var titleEdit = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Payment_Edit"].Value));
+
+        document.querySelectorAll('[data-open-account]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var edit = btn.getAttribute('data-mode') === 'edit';
+                if (edit) {
+                    form.action = '/settings/payment/accounts/' + btn.getAttribute('data-id') + '/update';
+                    title.textContent = titleEdit;
+                    bank.value = btn.getAttribute('data-bank');
+                    number.value = btn.getAttribute('data-number');
+                    holder.value = btn.getAttribute('data-holder');
+                    isDefault.checked = btn.getAttribute('data-default') === 'true';
+                } else {
+                    form.action = '/settings/payment/accounts';
+                    title.textContent = titleCreate;
+                    form.reset();
+                }
+                dialog.showModal();
+            });
+        });
+
+        var close = document.querySelector('[data-close-account]');
+        if (close) close.addEventListener('click', function () { dialog.close(); });
+    })();
+</script>

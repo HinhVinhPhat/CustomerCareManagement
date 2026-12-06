@@ -91,13 +91,43 @@ public sealed class ContractService(ApplicationDbContext db, ILogger<ContractSer
             .Where(v => v.ContractId == contractId)
             .OrderBy(v => v.ProductId)
             .Select(v => new ContractLineRow(
-                v.ProductId, v.ProductName, v.ProductType, v.Quantity, v.UnitPrice, v.LineTotal))
+                v.ProductId, v.ProductName, v.ProductType, v.Quantity, v.UnitPrice,
+                v.TaxRate, v.LineSubTotal ?? 0m, v.LineTaxAmount ?? 0m, v.LineTotal ?? 0m))
+            .ToListAsync(ct);
+
+        var events = await db.ContractEvents.AsNoTracking()
+            .Where(e => e.ContractId == contractId)
+            .OrderByDescending(e => e.EventTime).ThenByDescending(e => e.EventId)
+            .Select(e => new ContractEventRow(
+                e.EventTime, e.EventType, e.ActorType,
+                e.ActorEmployee != null ? e.ActorEmployee.FullName : e.ActorCustomer != null ? e.ActorCustomer.CustomerName : null,
+                e.Detail))
             .ToListAsync(ct);
 
         var audit = await db.AuditLogs.AsNoTracking()
             .Where(a => a.TableName == "CONTRACT" && a.RecordId == contractId)
             .OrderByDescending(a => a.LogTime)
             .Select(a => new ContractAuditRow(a.LogTime, a.EmployeeId, a.Employee == null ? null : a.Employee.FullName, a.Action, a.Detail))
+            .ToListAsync(ct);
+
+        // The newest invoice plus the last payment attempt on it; needed for the confirm/reject buttons.
+        var invoice = await db.VwInvoiceInfos.AsNoTracking()
+            .Where(v => v.ContractId == contractId)
+            .OrderByDescending(v => v.InvoiceId)
+            .Select(v => new ContractInvoiceRow(
+                v.InvoiceId, v.InvoiceNo, v.IssuedDate, v.DueDate,
+                v.SubTotal, v.TaxAmount, v.TotalAmount, v.Status,
+                v.PaymentId, v.PaymentStatus, v.SubmittedTime, v.ProofFileName, v.RejectReason))
+            .FirstOrDefaultAsync(ct);
+
+        // Attachments without the bytes: the list only needs the facts the partial view prints.
+        var files = await db.ContractFiles.AsNoTracking()
+            .Where(f => f.ContractId == contractId)
+            .OrderByDescending(f => f.UploadedTime).ThenByDescending(f => f.FileId)
+            .Select(f => new ContractFileRow(
+                f.FileId, f.FileName, f.ContentType, f.FileSize,
+                f.UploadedByEmployee != null ? f.UploadedByEmployee.FullName : null,
+                f.UploadedTime))
             .ToListAsync(ct);
 
         // Suggested renew date: one year after the current end date, or 30 days from today if expired.
@@ -108,9 +138,13 @@ public sealed class ContractService(ApplicationDbContext db, ILogger<ContractSer
             Header = new ContractHeader(
                 info.ContractId, info.CustomerId, info.CustomerName, info.EmployeeId, info.FullName,
                 info.DepartmentName, info.SignDate, info.EndDate, info.DaysRemaining,
-                info.TotalValue, info.Status, info.Note),
+                info.SubTotal, info.TaxAmount, info.TotalValue, info.Status, info.Note,
+                info.SentDate, info.RespondedDate, info.RejectReason),
             Lines = lines,
+            Events = events,
             Audit = audit,
+            Files = files,
+            Invoice = invoice,
             SuggestedRenewDate = suggested,
         };
     }
@@ -150,19 +184,94 @@ public sealed class ContractService(ApplicationDbContext db, ILogger<ContractSer
         }
     }
 
-    public async Task SignAsync(int contractId, DateOnly? signDate, CancellationToken ct = default)
+    public async Task SendAsync(int contractId, int? employeeId, CancellationToken ct = default)
     {
         try
         {
             await db.Database.ExecuteSqlRawAsync(
-                "EXEC dbo.sp_SignContract @ContractID = {0}, @SignDate = {1}",
-                new object[] { contractId, signDate! },
+                "EXEC dbo.sp_SendContract @ContractID = {0}, @EmployeeID = {1}",
+                new object[] { contractId, employeeId! },
                 ct);
         }
         catch (SqlException ex)
         {
             throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
         }
+    }
+
+    public async Task<int> IssueInvoiceAsync(int contractId, int? employeeId, CancellationToken ct = default)
+    {
+        try
+        {
+            var outputParam = new SqlParameter("@InvoiceID", System.Data.SqlDbType.Int)
+            {
+                Direction = System.Data.ParameterDirection.Output,
+            };
+
+            await db.Database.ExecuteSqlRawAsync(
+                "EXEC dbo.sp_IssueInvoice @ContractID = {0}, @IssuedByEmployeeID = {1}, @InvoiceID = {2} OUTPUT",
+                new object[] { contractId, employeeId!, outputParam },
+                ct);
+
+            return outputParam.Value is int id ? id : 0;
+        }
+        catch (SqlException ex)
+        {
+            logger.LogError(ex, "sp_IssueInvoice failed for contract {ContractID}.", contractId);
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task ConfirmPaymentAsync(int contractId, int employeeId, CancellationToken ct = default)
+    {
+        var paymentId = await GetWaitingPaymentIdAsync(contractId, ct);
+
+        try
+        {
+            await db.Database.ExecuteSqlRawAsync(
+                "EXEC dbo.sp_ConfirmPayment @PaymentID = {0}, @EmployeeID = {1}",
+                new object[] { paymentId, employeeId },
+                ct);
+        }
+        catch (SqlException ex)
+        {
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task RejectPaymentAsync(int contractId, int employeeId, string reason, CancellationToken ct = default)
+    {
+        var paymentId = await GetWaitingPaymentIdAsync(contractId, ct);
+
+        try
+        {
+            await db.Database.ExecuteSqlRawAsync(
+                "EXEC dbo.sp_RejectPayment @PaymentID = {0}, @EmployeeID = {1}, @Reason = {2}",
+                new object[] { paymentId, employeeId, reason.Trim() },
+                ct);
+        }
+        catch (SqlException ex)
+        {
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    /// <summary>The submitted payment of a contract, read from the invoice view; the procedure then re-checks it.</summary>
+    private async Task<int> GetWaitingPaymentIdAsync(int contractId, CancellationToken ct)
+    {
+        var invoice = await db.VwInvoiceInfos.AsNoTracking()
+            .Where(v => v.ContractId == contractId && v.Status == WorkConstants.InvoiceStatus.Issued)
+            .OrderByDescending(v => v.InvoiceId)
+            .Select(v => new { v.PaymentId, v.PaymentStatus })
+            .FirstOrDefaultAsync(ct);
+
+        if (invoice?.PaymentId is not { } paymentId)
+            throw new BusinessException("Error_PaymentNotFound");
+
+        if (invoice.PaymentStatus != WorkConstants.PaymentStatus.Submitted)
+            throw new BusinessException("Error_PaymentNotPending");
+
+        return paymentId;
     }
 
     public async Task RenewAsync(int contractId, DateOnly newEndDate, CancellationToken ct = default)

@@ -9,6 +9,8 @@ namespace CcmWeb.Controllers;
 [Authorize]
 public class ContractsController(
     IContractService contracts,
+    IContractFileService files,
+    IPaymentSettingsService payments,
     ILogger<ContractsController> logger) : Controller
 {
     [HttpGet("/contracts")]
@@ -124,14 +126,94 @@ public class ContractsController(
         return detail is null ? NotFound() : View(detail);
     }
 
-    [HttpPost("/contracts/{id:int}/sign")]
+    [HttpGet("/contracts/{id:int}/invoice")]
+    public async Task<IActionResult> Invoice(int id, CancellationToken ct)
+    {
+        var detail = await contracts.GetDetailAsync(id, ct);
+        if (detail?.Invoice is not { } invoice) return NotFound();
+
+        var bank = await payments.GetDefaultAccountAsync(ct);
+
+        // A QR only makes sense while the invoice is open; a paid one is history.
+        var qrPayload = bank is not null && invoice.Status == WorkConstants.InvoiceStatus.Issued
+            ? VietQr.BuildPayload(bank.BankBin, bank.AccountNumber, invoice.TotalAmount, invoice.InvoiceNo)
+            : null;
+
+        return View(new InvoicePageViewModel
+        {
+            ContractId = detail.Header.ContractId,
+            Invoice = invoice,
+            CustomerName = detail.Header.CustomerName,
+            Bank = bank,
+            QrPayload = qrPayload,
+            CanDecidePayment = User.IsInRole(WorkConstants.Roles.Manager)
+                && detail.Header.Status == WorkConstants.ContractStatus.PaymentSubmitted
+                && invoice.PaymentStatus == WorkConstants.PaymentStatus.Submitted,
+        });
+    }
+
+    [HttpPost("/contracts/{id:int}/send")]
     [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
-    public async Task<IActionResult> Sign(int id, DateOnly? signDate, CancellationToken ct)
+    public async Task<IActionResult> Send(int id, CancellationToken ct)
     {
         try
         {
-            await contracts.SignAsync(id, signDate, ct);
-            TempData["MessageKey"] = "Contract_Signed";
+            await contracts.SendAsync(id, User.GetEmployeeID(), ct);
+            TempData["MessageKey"] = "Contract_Sent";
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost("/contracts/{id:int}/invoice")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> IssueInvoice(int id, CancellationToken ct)
+    {
+        try
+        {
+            await contracts.IssueInvoiceAsync(id, User.GetEmployeeID(), ct);
+            TempData["MessageKey"] = "Contract_InvoiceIssued";
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost("/contracts/{id:int}/confirm-payment")]
+    [Authorize(Roles = WorkConstants.Roles.Manager)]
+    public async Task<IActionResult> ConfirmPayment(int id, CancellationToken ct)
+    {
+        try
+        {
+            await contracts.ConfirmPaymentAsync(id, User.GetEmployeeID() ?? 0, ct);
+            TempData["MessageKey"] = "Contract_PaymentConfirmed";
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost("/contracts/{id:int}/reject-payment")]
+    [Authorize(Roles = WorkConstants.Roles.Manager)]
+    public async Task<IActionResult> RejectPayment(int id, string? reason, CancellationToken ct)
+    {
+        try
+        {
+            await contracts.RejectPaymentAsync(id, User.GetEmployeeID() ?? 0, reason ?? string.Empty, ct);
+            TempData["MessageKey"] = "Contract_PaymentRejected";
             TempData["MessageOk"] = true;
         }
         catch (BusinessException ex)
@@ -176,6 +258,68 @@ public class ContractsController(
             TempData["MessageOk"] = false;
         }
         return RedirectToAction(nameof(Details), new { id });
+    }
+
+    // ------------------------------------------------------------------ attachments (M15, file 08)
+    // A Manager or a Sales member uploads and removes; Support only reads (matrix in
+    // requirements.md 5). The bytes never reach a Razor view, only the download response.
+
+    [HttpPost("/contracts/{id:int}/files")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> UploadFile(int id, IFormFile? file, CancellationToken ct)
+    {
+        try
+        {
+            if (file is null) throw new BusinessException("Error_ContractFileRequired");
+
+            await files.UploadAsync(id, file, User.GetEmployeeID(), ct);
+            TempData["MessageKey"] = "ContractFile_Uploaded";
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpGet("/contracts/{id:int}/files/{fileId:int}")]
+    public async Task<IActionResult> DownloadFile(int id, int fileId, CancellationToken ct)
+    {
+        var content = await files.GetAsync(id, fileId, ct: ct);
+        return content is null ? NotFound() : Attachment(content);
+    }
+
+    [HttpPost("/contracts/{id:int}/files/{fileId:int}/delete")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> DeleteFile(int id, int fileId, CancellationToken ct)
+    {
+        try
+        {
+            await files.DeleteAsync(id, fileId, ct);
+            TempData["MessageKey"] = "ContractFile_Deleted";
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    /// <summary>
+    /// Attachment response: always a download, never rendered. <c>nosniff</c> stops a browser from
+    /// second-guessing the declared type of a file the user uploaded.
+    /// </summary>
+    internal FileContentResult Attachment(ContractFileContent content)
+    {
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return new FileContentResult(content.Data, content.ContentType)
+        {
+            FileDownloadName = content.FileName,
+        };
     }
 
     private async Task BackToFormAsync(ContractFormViewModel model, CancellationToken ct)

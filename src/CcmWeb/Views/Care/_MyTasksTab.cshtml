@@ -1,0 +1,118 @@
+@model CarePageViewModel
+@{
+    var tasks = Model.MyTasks;
+    var canManage = Model.CanManageTasks;
+    var groups = new (string Status, string LabelKey, IReadOnlyList<CareTaskRow> Rows)[]
+    {
+        (WorkConstants.ScheduleStatus.Overdue, "Care_Overdue", tasks.Overdue),
+        (WorkConstants.ScheduleStatus.Today, "Care_Today", tasks.Today),
+        (WorkConstants.ScheduleStatus.Upcoming, "Care_Upcoming", tasks.Upcoming),
+        (WorkConstants.ScheduleStatus.Later, "Care_Later", tasks.Later)
+    };
+}
+
+@if (User.IsInRole(WorkConstants.Roles.Manager))
+{
+    <div class="flex justify-end mb-3">
+        <a href="?tab=mine&all=@(tasks.ShowAll ? "false" : "true")" class="btn !py-1.5 !text-xs">
+            <i class="fa-solid @(tasks.ShowAll ? "fa-user" : "fa-users")"></i>
+            @(tasks.ShowAll ? L["Care_OnlyMine"] : L["Care_WholeTeam"])
+        </a>
+    </div>
+}
+
+@if (tasks.Total == 0)
+{
+    <section class="card p-8 text-center">
+        <i class="fa-solid fa-list-check text-3xl text-muted" aria-hidden="true"></i>
+        <p class="mt-3 font-semibold">@L["Care_NoOpenTasks"]</p>
+        <p class="text-sm text-muted mt-1">@L["Care_NoOpenTasksHint"]</p>
+        @if (canManage)
+        {
+            <a href="/care/create?returnUrl=@Uri.EscapeDataString("/care?tab=mine")" class="btn btn-primary mt-4">
+                <i class="fa-solid fa-plus"></i> @L["Care_Add"]
+            </a>
+        }
+    </section>
+}
+else
+{
+    @foreach (var group in groups)
+    {
+        @if (group.Rows.Count > 0)
+        {
+            <section class="card overflow-hidden mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+                    <div class="flex items-center gap-2">
+                        <partial name="_Badge" model="BadgeModel.ScheduleStatus(group.Status)" />
+                        <h2 class="font-semibold">@L[group.LabelKey]</h2>
+                    </div>
+                    <span class="text-sm text-muted">@L["Care_GroupCount", group.Rows.Count]</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="tbl tbl-cards">
+                        <thead>
+                            <tr>
+                                <th>@L["Common_Customer"]</th>
+                                <th>@L["Care_Type"]</th>
+                                <th>@L["Common_Content"]</th>
+                                <th>@L["Care_Task_ScheduledDate"]</th>
+                                @if (tasks.ShowAll)
+                                {
+                                    <th>@L["Care_Task_Assignee"]</th>
+                                }
+                                <th class="text-right">@L["Common_Actions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in group.Rows)
+                            {
+                                <tr>
+                                    <td data-label="@L["Common_Customer"]">
+                                        <a href="/customers/@row.CustomerId" class="hover:text-primary font-semibold">@row.CustomerName</a>
+                                        @if (!string.IsNullOrWhiteSpace(row.Phone))
+                                        {
+                                            <div class="text-xs text-muted">@row.Phone</div>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(row.RuleName))
+                                        {
+                                            <div class="text-xs text-muted">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i> @row.RuleName
+                                            </div>
+                                        }
+                                    </td>
+                                    <td data-label="@L["Care_Type"]">@L.LabelOrCode("CareType", row.CareType)</td>
+                                    <td data-label="@L["Common_Content"]" class="max-w-md break-words">@row.Content</td>
+                                    <td data-label="@L["Care_Task_ScheduledDate"]" class="whitespace-nowrap">
+                                        <span class="@(row.IsOverdue ? "text-danger-ink font-semibold" : null)">
+                                            @Utils.FormatDate(row.ScheduledDate)
+                                        </span>
+                                    </td>
+                                    @if (tasks.ShowAll)
+                                    {
+                                        <td data-label="@L["Care_Task_Assignee"]">@row.AssignedName</td>
+                                    }
+                                    <td data-label="@L["Common_Actions"]" class="text-right whitespace-nowrap">
+                                        @if (canManage)
+                                        {
+                                            <a href="/care/@row.CareId" class="btn !py-1 !px-2.5 !text-xs">
+                                                <i class="fa-solid fa-check"></i> @L["Care_Task_Open"]
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/customers/@row.CustomerId" class="btn !py-1 !px-2.5 !text-xs">
+                                                <i class="fa-solid fa-eye"></i> @L["Common_View"]
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        }
+    }
+}

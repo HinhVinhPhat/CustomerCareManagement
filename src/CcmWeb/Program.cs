@@ -56,14 +56,23 @@ builder.Services.AddDbContext<ApplicationDbContext>((serviceProvider, options) =
 
 // ---------------------------------------------------------------------- application services
 builder.Services.AddScoped<IPasswordHasher<Account>, PasswordHasher<Account>>();
+builder.Services.AddScoped<IPasswordHasher<CustomerAccount>, PasswordHasher<CustomerAccount>>();
 builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<ICustomerPortalService, CustomerPortalService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<ISettingService, SettingsService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IContractService, ContractService>();
+builder.Services.AddScoped<IContractFileService, ContractFileService>();
+builder.Services.AddScoped<IPaymentSettingsService, PaymentSettingsService>();
 builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<ICareService, CareService>();
+builder.Services.AddScoped<ICareTypeService, CareTypeService>();
+builder.Services.AddScoped<ICareConfigService, CareConfigService>();
+builder.Services.AddScoped<ISurveyService, SurveyService>();
+builder.Services.AddScoped<IContactPersonService, ContactPersonService>();
 builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+builder.Services.AddScoped<IServiceRequestService, ServiceRequestService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IProductService, ProductCatalogService>();
@@ -71,7 +80,10 @@ builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<IAdminAccountService, AdminAccountService>();
 builder.Services.AddScoped<IAuditLogService, AuditLogService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
+builder.Services.AddScoped<IChatService, ChatService>();
 builder.Services.AddHostedService<ContractExpiryService>();
+builder.Services.AddHostedService<ChatJobService>();
+builder.Services.AddHostedService<CareJobService>();
 
 // ---------------------------------------------------------------------- language and appearance
 // Vietnamese is the default and English is the second language; every visible string comes from
@@ -139,11 +151,37 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+
+        // A portal customer who opens an employee address goes to the portal, not to a staff "no
+        // access" page whose wording and layout do not belong to them.
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            var target = context.HttpContext.User.IsInRole(WorkConstants.Roles.Customer)
+                ? "/portal"
+                : context.RedirectUri;
+
+            context.Response.Redirect(target);
+            return Task.CompletedTask;
+        };
     });
 
-// Signed in by default: an action is public only when it says [AllowAnonymous].
+// Signed in by default: an action is public only when it says [AllowAnonymous]. The default role
+// set is the staff trio, so a portal customer is refused every employee screen; the portal says
+// Roles = Customer on its own controller. "SignedIn" is the exception for actions any authenticated
+// principal may use, such as signing out.
 builder.Services.AddAuthorization(options =>
-    options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+{
+    var staff = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .RequireRole(WorkConstants.Roles.All)
+        .Build();
+
+    options.DefaultPolicy = staff;
+    options.FallbackPolicy = staff;
+    options.AddPolicy(
+        WorkConstants.AuthPolicies.SignedIn,
+        new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+});
 
 // Per-IP limit on the login POST.
 builder.Services.AddRateLimiter(options =>

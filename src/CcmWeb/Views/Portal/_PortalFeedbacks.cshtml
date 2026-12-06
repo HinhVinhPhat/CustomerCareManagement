@@ -1,0 +1,45 @@
+@model IReadOnlyList<PortalFeedbackRow>
+@if (Model.Count == 0)
+{
+    <p class="px-4 py-6 text-sm text-muted">@L["Portal_NoFeedbacks"]</p>
+}
+else
+{
+    <div class="overflow-x-auto">
+        <table class="tbl tbl-cards">
+            <thead>
+                <tr>
+                    <th>@L["Portal_FeedbackCode"]</th>
+                    <th>@L["Feedback_Type"]</th>
+                    <th>@L["Feedback_Content"]</th>
+                    <th>@L["Feedback_Priority"]</th>
+                    <th>@L["Feedback_Status"]</th>
+                    <th>@L["Feedback_CreatedTime"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var feedback in Model)
+                {
+                    <tr>
+                        <td data-label="@L["Portal_FeedbackCode"]" class="font-semibold">#@feedback.FeedbackId</td>
+                        <td data-label="@L["Feedback_Type"]">@L.Label("FeedbackType", feedback.FeedbackType)</td>
+                        <td data-label="@L["Feedback_Content"]">
+                            <span class="block max-w-[24rem] truncate" title="@feedback.Content">
+                                @(string.IsNullOrWhiteSpace(feedback.Content) ? "—" : feedback.Content)
+                            </span>
+                        </td>
+                        <td data-label="@L["Feedback_Priority"]">
+                            <partial name="_Badge" model="BadgeModel.Priority(feedback.Priority)" />
+                        </td>
+                        <td data-label="@L["Feedback_Status"]">
+                            <partial name="_Badge" model="BadgeModel.FeedbackStatus(feedback.FeedbackStatus)" />
+                        </td>
+                        <td data-label="@L["Feedback_CreatedTime"]">
+                            @Utils.FormatDate(DateOnly.FromDateTime(feedback.CreatedTime))
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

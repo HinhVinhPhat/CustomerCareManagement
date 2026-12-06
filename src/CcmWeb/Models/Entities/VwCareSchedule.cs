@@ -13,7 +13,7 @@ public partial class VwCareSchedule
 
     public string? Phone { get; set; }
 
-    public int EmployeeId { get; set; }
+    public int? EmployeeId { get; set; }
 
     public string FullName { get; set; } = null!;
 

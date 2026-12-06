@@ -1,0 +1,26 @@
+@model PortalCaresViewModel
+@{
+    Layout = "_PortalLayout";
+    ViewData["Title"] = L["Portal_Nav_Care"];
+    ViewData["PageKey"] = "portal-care";
+}
+
+<header class="flex flex-wrap items-start justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Portal_Care_Title"]</h1>
+        <p class="text-sm text-muted mt-1">@L["Portal_Care_Subtitle"]</p>
+    </div>
+</header>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+else
+{
+    <section class="card overflow-hidden">
+        <partial name="_PortalCares" model="Model.Cares" />
+    </section>
+}

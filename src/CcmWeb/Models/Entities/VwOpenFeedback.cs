@@ -29,5 +29,9 @@ public partial class VwOpenFeedback
 
     public DateOnly? DueDate { get; set; }
 
+    public int? ServiceRequestId { get; set; }
+
+    public string? ServiceRequestTitle { get; set; }
+
     public int IsOverdue { get; set; }
 }

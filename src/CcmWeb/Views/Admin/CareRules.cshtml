@@ -1,0 +1,36 @@
+@model CareConfigViewModel
+@{
+    ViewData["Title"] = L["Nav_AdminCareRules"];
+    ViewData["PageKey"] = "administration";
+}
+<header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Nav_AdminCareRules"]</h1>
+        <p class="text-sm text-muted">@L["CareRule_Subtitle"]</p>
+    </div>
+    <form method="post" action="/admin/care-rules/run" data-confirm
+          data-confirm-title="@L["CareRule_RunTitle"]"
+          data-confirm-body="@L["CareRule_RunBody"]">
+        <button type="submit" class="btn">
+            <i class="fa-solid fa-play" aria-hidden="true"></i> @L["CareRule_Run"]
+        </button>
+    </form>
+</header>
+
+<partial name="_AdminTabs" model="@("carerules")" />
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card mb-4">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+
+<partial name="~/Views/Admin/_CareRuleTable.cshtml" model="Model" />
+
+<div class="grid gap-4 lg:grid-cols-2 mt-4">
+    <partial name="~/Views/Admin/_CarePolicyTable.cshtml" model="Model" />
+    <partial name="~/Views/Admin/_SlaPolicyTable.cshtml" model="Model" />
+</div>
+
+<partial name="~/Views/Admin/_CareRuleDialog.cshtml" model="Model" />

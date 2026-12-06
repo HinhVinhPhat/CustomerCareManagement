@@ -1,0 +1,42 @@
+@model PortalSurveysViewModel
+@{
+    Layout = "_PortalLayout";
+    ViewData["Title"] = L["Portal_Nav_Surveys"];
+    ViewData["PageKey"] = "portal-surveys";
+}
+
+<header class="flex flex-wrap items-start justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Portal_Survey_Title"]</h1>
+        <p class="text-sm text-muted mt-1">@L["Portal_Survey_Subtitle"]</p>
+    </div>
+</header>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+else
+{
+    <section class="card overflow-hidden mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-clipboard-question text-primary"></i> @L["Portal_Survey_Pending"]
+            </h2>
+            <span class="text-sm text-muted">@Model.Pending.Count</span>
+        </div>
+        <partial name="_PortalPendingSurveys" model="Model.Pending" />
+    </section>
+
+    <section class="card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+            <h2 class="font-semibold">
+                <i class="fa-solid fa-clock-rotate-left text-muted"></i> @L["Portal_Survey_Answered"]
+            </h2>
+            <span class="text-sm text-muted">@Model.Answers.Count</span>
+        </div>
+        <partial name="_PortalSurveyAnswers" model="Model.Answers" />
+    </section>
+}

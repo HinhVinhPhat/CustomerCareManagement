@@ -57,6 +57,15 @@ public sealed class DashboardCareGroups
 }
 
 /// <summary>
+/// Ba con số mới của tổng quan (m10): hợp đồng chờ khách xác nhận, chờ thanh toán và yêu cầu dịch vụ
+/// đang mở. Đếm trên view có sẵn, không sửa <c>sp_DashboardSummary</c>.
+/// </summary>
+public sealed record DashboardExtraCounts(
+    int PendingConfirmation,
+    int AwaitingPayment,
+    int OpenServiceRequests);
+
+/// <summary>
 /// Trang tổng quan (design.md 6.2). Mỗi khối có giá trị riêng và một khóa lỗi riêng: một truy vấn
 /// hỏng chỉ làm hỏng đúng khối đó, không kéo cả trang thành trang lỗi và không hiện số 0 giả.
 ///
@@ -65,6 +74,11 @@ public sealed class DashboardCareGroups
 /// </summary>
 public sealed class DashboardViewModel
 {
+    /// <summary>Ba ô đếm mới; <c>null</c> khi truy vấn hỏng và <see cref="ExtraErrorKey"/> có lý do.</summary>
+    public DashboardExtraCounts? Extra { get; init; }
+
+    public string? ExtraErrorKey { get; init; }
+
     public int Year { get; init; }
 
     public IReadOnlyList<int> Years { get; init; } = [];

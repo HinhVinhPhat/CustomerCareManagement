@@ -10,14 +10,6 @@ namespace CcmWeb.Models.EF;
 public partial class ApplicationDbContext
 {
     /// <summary>
-    /// The Vietnamese province/ward catalogue, added here instead of in the scaffolded context so a
-    /// later scaffold does not overwrite it. The application only reads these rows.
-    /// </summary>
-    public virtual DbSet<Province> Provinces => Set<Province>();
-
-    public virtual DbSet<Ward> Wards => Set<Ward>();
-
-    /// <summary>
     /// Connection of the project database exactly as it looks in SQL Server Management Studio:
     /// instance <c>localhost\SQLEXPRESS</c>, Windows Authentication, database <c>CustomerCareDB</c>
     /// (created by <c>database/01</c>-<c>04</c>). The running application reaches the same database
@@ -63,42 +55,60 @@ public partial class ApplicationDbContext
         modelBuilder.Entity<Employee>().ToTable(tb => tb.UseSqlOutputClause(false));
         modelBuilder.Entity<Account>().ToTable(tb => tb.UseSqlOutputClause(false));
 
-        // Address catalogue and the two optional columns on CUSTOMER. The relationship is
-        // configured here because the scaffolded Customer class knows nothing about them.
-        modelBuilder.Entity<Province>(entity =>
+        // M09 added a validation trigger on CARE (satisfaction score only for survey types).
+        modelBuilder.Entity<Care>().ToTable(tb => tb.UseSqlOutputClause(false));
+
+        // M12 added trg_Message_Validate on MESSAGE (closed conversation, foreign customer).
+        modelBuilder.Entity<Message>().ToTable(tb => tb.UseSqlOutputClause(false));
+
+        // M14 (file 07) added a validation trigger on CONTACT and the low-score trigger on
+        // CUSTOMER_SURVEY; both must be written without OUTPUT.
+        modelBuilder.Entity<Contact>().ToTable(tb => tb.UseSqlOutputClause(false));
+        modelBuilder.Entity<CustomerSurvey>().ToTable(tb => tb.UseSqlOutputClause(false));
+
+        // M15 (file 08). The scaffold has not been run for these three objects yet, so their mapping
+        // lives here. CONTRACT_FILE and CUSTOMER_HEALTH_SNAPSHOT have no trigger, so EF keeps OUTPUT
+        // on them; the trend is a view and is read only.
+        modelBuilder.Entity<ContractFile>(entity =>
         {
-            entity.HasKey(e => e.ProvinceCode);
-            entity.ToTable("PROVINCE");
-            entity.Property(e => e.ProvinceCode).ValueGeneratedNever();
-            entity.Property(e => e.ProvinceName).HasMaxLength(100);
-            entity.Property(e => e.DivisionType).HasMaxLength(50);
+            entity.ToTable("CONTRACT_FILE");
+            entity.HasKey(e => e.FileId).HasName("PK_ContractFile");
+
+            entity.Property(e => e.FileName).HasMaxLength(255);
+            entity.Property(e => e.ContentType).HasMaxLength(120);
+
+            entity.HasOne(d => d.Contract)
+                .WithMany()
+                .HasForeignKey(d => d.ContractId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_ContractFile_Contract");
+
+            entity.HasOne(d => d.UploadedByEmployee)
+                .WithMany()
+                .HasForeignKey(d => d.UploadedByEmployeeId)
+                .HasConstraintName("FK_ContractFile_Employee");
         });
 
-        modelBuilder.Entity<Ward>(entity =>
+        modelBuilder.Entity<CustomerHealthSnapshot>(entity =>
         {
-            entity.HasKey(e => e.WardCode);
-            entity.ToTable("WARD");
-            entity.Property(e => e.WardCode).ValueGeneratedNever();
-            entity.Property(e => e.WardName).HasMaxLength(100);
-            entity.Property(e => e.DivisionType).HasMaxLength(50);
-            entity.HasIndex(e => e.ProvinceCode);
-            entity.HasOne<Province>()
-                  .WithMany()
-                  .HasForeignKey(e => e.ProvinceCode)
-                  .OnDelete(DeleteBehavior.Restrict);
+            entity.ToTable("CUSTOMER_HEALTH_SNAPSHOT");
+            entity.HasKey(e => e.SnapshotId).HasName("PK_CustomerHealthSnapshot");
+
+            entity.HasIndex(e => new { e.CustomerId, e.SnapshotDate })
+                .IsUnique()
+                .HasDatabaseName("UQ_CustomerHealthSnapshot_Day");
+
+            entity.Property(e => e.HealthStatus).HasMaxLength(20);
+
+            entity.HasOne(d => d.Customer)
+                .WithMany()
+                .HasForeignKey(d => d.CustomerId)
+                .HasConstraintName("FK_CustomerHealthSnapshot_Customer");
         });
 
-        modelBuilder.Entity<Customer>(entity =>
+        modelBuilder.Entity<VwCustomerHealthTrend>(entity =>
         {
-            entity.HasOne<Province>()
-                  .WithMany()
-                  .HasForeignKey(e => e.ProvinceCode)
-                  .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasOne<Ward>()
-                  .WithMany()
-                  .HasForeignKey(e => e.WardCode)
-                  .OnDelete(DeleteBehavior.Restrict);
+            entity.HasNoKey().ToView("vw_CustomerHealthTrend");
         });
     }
 }

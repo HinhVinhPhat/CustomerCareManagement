@@ -13,7 +13,9 @@
     var tabs = new (string Key, string LabelKey, string Icon, int Count)[]
     {
         ("overview", "Customer_TabOverview", "fa-circle-info", 0),
+        ("contacts", "Customer_TabContacts", "fa-address-book", Model.ContactPeople.Count),
         ("contracts", "Customer_TabContracts", "fa-file-signature", Model.Contracts.Count),
+        ("invoices", "Customer_TabInvoices", "fa-file-invoice-dollar", Model.Invoices.Count),
         ("history", "Customer_TabHistory", "fa-clock-rotate-left", Model.History.Count),
         ("feedback", "Customer_TabFeedback", "fa-comment-dots", Model.Feedback.Count)
     };
@@ -79,8 +81,14 @@
 
 @switch (active)
 {
+    case "contacts":
+        <partial name="_TabContacts" model="Model" />
+        break;
     case "contracts":
         <partial name="_TabContracts" model="Model" />
+        break;
+    case "invoices":
+        <partial name="_TabInvoices" model="Model" />
         break;
     case "history":
         <partial name="_TabHistory" model="Model" />

@@ -1,0 +1,55 @@
+@model IReadOnlyList<CareBirthdayRow>
+@{
+    if (Model.Count == 0)
+    {
+        return;
+    }
+
+    var canCreate = User.IsInRole(WorkConstants.Roles.Manager) || User.IsInRole(WorkConstants.Roles.Support);
+    var returnUrl = Uri.EscapeDataString("/care?tab=schedule");
+}
+<section class="card overflow-hidden mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-line">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-cake-candles text-warning" aria-hidden="true"></i>
+            <h2 class="font-semibold">@L["Care_Birthday_Title"]</h2>
+            <span class="tab-count">@Model.Count</span>
+        </div>
+        <span class="text-sm text-muted">@L["Care_Birthday_Hint"]</span>
+    </div>
+
+    <ul class="divide-y divide-line">
+        @foreach (var row in Model)
+        {
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <div>
+                    <a href="/customers/@row.CustomerId" class="font-semibold hover:text-primary">@row.CustomerName</a>
+                    <div class="text-xs text-muted">
+                        @Utils.FormatDate(row.DateOfBirth) · @L["Care_Birthday_Age", row.TurningAge]
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    @if (!string.IsNullOrWhiteSpace(row.Phone))
+                    {
+                        <a href="tel:@row.Phone" class="text-sm hover:text-primary">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i> @row.Phone
+                        </a>
+                    }
+                    <span class="badge @(row.DaysUntil == 0 ? "b-warning" : "b-info")">
+                        <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+                        @(row.DaysUntil == 0
+                            ? L["Care_Birthday_Today"].Value
+                            : L["Care_Birthday_InDays", row.DaysUntil].Value)
+                    </span>
+                    @if (canCreate)
+                    {
+                        <a href="@($"/care/create?customerId={row.CustomerId}&returnUrl={returnUrl}")"
+                           class="btn !py-1 !px-2.5 !text-xs">
+                            <i class="fa-solid fa-check"></i> @L["Care_MarkCared"]
+                        </a>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+</section>

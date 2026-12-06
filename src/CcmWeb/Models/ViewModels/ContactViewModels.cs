@@ -13,6 +13,7 @@ public sealed record ContactRow(
     int EmployeeId,
     string EmployeeName,
     string Channel,
+    string Direction,
     string? Content,
     string? Result);
 
@@ -184,6 +185,10 @@ public sealed class ContactFormViewModel : IValidatableObject
     [Display(Name = "Contact_Channel")]
     public string? Channel { get; set; }
 
+    [Required(ErrorMessage = "Validation_ContactDirectionRequired")]
+    [Display(Name = "Contact_Direction")]
+    public string? Direction { get; set; } = WorkConstants.ContactDirection.Outbound;
+
     [StringLength(CareRules.MaxContentLength, ErrorMessage = "Validation_ContentTooLong")]
     [Display(Name = "Common_Content")]
     public string? Content { get; set; }
@@ -203,6 +208,12 @@ public sealed class ContactFormViewModel : IValidatableObject
         {
             yield return new ValidationResult(
                 "Validation_ContactChannelInvalid", [nameof(Channel)]);
+        }
+
+        if (Direction is not null && !WorkConstants.ContactDirection.All.Contains(Direction))
+        {
+            yield return new ValidationResult(
+                "Validation_ContactDirectionInvalid", [nameof(Direction)]);
         }
     }
 }

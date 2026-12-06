@@ -337,8 +337,9 @@
             }
         }
 
-        // Care form (M04): the satisfaction score belongs to a Survey. Hiding it is a convenience
-        // only; the service clears a score on any other type and the database repeats the rule.
+        // Care form (M04/M09): the satisfaction score belongs to a type whose catalogue row requires
+        // a survey. Hiding it is a convenience only; the service clears a score on any other type
+        // and the database repeats the rule.
         var careForm = document.querySelector('[data-care-form]');
         if (careForm) {
             var careType = careForm.querySelector('#CareType');
@@ -347,10 +348,11 @@
             var syncCareType = function () {
                 if (!careType || !scoreBlock) { return; }
 
-                var isSurvey = careType.value === 'Survey';
-                scoreBlock.classList.toggle('hidden', !isSurvey);
+                var option = careType.options[careType.selectedIndex];
+                var requiresSurvey = option && option.dataset.survey === 'true';
+                scoreBlock.classList.toggle('hidden', !requiresSurvey);
 
-                if (!isSurvey) {
+                if (!requiresSurvey) {
                     scoreBlock.querySelectorAll('input[type="radio"]').forEach(function (radio) {
                         radio.checked = false;
                     });

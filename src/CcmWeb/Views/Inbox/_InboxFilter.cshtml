@@ -1,0 +1,23 @@
+@model InboxViewModel
+<form method="get" action="/inbox" class="card p-4 mb-4 flex flex-wrap items-end gap-3">
+    <input type="hidden" name="tab" value="@Model.Tab" />
+
+    <div class="flex-1 min-w-[220px]">
+        <label class="block text-sm font-semibold mb-1" for="q">@L["Inbox_SearchLabel"]</label>
+        <input id="q" name="q" value="@Model.Q" class="input"
+               placeholder="@L["Inbox_SearchPlaceholder"]" autocomplete="off" />
+    </div>
+
+    <div class="flex items-center gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> @L["Common_Search"]
+        </button>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Q))
+        {
+            <a href="/inbox?tab=@Model.Tab" class="btn">
+                <i class="fa-solid fa-filter-circle-xmark"></i> @L["Common_ClearFilters"]
+            </a>
+        }
+    </div>
+</form>

@@ -1,0 +1,77 @@
+@model CareTypeListViewModel
+<section class="card overflow-hidden">
+    @if (Model.Rows.Count == 0)
+    {
+        <div class="p-8 text-center">
+            <i class="fa-solid fa-heart-pulse text-2xl text-muted" aria-hidden="true"></i>
+            <p class="mt-2 font-semibold">@L["CareType_NoTypes"]</p>
+            <p class="text-sm text-muted mt-1">@L["CareType_NoTypesHint"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["CareType_Order"]</th>
+                        <th>@L["CareType_Name"]</th>
+                        <th>@L["CareType_SurveyShort"]</th>
+                        <th class="text-right">@L["CareType_Usage"]</th>
+                        <th>@L["Payment_State"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        var label = L.Label("CareType", row.TypeName);
+                        <tr>
+                            <td data-label="@L["CareType_Order"]" class="num">@row.SortOrder</td>
+                            <td data-label="@L["CareType_Name"]">
+                                <span class="font-semibold">@(label.ResourceNotFound ? row.TypeName : label.Value)</span>
+                                <span class="text-sm text-muted block">@row.TypeName</span>
+                            </td>
+                            <td data-label="@L["CareType_SurveyShort"]">
+                                @if (row.RequiresSurvey)
+                                {
+                                    <span class="badge b-info">@L["Common_Yes"]</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@L["Common_No"]</span>
+                                }
+                            </td>
+                            <td data-label="@L["CareType_Usage"]" class="num">@row.UsageCount</td>
+                            <td data-label="@L["Payment_State"]">
+                                <span class="badge @(row.IsActive ? "b-success" : "b-danger")">
+                                    @(row.IsActive ? L["Payment_Active"].Value : L["Payment_Inactive"].Value)
+                                </span>
+                            </td>
+                            <td>
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <button type="button" class="btn" data-open-caretype data-mode="edit"
+                                            data-id="@row.CareTypeId"
+                                            data-name="@row.TypeName"
+                                            data-survey="@row.RequiresSurvey.ToString().ToLowerInvariant()"
+                                            data-order="@row.SortOrder">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i> @L["Common_Edit"]
+                                    </button>
+                                    <form method="post" asp-controller="AdminCareTypes" asp-action="Toggle" asp-route-id="@row.CareTypeId"
+                                          data-confirm
+                                          data-confirm-title="@(row.IsActive ? L["CareType_LockTitle"].Value : L["CareType_UnlockTitle"].Value)"
+                                          data-confirm-body="@(row.IsActive ? L["CareType_LockBody"].Value : L["CareType_UnlockBody"].Value)">
+                                        <input type="hidden" name="active" value="@((!row.IsActive).ToString().ToLowerInvariant())" />
+                                        <button type="submit" class="btn @(row.IsActive ? "btn-danger" : null)">
+                                            @(row.IsActive ? L["CareType_Lock"].Value : L["CareType_Unlock"].Value)
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

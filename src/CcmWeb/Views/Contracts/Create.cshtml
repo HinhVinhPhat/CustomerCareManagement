@@ -13,10 +13,11 @@
 <form method="post" asp-controller="Contracts" asp-action="Create"
       class="space-y-5" data-contract-form>
     <section class="card p-5">
-        <h2 class="font-semibold mb-4">@L["Contract_GeneralInfo"]</h2>
+        <h2 class="font-semibold mb-1">@L["Contract_GeneralInfo"]</h2>
+        <p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
         <div class="grid gap-4 md:grid-cols-2">
             <div>
-                <label asp-for="CustomerId" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="CustomerId" class="block text-sm font-semibold mb-1 req"></label>
                 <select asp-for="CustomerId" class="input">
                     <option value="">@L["Contract_CustomerUnset"]</option>
                     @foreach (var c in Model.Customers)
@@ -28,7 +29,7 @@
             </div>
 
             <div>
-                <label asp-for="EmployeeId" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="EmployeeId" class="block text-sm font-semibold mb-1 req"></label>
                 <select asp-for="EmployeeId" class="input">
                     <option value="">@L["Contract_StaffUnset"]</option>
                     @foreach (var s in Model.Staff)
@@ -46,7 +47,7 @@
             </div>
 
             <div>
-                <label asp-for="EndDate" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="EndDate" class="block text-sm font-semibold mb-1 req"></label>
                 <input asp-for="EndDate" type="date" class="input" />
                 <span asp-validation-for="EndDate" class="block text-sm text-danger-ink min-h-5"></span>
             </div>
@@ -54,8 +55,7 @@
             <div>
                 <label asp-for="Status" class="block text-sm font-semibold mb-1"></label>
                 <select asp-for="Status" class="input">
-                    <option value="@WorkConstants.ContractStatus.Active">@L.Label("Contract_Status", WorkConstants.ContractStatus.Active)</option>
-                    <option value="@WorkConstants.ContractStatus.Pending">@L.Label("Contract_Status", WorkConstants.ContractStatus.Pending)</option>
+                    <option value="@WorkConstants.ContractStatus.Draft">@L.Label("Contract_Status", WorkConstants.ContractStatus.Draft)</option>
                 </select>
             </div>
 
@@ -68,12 +68,13 @@
     </section>
 
     <section class="card p-5">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between mb-1">
             <h2 class="font-semibold">@L["Contract_Lines"]</h2>
             <button type="button" class="btn" data-add-line>
                 <i class="fa-solid fa-plus"></i> @L["Contract_AddLine"]
             </button>
         </div>
+        <p class="text-xs text-muted mb-4">@L["Contract_LinesRequiredHint"]</p>
 
         <div class="overflow-x-auto">
             <table class="tbl" id="linesTable">

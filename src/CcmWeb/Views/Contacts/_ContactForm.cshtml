@@ -2,9 +2,10 @@
 <form method="post" action="/contacts" class="mt-4 space-y-4">
     @Html.AntiForgeryToken()
     <input type="hidden" asp-for="ReturnUrl" />
+    <p class="text-xs text-muted">@L["Common_RequiredHint"]</p>
 
     <div>
-        <label asp-for="CustomerId" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="CustomerId" class="block text-sm font-semibold mb-1 req"></label>
         <select asp-for="CustomerId" class="input">
             <option value="">@L["Contact_ChooseCustomer"]</option>
             @foreach (var customer in Model.Customers)
@@ -16,7 +17,7 @@
     </div>
 
     <div>
-        <label asp-for="Channel" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Channel" class="block text-sm font-semibold mb-1 req"></label>
         <select asp-for="Channel" class="input">
             <option value="">@L["Contact_ChooseChannel"]</option>
             @foreach (var channel in WorkConstants.ContactChannels.All)
@@ -25,6 +26,17 @@
             }
         </select>
         <span asp-validation-for="Channel" class="block text-sm text-danger-ink min-h-5"></span>
+    </div>
+
+    <div>
+        <label asp-for="Direction" class="block text-sm font-semibold mb-1 req"></label>
+        <select asp-for="Direction" class="input">
+            @foreach (var direction in WorkConstants.ContactDirection.All)
+            {
+                <option value="@direction">@L.Label("Contact_Direction", direction)</option>
+            }
+        </select>
+        <span asp-validation-for="Direction" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
 
     <div>

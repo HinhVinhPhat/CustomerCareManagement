@@ -1,0 +1,81 @@
+@model ServiceRequestListViewModel
+@{
+    var filter = Model.Filter;
+}
+<form method="get" action="/service-requests" class="card p-4 mb-4 grid gap-3 md:grid-cols-12 items-end">
+    <div class="md:col-span-3">
+        <label class="block text-sm font-semibold mb-1" for="q">@L["ServiceRequest_SearchLabel"]</label>
+        <input id="q" name="q" value="@filter.Q" class="input"
+               placeholder="@L["ServiceRequest_SearchPlaceholder"]" autocomplete="off" />
+    </div>
+
+    <div class="md:col-span-2">
+        <label class="block text-sm font-semibold mb-1" for="status">@L["ServiceRequest_Status"]</label>
+        <select id="status" name="status" class="input">
+            <option value="">@L["ServiceRequest_AllStatuses"]</option>
+            @foreach (var status in WorkConstants.ServiceRequestStatus.All)
+            {
+                <option value="@status" selected="@(status == filter.Status)">@L.Label("ServiceRequest_Status", status)</option>
+            }
+        </select>
+    </div>
+
+    <div class="md:col-span-2">
+        <label class="block text-sm font-semibold mb-1" for="priority">@L["ServiceRequest_Priority"]</label>
+        <select id="priority" name="priority" class="input">
+            <option value="">@L["ServiceRequest_AllPriorities"]</option>
+            @foreach (var priority in WorkConstants.FeedbackPriorities.All)
+            {
+                <option value="@priority" selected="@(priority == filter.Priority)">@L.Label("Priority", priority.ToString())</option>
+            }
+        </select>
+    </div>
+
+    <div class="md:col-span-2">
+        <label class="block text-sm font-semibold mb-1" for="typeId">@L["ServiceRequest_Type"]</label>
+        <select id="typeId" name="typeId" class="input">
+            <option value="">@L["ServiceRequest_AllTypes"]</option>
+            @foreach (var type in Model.ServiceTypes)
+            {
+                <option value="@type.ServiceTypeId" selected="@(type.ServiceTypeId == filter.ServiceTypeId)">@type.TypeName</option>
+            }
+        </select>
+    </div>
+
+    <div class="md:col-span-2">
+        <label class="block text-sm font-semibold mb-1" for="employeeId">@L["ServiceRequest_AssignedTo"]</label>
+        <select id="employeeId" name="employeeId" class="input">
+            <option value="">@L["ServiceRequest_AllAssignees"]</option>
+            @foreach (var employee in Model.Staff)
+            {
+                <option value="@employee.EmployeeId" selected="@(employee.EmployeeId == filter.EmployeeId)">@employee.FullName</option>
+            }
+        </select>
+    </div>
+
+    @if (filter.Sort != ServiceRequestFilter.SortByPriority)
+    {
+        <input type="hidden" name="sort" value="@filter.Sort" />
+    }
+    @if (filter.Desc)
+    {
+        <input type="hidden" name="desc" value="true" />
+    }
+    @if (filter.PageSize != WorkConstants.Settings.DefaultPageSize)
+    {
+        <input type="hidden" name="pageSize" value="@filter.PageSize" />
+    }
+
+    <div class="md:col-span-12 flex items-center gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> @L["Common_Search"]
+        </button>
+
+        @if (filter.HasFilters)
+        {
+            <a href="/service-requests" class="btn">
+                <i class="fa-solid fa-filter-circle-xmark"></i> @L["Common_ClearFilters"]
+            </a>
+        }
+    </div>
+</form>

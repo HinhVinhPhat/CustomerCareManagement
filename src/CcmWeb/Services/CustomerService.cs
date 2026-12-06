@@ -105,6 +105,13 @@ public sealed class CustomerService(
             .ThenByDescending(v => v.ContractId)
             .ToListAsync(ct);
 
+        var invoices = await db.VwInvoiceInfos
+            .AsNoTracking()
+            .Where(v => v.CustomerId == customerId)
+            .OrderByDescending(v => v.IssuedDate)
+            .ThenByDescending(v => v.InvoiceId)
+            .ToListAsync(ct);
+
         var history = await db.VwInteractionHistories
             .AsNoTracking()
             .Where(v => v.CustomerId == customerId)
@@ -132,18 +139,31 @@ public sealed class CustomerService(
             .AsNoTracking()
             .CountAsync(v => v.CustomerId == customerId, ct);
 
-        var satisfaction = await db.Cares
-            .AsNoTracking()
-            .Where(c => c.CustomerId == customerId && c.SatisfactionScore != null)
-            .Select(c => (double?)c.SatisfactionScore)
-            .AverageAsync(ct);
-
-        // The next appointment of the latest care record, exactly as vw_CareSchedule defines it.
-        var schedule = await db.VwCareSchedules
+        // Average of every answer (care score or survey), so a survey typed by staff counts too.
+        var satisfaction = await db.VwSatisfactionScores
             .AsNoTracking()
             .Where(v => v.CustomerId == customerId)
-            .OrderBy(v => v.NextAppointmentDate)
+            .Select(v => (double?)v.Csat)
+            .AverageAsync(ct);
+
+        // The next plan of this customer: the earliest Planned care task, even beyond seven days.
+        // "Overdue/Today/Upcoming" stay the same codes the view already maps; anything later is "Later".
+        var planned = await db.Cares
+            .AsNoTracking()
+            .Where(c => c.CustomerId == customerId
+                     && c.Status == WorkConstants.CareStatus.Planned
+                     && c.ScheduledDate != null)
+            .OrderBy(c => c.ScheduledDate)
+            .Select(c => new { c.ScheduledDate })
             .FirstOrDefaultAsync(ct);
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var plannedDate = planned?.ScheduledDate;
+        var plannedStatus = plannedDate is null ? null
+            : plannedDate < today ? WorkConstants.ScheduleStatus.Overdue
+            : plannedDate == today ? WorkConstants.ScheduleStatus.Today
+            : plannedDate <= today.AddDays(7) ? WorkConstants.ScheduleStatus.Upcoming
+            : WorkConstants.ScheduleStatus.Later;
 
         var customer = found.Customer;
 
@@ -188,12 +208,16 @@ public sealed class CustomerService(
                 TotalValue = fact?.TotalValue ?? 0m,
                 AverageSatisfaction = satisfaction,
                 OpenFeedbackCount = openFeedback,
-                NextAppointmentDate = schedule?.NextAppointmentDate,
-                NextAppointmentStatus = schedule?.ScheduleStatus
+                NextAppointmentDate = plannedDate,
+                NextAppointmentStatus = plannedStatus
             },
             Contracts = contracts
                 .Select(c => new CustomerContractRow(
                     c.ContractId, c.SignDate, c.EndDate, c.DaysRemaining, c.TotalValue, c.Status, c.Note, c.FullName))
+                .ToList(),
+            Invoices = invoices
+                .Select(i => new CustomerInvoiceRow(
+                    i.InvoiceId, i.InvoiceNo, i.ContractId, i.IssuedDate, i.DueDate, i.TotalAmount, i.Status, i.PaymentStatus))
                 .ToList(),
             History = history
                 .Select(h => new CustomerHistoryRow(

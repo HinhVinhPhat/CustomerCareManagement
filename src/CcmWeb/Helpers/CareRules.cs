@@ -16,15 +16,15 @@ public static class CareRules
     public static bool IsSurvey(string? careType) => careType == WorkConstants.CareTypes.Survey;
 
     /// <summary>
-    /// A satisfaction score belongs to a Survey only. Any other type sends NULL instead of letting
-    /// <c>CHK_Care_SatisfactionScore</c> reject the row.
+    /// A satisfaction score belongs to a type whose catalogue row requires a survey. Any other type
+    /// sends NULL instead of letting <c>trg_Care_SatisfactionScore</c> reject the row (50025).
     /// </summary>
-    public static byte? NormaliseScore(string? careType, byte? score) =>
-        IsSurvey(careType) ? score : null;
+    public static byte? NormaliseScore(bool requiresSurvey, byte? score) =>
+        requiresSurvey ? score : null;
 
-    /// <summary>Null is allowed; otherwise it must be 1-5 and the type must be Survey.</summary>
-    public static bool ScoreIsValid(string? careType, byte? score) =>
-        score is null || (IsSurvey(careType) && score is >= 1 and <= 5);
+    /// <summary>Null is allowed; otherwise it must be 1-5 and the type must require a survey.</summary>
+    public static bool ScoreIsValid(bool requiresSurvey, byte? score) =>
+        score is null || (requiresSurvey && score is >= 1 and <= 5);
 
     /// <summary>The next appointment may be empty, but never before the care date.</summary>
     public static bool AppointmentIsValid(DateOnly careDate, DateOnly? nextAppointmentDate) =>

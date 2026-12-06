@@ -1,0 +1,58 @@
+@model CareTypeListViewModel
+@* One dialog for both create and edit: the JS swaps the action and fills the fields from data-*. *@
+<dialog id="careTypeDialog" class="confirm-dialog card p-5">
+    <h2 class="font-semibold" id="careTypeDialogTitle">@L["CareType_Add"]</h2>
+    <form method="post" id="careTypeForm" action="/admin/care-types/create" class="mt-4 space-y-3">
+        <div>
+            <label class="block text-sm font-semibold mb-1 req" for="careTypeName">@L["CareType_Name"]</label>
+            <input id="careTypeName" name="TypeName" class="input" maxlength="80" required />
+            <p class="text-xs text-muted mt-1">@L["CareType_NameHint"]</p>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="careTypeOrder">@L["CareType_SortOrder"]</label>
+            <input id="careTypeOrder" name="SortOrder" type="number" min="0" max="999" class="input" value="0" />
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="RequiresSurvey" value="true" id="careTypeSurvey" />
+            @L["CareType_RequiresSurveyHint"]
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn" data-close-caretype>@L["Common_Cancel"]</button>
+            <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    (function () {
+        var dialog = document.getElementById('careTypeDialog');
+        var form = document.getElementById('careTypeForm');
+        var title = document.getElementById('careTypeDialogTitle');
+        var name = document.getElementById('careTypeName');
+        var order = document.getElementById('careTypeOrder');
+        var survey = document.getElementById('careTypeSurvey');
+        var titleCreate = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["CareType_Add"].Value));
+        var titleEdit = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["CareType_Edit"].Value));
+
+        document.querySelectorAll('[data-open-caretype]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var edit = btn.getAttribute('data-mode') === 'edit';
+                if (edit) {
+                    form.action = '/admin/care-types/' + btn.getAttribute('data-id') + '/update';
+                    title.textContent = titleEdit;
+                    name.value = btn.getAttribute('data-name');
+                    order.value = btn.getAttribute('data-order');
+                    survey.checked = btn.getAttribute('data-survey') === 'true';
+                } else {
+                    form.action = '/admin/care-types/create';
+                    title.textContent = titleCreate;
+                    form.reset();
+                }
+                dialog.showModal();
+            });
+        });
+
+        var close = document.querySelector('[data-close-caretype]');
+        if (close) close.addEventListener('click', function () { dialog.close(); });
+    })();
+</script>

@@ -1,0 +1,22 @@
+@model ServiceRequestDetailViewModel
+<section class="card p-5">
+    <h2 class="font-semibold">@L["ServiceRequest_AssignTitle"]</h2>
+    <p class="text-sm text-muted mt-1">@L["ServiceRequest_AssignHint"]</p>
+
+    <form method="post" action="/service-requests/@Model.RequestId/assign" class="mt-4">
+        @Html.AntiForgeryToken()
+        <label class="block text-sm font-semibold mb-1" for="assignEmployee">@L["ServiceRequest_AssignedTo"]</label>
+        <select id="assignEmployee" name="employeeId" class="input" required>
+            <option value="">@L["ServiceRequest_ChooseAssignee"]</option>
+            @foreach (var employee in Model.Staff)
+            {
+                <option value="@employee.EmployeeId" selected="@(employee.EmployeeId == Model.AssignedEmployeeId)">@employee.FullName</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-primary mt-4">
+            <i class="fa-solid fa-user-check"></i>
+            @(Model.HasAssignee ? L["ServiceRequest_Reassign"] : L["ServiceRequest_Assign"])
+        </button>
+    </form>
+</section>

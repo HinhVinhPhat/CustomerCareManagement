@@ -1,0 +1,67 @@
+@model ContractDetailViewModel
+@{
+    var header = Model.Header;
+}
+<section class="card p-5 mb-4">
+    <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+        <div>
+            <dt class="text-muted">@L["Contract_SignDate"]</dt>
+            <dd>@Utils.FormatDate(header.SignDate)</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["Contract_EndDate"]</dt>
+            <dd>
+                @Utils.FormatDate(header.EndDate)
+                @if (header.DaysRemaining is { } days && days >= 0)
+                {
+                    <span class="@(days < ContractRules.ExpiringSoonDays ? "text-danger-ink" : "text-muted")">
+                        (@L["Contract_DaysRemaining", days])
+                    </span>
+                }
+            </dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["Contract_Status"]</dt>
+            <dd><partial name="_Badge" model="BadgeModel.ContractStatus(header.Status)" /></dd>
+        </div>
+        @if (header.SentDate is { } sentDate)
+        {
+            <div>
+                <dt class="text-muted">@L["Contract_SentDate"]</dt>
+                <dd>@Utils.FormatDate(sentDate)</dd>
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(header.Note))
+        {
+            <div class="sm:col-span-2 lg:col-span-3">
+                <dt class="text-muted">@L["Contract_Note"]</dt>
+                <dd>@header.Note</dd>
+            </div>
+        }
+    </dl>
+
+    @if (header.Status == WorkConstants.ContractStatus.Rejected && !string.IsNullOrWhiteSpace(header.RejectReason))
+    {
+        <div class="mt-4 rounded-lg border border-danger-ink/30 bg-danger-soft px-4 py-3 text-sm">
+            <span class="font-semibold text-danger-ink">@L["Contract_RejectReason"]:</span>
+            @header.RejectReason
+        </div>
+    }
+
+    <div class="mt-4 rounded-lg border border-line bg-psoft px-4 py-3">
+        <dl class="grid gap-1 text-sm">
+            <div class="flex items-center justify-between gap-2">
+                <dt class="text-muted">@L["Contract_SubTotal"]</dt>
+                <dd class="num">@Utils.FormatMoney(header.SubTotal)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+                <dt class="text-muted">@L["Contract_TaxAmount"]</dt>
+                <dd class="num">@Utils.FormatMoney(header.TaxAmount)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t border-line pt-1">
+                <dt class="font-semibold">@L["Contract_TotalValue"]</dt>
+                <dd class="num text-lg font-semibold text-primary">@Utils.FormatMoney(header.TotalValue)</dd>
+            </div>
+        </dl>
+    </div>
+</section>

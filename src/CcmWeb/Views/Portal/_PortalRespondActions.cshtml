@@ -1,0 +1,28 @@
+@model ContractDetailViewModel
+<section class="card p-5 mb-4 border-primary/40">
+    <h2 class="font-semibold mb-1">
+        <i class="fa-solid fa-file-signature text-primary" aria-hidden="true"></i> @L["Portal_DecisionTitle"]
+    </h2>
+    <p class="text-sm text-muted mb-4">@L["Portal_DecisionBody"]</p>
+
+    <div class="flex flex-wrap items-center gap-2">
+        <form method="post" asp-controller="Portal" asp-action="Respond" asp-route-id="@Model.Header.ContractId">
+            <input type="hidden" name="accept" value="true" />
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check"></i> @L["Portal_Accept"]
+            </button>
+        </form>
+
+        <form method="post" asp-controller="Portal" asp-action="Respond" asp-route-id="@Model.Header.ContractId"
+              data-confirm
+              data-confirm-title="@L["Portal_RejectTitle"].Value"
+              data-confirm-body="@L["Portal_RejectBody"].Value"
+              data-confirm-reason>
+            <input type="hidden" name="accept" value="false" />
+            <input type="hidden" name="reason" data-confirm-value />
+            <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-xmark"></i> @L["Portal_Reject"]
+            </button>
+        </form>
+    </div>
+</section>

@@ -1,4 +1,4 @@
-namespace CcmWeb.Helpers;
+﻿namespace CcmWeb.Helpers;
 
 /// <summary>
 /// The colour a badge carries for a coded database value (design.md 2.2). The text always comes from
@@ -19,10 +19,29 @@ public static class Badges
     /// <summary>Contract status, from <c>CHK_Contract_Status</c>.</summary>
     public static string ForContractStatus(string? status) => status switch
     {
-        "Active" => "b-success",
-        "Pending" => "b-warning",
-        "Expired" => "b-neutral",
-        "Cancelled" => "b-danger",
+        WorkConstants.ContractStatus.Active => "b-success",
+        WorkConstants.ContractStatus.Sent => "b-info",
+        WorkConstants.ContractStatus.AwaitingPayment => "b-warning",
+        WorkConstants.ContractStatus.PaymentSubmitted => "b-warning",
+        WorkConstants.ContractStatus.Rejected => "b-danger",
+        WorkConstants.ContractStatus.Cancelled => "b-danger",
+        _ => "b-neutral"
+    };
+
+    /// <summary>Invoice status, from <c>CHK_Invoice_Status</c>.</summary>
+    public static string ForInvoiceStatus(string? status) => status switch
+    {
+        WorkConstants.InvoiceStatus.Paid => "b-success",
+        WorkConstants.InvoiceStatus.Issued => "b-info",
+        _ => "b-neutral"
+    };
+
+    /// <summary>Payment status, from <c>CHK_Payment_Status</c>.</summary>
+    public static string ForPaymentStatus(string? status) => status switch
+    {
+        WorkConstants.PaymentStatus.Confirmed => "b-success",
+        WorkConstants.PaymentStatus.Submitted => "b-warning",
+        WorkConstants.PaymentStatus.Rejected => "b-danger",
         _ => "b-neutral"
     };
 
@@ -41,6 +60,16 @@ public static class Badges
         "InProgress" => "b-warning",
         "Resolved" => "b-success",
         "Closed" => "b-neutral",
+        _ => "b-neutral"
+    };
+
+    /// <summary>Service request status, from <c>CHK_ServiceRequest_Status</c>.</summary>
+    public static string ForServiceRequestStatus(string? status) => status switch
+    {
+        WorkConstants.ServiceRequestStatus.New => "b-info",
+        WorkConstants.ServiceRequestStatus.InProgress => "b-warning",
+        WorkConstants.ServiceRequestStatus.Completed => "b-success",
+        WorkConstants.ServiceRequestStatus.Cancelled => "b-neutral",
         _ => "b-neutral"
     };
 
@@ -67,6 +96,33 @@ public static class Badges
         "Assign" => "b-warning",
         "StatusChange" => "b-warning",
         "Delete" => "b-danger",
+        _ => "b-neutral"
+    };
+
+    /// <summary>Care task status: Planned, Done, Cancelled.</summary>
+    public static string ForCareStatus(string? status) => status switch
+    {
+        WorkConstants.CareStatus.Planned => "b-info",
+        WorkConstants.CareStatus.Done => "b-success",
+        WorkConstants.CareStatus.Cancelled => "b-danger",
+        _ => "b-neutral"
+    };
+
+    /// <summary>Customer health band from vw_CustomerHealth.</summary>
+    public static string ForHealth(string? status) => status switch
+    {
+        WorkConstants.CustomerHealth.Good => "b-success",
+        WorkConstants.CustomerHealth.Watch => "b-warning",
+        WorkConstants.CustomerHealth.AtRisk => "b-danger",
+        _ => "b-neutral"
+    };
+
+    /// <summary>Contact person role.</summary>
+    public static string ForContactRole(string? role) => role switch
+    {
+        "Decision" => "b-info",
+        "Technical" => "b-success",
+        "Accounting" => "b-warning",
         _ => "b-neutral"
     };
 }

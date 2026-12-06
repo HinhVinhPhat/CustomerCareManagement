@@ -1,0 +1,28 @@
+@model IReadOnlyList<PendingSurveyRow>
+@if (Model.Count == 0)
+{
+    <p class="p-6 text-center text-sm text-muted">@L["Portal_Survey_NoPending"]</p>
+}
+else
+{
+    <ul class="divide-y divide-line">
+        @foreach (var row in Model)
+        {
+            <li class="flex flex-wrap items-center justify-between gap-3 p-4">
+                <div class="min-w-0">
+                    <p class="font-semibold">@L.LabelOrCode("CareType", row.CareType)</p>
+                    <p class="text-xs text-muted">
+                        @L["Portal_Survey_VisitOn", Utils.FormatDate(row.EventDate)]
+                        @if (!string.IsNullOrWhiteSpace(row.EmployeeName))
+                        {
+                            <span>· @L["Portal_Survey_By", row.EmployeeName]</span>
+                        }
+                    </p>
+                </div>
+                <a href="/portal/surveys/@row.CareId" class="btn btn-primary !py-1.5 !text-xs">
+                    <i class="fa-solid fa-pen-to-square"></i> @L["Portal_Survey_Answer"]
+                </a>
+            </li>
+        }
+    </ul>
+}

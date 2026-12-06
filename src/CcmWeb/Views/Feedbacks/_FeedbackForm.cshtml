@@ -3,11 +3,12 @@
     @Html.AntiForgeryToken()
 
     <section class="card p-5">
-        <h2 class="font-semibold mb-4">@L["Feedback_GeneralInfo"]</h2>
+        <h2 class="font-semibold mb-1">@L["Feedback_GeneralInfo"]</h2>
+        <p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
 
         <div class="grid gap-4 md:grid-cols-2">
             <div>
-                <label asp-for="CustomerId" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="CustomerId" class="block text-sm font-semibold mb-1 req"></label>
                 <select asp-for="CustomerId" class="input">
                     <option value="">@L["Feedback_ChooseCustomer"]</option>
                     @foreach (var customer in Model.Customers)
@@ -19,7 +20,7 @@
             </div>
 
             <div>
-                <label asp-for="FeedbackType" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="FeedbackType" class="block text-sm font-semibold mb-1 req"></label>
                 <select asp-for="FeedbackType" class="input">
                     <option value="">@L["Feedback_ChooseType"]</option>
                     @foreach (var type in WorkConstants.FeedbackTypes.All)

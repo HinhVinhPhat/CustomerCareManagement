@@ -1,0 +1,41 @@
+@model InboxViewModel
+@{
+    ViewData["Title"] = L["Nav_Inbox"];
+    ViewData["PageKey"] = "inbox";
+}
+<header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Nav_Inbox"]</h1>
+        <p class="text-sm text-muted mt-1">@L["Inbox_Subtitle"]</p>
+    </div>
+
+    <button type="button" class="btn btn-primary" data-open-start>
+        <i class="fa-solid fa-plus"></i> @L["Inbox_Start"]
+    </button>
+</header>
+
+<partial name="_InboxTabs" model="Model" />
+<partial name="_InboxFilter" model="Model" />
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+else if (Model.Conversations.Count == 0)
+{
+    <partial name="_InboxEmpty" model="Model" />
+}
+else
+{
+    <section class="card overflow-hidden">
+        <partial name="_InboxTable" model="Model" />
+    </section>
+}
+
+<partial name="_StartChatDialog" />
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

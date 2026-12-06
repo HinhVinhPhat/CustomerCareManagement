@@ -1,0 +1,77 @@
+@model ConversationViewModel
+<aside class="lg:col-span-4 space-y-4">
+    <section class="card p-4">
+        <h2 class="font-semibold mb-3">@L["Chat_CustomerInfo"]</h2>
+        <dl class="chat-facts">
+            <dt>@L["Chat_Owner"]</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.OwnerName) ? L["Chat_NoOwner"].Value : Model.OwnerName)</dd>
+
+            <dt>@L["Chat_Assigned"]</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.AssignedName) ? L["Chat_Unassigned"].Value : Model.AssignedName)</dd>
+
+            <dt>@L["Chat_Opened"]</dt>
+            <dd>@Utils.FormatDateTime(Model.OpenedTime)</dd>
+
+            <dt>@L["Chat_FirstResponse"]</dt>
+            <dd>@(Model.FirstResponseTime is { } first ? Utils.FormatDateTime(first) : L["Chat_NoFirstResponse"].Value)</dd>
+
+            <dt>@L["Chat_Sla"]</dt>
+            <dd>
+                @if (Model.IsSlaBreached)
+                {
+                    <span class="badge b-danger">@L["Chat_Escalation2"]</span>
+                }
+                else if (Model.WaitingMinutes > 0)
+                {
+                    <span class="badge b-warning">@L["Chat_WaitMinutes", Model.WaitingMinutes]</span>
+                }
+                else
+                {
+                    <span class="badge b-success">@L["Chat_WithinSla"]</span>
+                }
+            </dd>
+        </dl>
+    </section>
+
+    @if (Model.CanAssign)
+    {
+        <section class="card p-4">
+            <h2 class="font-semibold mb-2">@L["Chat_AssignTitle"]</h2>
+            <p class="text-sm text-muted mb-3">@L["Chat_AssignHint"]</p>
+
+            <form method="post" action="/inbox/@Model.ConversationId/assign" class="space-y-3">
+                @Html.AntiForgeryToken()
+                <label class="sr-only" for="assignEmployee">@L["Chat_AssignTo"]</label>
+                <select id="assignEmployee" name="employeeId" class="input" required>
+                    <option value="">@L["Chat_AssignTo"]</option>
+                    @foreach (var employee in Model.Assignees)
+                    {
+                        <option value="@employee.EmployeeId"
+                                selected="@(employee.EmployeeId == Model.AssignedEmployeeId)">
+                            @employee.FullName
+                        </option>
+                    }
+                </select>
+                <button type="submit" class="btn w-full">
+                    <i class="fa-solid fa-user-check"></i> @L["Chat_Assign"]
+                </button>
+            </form>
+        </section>
+    }
+
+    @if (Model.CanClose)
+    {
+        <section class="card p-4">
+            <h2 class="font-semibold mb-2">@L["Chat_CloseTitle"]</h2>
+            <p class="text-sm text-muted mb-3">@L["Chat_CloseHint"]</p>
+
+            <form method="post" action="/inbox/@Model.ConversationId/close"
+                  data-confirm data-confirm-title="@L["Chat_CloseTitle"]" data-confirm-body="@L["Chat_CloseConfirm"]">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger w-full">
+                    <i class="fa-solid fa-check"></i> @L["Chat_Close"]
+                </button>
+            </form>
+        </section>
+    }
+</aside>

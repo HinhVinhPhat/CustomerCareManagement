@@ -1,0 +1,35 @@
+@model ConversationViewModel
+@{
+    ViewData["Title"] = L["Chat_Title"];
+    ViewData["PageKey"] = "inbox";
+}
+<div data-chat
+     data-poll-url="/inbox/@Model.ConversationId/messages"
+     data-last-id="@Model.LastMessageId"
+     data-interval="12000"
+     data-new-message="@L["Chat_NewMessage"]">
+
+    <partial name="_ConversationHeader" model="Model" />
+
+    @if (Model.ErrorKey is not null)
+    {
+        <section class="card">
+            <partial name="_BlockError" model="Model.ErrorKey" />
+        </section>
+    }
+    else
+    {
+        <div class="grid gap-4 lg:grid-cols-12 items-start">
+            <section class="card overflow-hidden lg:col-span-8">
+                <partial name="_MessageList" model="Model" />
+                <partial name="_ReplyForm" model="Model" />
+            </section>
+
+            <partial name="_ConversationActions" model="Model" />
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

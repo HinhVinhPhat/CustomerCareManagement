@@ -1,0 +1,55 @@
+@model ContractDetailViewModel
+@if (Model.Events.Count > 0)
+{
+    <section class="card p-5">
+        <h2 class="font-semibold mb-3">@L["Contract_EventTimeline"]</h2>
+        <ol class="timeline">
+            @foreach (var entry in Model.Events)
+            {
+                <li class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold">@L.Label("Contract_Event", entry.EventType)</span>
+                        <span class="text-sm text-muted">@Utils.FormatDateTime(entry.EventTime)</span>
+                        <span class="text-sm text-muted">
+                            <i class="fa-solid fa-user text-xs" aria-hidden="true"></i>
+                            @(entry.ActorName ?? L.Label("Contract_Actor", entry.ActorType))
+                        </span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(entry.Detail))
+                    {
+                        <p class="text-sm text-muted mt-1">@entry.Detail</p>
+                    }
+                </li>
+            }
+        </ol>
+    </section>
+}
+else if (Model.Audit.Count > 0)
+{
+    <section class="card p-5">
+        <h2 class="font-semibold mb-3">@L["Contract_ChangeHistory"]</h2>
+        <ol class="timeline">
+            @foreach (var entry in Model.Audit)
+            {
+                <li class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold">@L.Label("AuditAction", entry.Action)</span>
+                        <span class="text-sm text-muted">@Utils.FormatDateTime(entry.LogTime)</span>
+                        @if (entry.EmployeeName is not null)
+                        {
+                            <span class="text-sm text-muted">
+                                <i class="fa-solid fa-user text-xs" aria-hidden="true"></i> @entry.EmployeeName
+                            </span>
+                        }
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(entry.Detail))
+                    {
+                        <p class="text-sm text-muted mt-1">@entry.Detail</p>
+                    }
+                </li>
+            }
+        </ol>
+    </section>
+}

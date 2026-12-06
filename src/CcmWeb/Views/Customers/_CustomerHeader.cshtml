@@ -77,14 +77,16 @@
             <dd>@(string.IsNullOrWhiteSpace(Model.Source) ? "—" : Model.Source)</dd>
         </div>
 
-        <div class="sm:col-span-2">
+        <div class="sm:col-span-2 lg:col-span-3">
             <dt class="text-muted">@L["Customer_Field_Address"]</dt>
             <dd>@(string.IsNullOrWhiteSpace(Model.Address) ? "—" : Model.Address)</dd>
         </div>
-
-        <div>
-            <dt class="text-muted">@L["Customer_Field_TotalValue"]</dt>
-            <dd class="num font-semibold">@Utils.FormatMoney(Model.TotalValue)</dd>
-        </div>
     </dl>
+
+    @* The database-calculated total sits on its own row: in the 3-column grid it landed in whichever
+       cell happened to be left over, which read as a stray number. *@
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-psoft px-4 py-3">
+        <span class="text-sm text-muted">@L["Customer_Field_TotalValue"]</span>
+        <span class="num text-lg font-semibold text-primary">@Utils.FormatMoney(Model.TotalValue)</span>
+    </div>
 </section>

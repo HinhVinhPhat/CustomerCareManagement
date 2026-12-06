@@ -11,6 +11,8 @@ public partial class Feedback
 
     public int? EmployeeId { get; set; }
 
+    public int? ServiceRequestId { get; set; }
+
     public DateTime CreatedTime { get; set; }
 
     public string FeedbackType { get; set; } = null!;
@@ -27,7 +29,25 @@ public partial class Feedback
 
     public string? Note { get; set; }
 
+    public string? Channel { get; set; }
+
+    public DateTime? FirstResponseTime { get; set; }
+
+    public byte EscalationLevel { get; set; }
+
+    public virtual ICollection<Care> Cares { get; set; } = new List<Care>();
+
+    public virtual ICollection<Contact> Contacts { get; set; } = new List<Contact>();
+
     public virtual Customer Customer { get; set; } = null!;
 
+    public virtual CustomerSurvey? CustomerSurvey { get; set; }
+
     public virtual Employee? Employee { get; set; }
+
+    public virtual ICollection<FeedbackHistory> FeedbackHistories { get; set; } = new List<FeedbackHistory>();
+
+    public virtual SlaPolicy PriorityNavigation { get; set; } = null!;
+
+    public virtual ServiceRequest? ServiceRequest { get; set; }
 }

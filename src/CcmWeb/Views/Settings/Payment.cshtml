@@ -1,0 +1,28 @@
+@model PaymentSettingsViewModel
+@{
+    ViewData["Title"] = L["Payment_Title"];
+    ViewData["PageKey"] = "settings";
+}
+<header class="flex flex-wrap items-start justify-between gap-3 mb-5">
+    <div class="min-w-0">
+        <a href="/settings" class="text-sm text-muted">
+            <i class="fa-solid fa-arrow-left"></i> @L["Nav_Settings"]
+        </a>
+        <h1 class="text-2xl font-bold mt-1">@L["Payment_Title"]</h1>
+        <p class="text-sm text-muted mt-1">@L["Payment_Subtitle"]</p>
+    </div>
+    <button type="button" class="btn btn-primary" data-open-account data-mode="create">
+        <i class="fa-solid fa-plus"></i> @L["Payment_Add"]
+    </button>
+</header>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card mb-4">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+
+<partial name="~/Views/Settings/_PaymentWarning.cshtml" model="Model" />
+<partial name="~/Views/Settings/_PaymentAccounts.cshtml" model="Model" />
+<partial name="~/Views/Settings/_PaymentAccountDialog.cshtml" model="Model" />

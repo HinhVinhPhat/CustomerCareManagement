@@ -23,11 +23,34 @@ public sealed class NotificationSummaryViewModel
 
     public NotificationGroup? CareDue { get; init; }
 
-    /// <summary>Ba nhóm theo thứ tự hiển thị; nhóm bị ẩn không có mặt.</summary>
+    /// <summary>Việc chăm sóc quá hạn đang giao cho chính người dùng (file 07, <c>vw_CareAlerts</c>).</summary>
+    public NotificationGroup? MyCareOverdue { get; init; }
+
+    /// <summary>M15: việc chăm sóc của chính người dùng đến hạn trong 3 ngày tới.</summary>
+    public NotificationGroup? MyCareUpcoming { get; init; }
+
+    /// <summary>Yêu cầu dịch vụ khách vừa gửi mà chưa ai nhận (M10).</summary>
+    public NotificationGroup? ServiceRequests { get; init; }
+
+    /// <summary>Hội thoại chat chưa có nhân viên trả lời (M12).</summary>
+    public NotificationGroup? Chats { get; init; }
+
+    /// <summary>Các nhóm theo thứ tự hiển thị; nhóm bị ẩn không có mặt.</summary>
     public IReadOnlyList<NotificationGroup> Groups =>
-        new[] { ExpiringContracts, OverdueFeedback, CareDue }
+        new[] { ExpiringContracts, OverdueFeedback, CareDue, MyCareOverdue, MyCareUpcoming, Chats, ServiceRequests }
             .OfType<NotificationGroup>()
             .ToList();
+
+    public int Total => Groups.Sum(group => group.Count);
+}
+
+/// <summary>
+/// Chuông của cổng khách hàng (M10). Khác chuông nhân viên ở chỗ các nhóm là việc của chính khách
+/// (chờ xác nhận, chờ thanh toán, phản hồi mới, hóa đơn đến hạn) nên giữ danh sách nhóm chung.
+/// </summary>
+public sealed class PortalNotificationSummaryViewModel
+{
+    public IReadOnlyList<NotificationGroup> Groups { get; init; } = [];
 
     public int Total => Groups.Sum(group => group.Count);
 }

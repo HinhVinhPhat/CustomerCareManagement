@@ -18,6 +18,7 @@ namespace CcmWeb.Controllers;
 [Authorize]
 public class ReportsController(
     IReportService reports,
+    ICareTypeService careTypes,
     ISettingService settings,
     IStringLocalizer<SharedResource> localizer,
     ILogger<ReportsController> logger) : Controller
@@ -122,11 +123,14 @@ public class ReportsController(
 
         try
         {
+            var rows = await reports.GetCareAsync(selectedYear, ct);
+
             return View(new CareReportViewModel
             {
                 Year = selectedYear,
                 Years = years,
-                Rows = await reports.GetCareAsync(selectedYear, ct)
+                Rows = rows,
+                Types = await CareTypeColumnsAsync(rows, ct)
             });
         }
         catch (BusinessException ex)
@@ -140,6 +144,118 @@ public class ReportsController(
                 ErrorKey = ex.MessageKey
             });
         }
+    }
+
+    [HttpGet("/reports/care-kpi")]
+    [Authorize(Roles = CareRoles)]
+    public async Task<IActionResult> CareKpi(int? year, CancellationToken ct)
+    {
+        var (selectedYear, years) = await ResolveYearAsync(year, ct);
+
+        try
+        {
+            return View(new CareKpiReportViewModel
+            {
+                Year = selectedYear,
+                Years = years,
+                Rows = await reports.GetCareKpiAsync(selectedYear, ct),
+                Dashboard = await reports.GetCareDashboardAsync(ct)
+            });
+        }
+        catch (BusinessException ex)
+        {
+            logger.LogWarning(ex, "The care KPI report could not be loaded.");
+
+            return View(new CareKpiReportViewModel
+            {
+                Year = selectedYear,
+                Years = years,
+                ErrorKey = ex.MessageKey
+            });
+        }
+    }
+
+    [HttpGet("/reports/care-kpi/export")]
+    [Authorize(Roles = CareRoles)]
+    public async Task<IActionResult> ExportCareKpi(int? year, CancellationToken ct)
+    {
+        var (selectedYear, _) = await ResolveYearAsync(year, ct);
+
+        try
+        {
+            var rows = await reports.GetCareKpiAsync(selectedYear, ct);
+
+            var lines = new List<IReadOnlyList<string?>>
+            {
+                new[]
+                {
+                    localizer["Reports_Kpi_Month"].Value,
+                    localizer["Reports_Kpi_Planned"].Value,
+                    localizer["Reports_Kpi_OnTime"].Value,
+                    localizer["Reports_Kpi_Late"].Value,
+                    localizer["Reports_Kpi_StillOverdue"].Value,
+                    localizer["Reports_Kpi_Cancelled"].Value,
+                    localizer["Reports_Kpi_CareOnTimeRate"].Value,
+                    localizer["Reports_Kpi_Surveys"].Value,
+                    localizer["Reports_Kpi_Csat"].Value,
+                    localizer["Reports_Kpi_Nps"].Value,
+                    localizer["Reports_Kpi_FeedbackReceived"].Value,
+                    localizer["Reports_Kpi_FeedbackResolved"].Value,
+                    localizer["Reports_Kpi_AvgResolveDays"].Value,
+                    localizer["Reports_Kpi_SlaOnTimeRate"].Value,
+                    localizer["Reports_Kpi_Renewed"].Value,
+                    localizer["Reports_Kpi_Expired"].Value,
+                    localizer["Reports_Kpi_RenewalRate"].Value
+                }
+            };
+
+            lines.AddRange(rows.Select(row => new string?[]
+            {
+                MonthName(row.Month),
+                Integer(row.TasksPlanned),
+                Integer(row.DoneOnTime),
+                Integer(row.DoneLate),
+                Integer(row.StillOverdue),
+                Integer(row.Cancelled),
+                row.CareOnTimeRate is { } onTime ? Number(onTime) : string.Empty,
+                Integer(row.SurveyAnswers),
+                row.AvgCsat is { } csat ? Number(csat) : string.Empty,
+                row.Nps is { } nps ? Number(nps) : string.Empty,
+                Integer(row.FeedbackReceived),
+                Integer(row.FeedbackResolved),
+                row.AvgResolveDays is { } days ? Number(days) : string.Empty,
+                row.SlaOnTimeRate is { } sla ? Number(sla) : string.Empty,
+                Integer(row.ContractsRenewed),
+                Integer(row.ContractsExpired),
+                row.RenewalRate is { } renewal ? Number(renewal) : string.Empty
+            }));
+
+            return Csv($"ccm-care-kpi-{selectedYear}.csv", lines);
+        }
+        catch (BusinessException ex)
+        {
+            logger.LogWarning(ex, "The care KPI export failed.");
+            return BackWithError(ex.MessageKey, nameof(CareKpi), new { year = selectedYear });
+        }
+    }
+
+    /// <summary>
+    /// The type columns of the care report and its export. The catalogue comes first (display order);
+    /// a type left only in old records is appended so its numbers stay visible.
+    /// </summary>
+    private async Task<IReadOnlyList<string>> CareTypeColumnsAsync(
+        IReadOnlyList<CareMonthRow> rows, CancellationToken ct)
+    {
+        var columns = (await careTypes.GetActiveOptionsAsync(ct))
+            .Select(option => option.Name)
+            .ToList();
+
+        foreach (var key in rows.SelectMany(row => row.Counts.Keys))
+        {
+            if (!columns.Contains(key)) columns.Add(key);
+        }
+
+        return columns;
     }
 
     // ------------------------------------------------------------------ xuất CSV
@@ -160,6 +276,8 @@ public class ReportsController(
                 {
                     localizer["Reports_Revenue_Month"].Value,
                     localizer["Reports_Revenue_Contracts"].Value,
+                    localizer["Reports_Revenue_SubTotal"].Value,
+                    localizer["Reports_Revenue_Tax"].Value,
                     localizer["Reports_Revenue_Amount"].Value
                 }
             };
@@ -168,6 +286,8 @@ public class ReportsController(
             {
                 MonthName(row.Month),
                 Integer(row.ContractCount),
+                Number(row.SubTotal),
+                Number(row.TaxAmount),
                 Number(row.Revenue)
             }));
 
@@ -175,6 +295,8 @@ public class ReportsController(
             {
                 localizer["Reports_Revenue_Total"].Value,
                 Integer(rows.Sum(row => row.ContractCount)),
+                Number(rows.Sum(row => row.SubTotal)),
+                Number(rows.Sum(row => row.TaxAmount)),
                 Number(rows.Sum(row => row.Revenue))
             });
 
@@ -247,13 +369,14 @@ public class ReportsController(
         try
         {
             var rows = await reports.GetCareAsync(selectedYear, ct);
+            var types = await CareTypeColumnsAsync(rows, ct);
 
             var header = new List<string?>
             {
                 localizer["Reports_Care_Month"].Value
             };
-            header.AddRange(WorkConstants.CareTypes.All
-                .Select(type => localizer.Label("CareType", type).Value));
+            header.AddRange(types
+                .Select(type => localizer.LabelOrCode("CareType", type)));
             header.Add(localizer["Reports_Care_Total"].Value);
             header.Add(localizer["Reports_Care_Survey"].Value);
 
@@ -266,7 +389,7 @@ public class ReportsController(
                     MonthName(row.Month)
                 };
 
-                cells.AddRange(WorkConstants.CareTypes.All
+                cells.AddRange(types
                     .Select(type => Integer(row.Counts.GetValueOrDefault(type))));
                 cells.Add(Integer(row.TotalVisits));
                 cells.Add(row.SurveyAverage is { } score ? Number(score) : string.Empty);

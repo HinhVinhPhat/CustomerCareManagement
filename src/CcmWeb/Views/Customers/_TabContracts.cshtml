@@ -22,13 +22,16 @@ else
                         <th class="num">@L["Contract_Value"]</th>
                         <th>@L["Contract_Employee"]</th>
                         <th>@L["Contract_Note"]</th>
+                        <th class="text-right">@L["Common_Actions"]</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var contract in Model.Contracts)
                     {
                         <tr>
-                            <td data-label="@L["Contract_Code"]" class="font-semibold">#@contract.ContractId</td>
+                            <td data-label="@L["Contract_Code"]" class="font-semibold">
+                                <a href="/contracts/@contract.ContractId" class="hover:text-primary">#@contract.ContractId</a>
+                            </td>
                             <td data-label="@L["Contract_SignDate"]">@Utils.FormatDate(contract.SignDate)</td>
                             <td data-label="@L["Contract_EndDate"]">
                                 @Utils.FormatDate(contract.EndDate)
@@ -46,6 +49,12 @@ else
                             <td data-label="@L["Contract_Value"]" class="num">@Utils.FormatMoney(contract.TotalValue)</td>
                             <td data-label="@L["Contract_Employee"]">@contract.OwnerName</td>
                             <td data-label="@L["Contract_Note"]">@(string.IsNullOrWhiteSpace(contract.Note) ? "—" : contract.Note)</td>
+                            <td data-label="@L["Common_Actions"]" class="text-right whitespace-nowrap">
+                                <a href="/contracts/@contract.ContractId" class="btn !py-1 !px-2.5 !text-xs"
+                                   title="@L["Common_View"]" aria-label="@L["Common_View"]">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </td>
                         </tr>
                     }
                 </tbody>

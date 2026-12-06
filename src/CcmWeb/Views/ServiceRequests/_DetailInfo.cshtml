@@ -1,0 +1,78 @@
+@model ServiceRequestDetailViewModel
+<section class="card p-5">
+    <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+        <div>
+            <dt class="text-muted">@L["Common_Customer"]</dt>
+            <dd>
+                <a href="/customers/@Model.CustomerId" class="hover:text-primary font-semibold">@Model.CustomerName</a>
+                @if (!string.IsNullOrWhiteSpace(Model.CustomerPhone))
+                {
+                    <div class="text-muted text-xs mt-1">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <a href="tel:@Model.CustomerPhone" class="hover:text-primary">@Model.CustomerPhone</a>
+                    </div>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.CustomerEmail))
+                {
+                    <div class="text-muted text-xs mt-1">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:@Model.CustomerEmail" class="hover:text-primary">@Model.CustomerEmail</a>
+                    </div>
+                }
+            </dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["ServiceRequest_Type"]</dt>
+            <dd>@Model.TypeName</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["ServiceRequest_CreatedTime"]</dt>
+            <dd>@Utils.FormatDateTime(Model.CreatedTime)</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["ServiceRequest_AssignedTo"]</dt>
+            <dd>
+                @if (Model.AssigneeName is { } name)
+                {
+                    @name
+                }
+                else
+                {
+                    <span class="text-warning">@L["ServiceRequest_Unassigned"]</span>
+                }
+            </dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["ServiceRequest_Contract"]</dt>
+            <dd>
+                @if (Model.ContractId is { } contractId)
+                {
+                    <a href="/contracts/@contractId" class="hover:text-primary">#@contractId</a>
+                }
+                else
+                {
+                    <span class="text-muted">@L["ServiceRequest_NoContract"]</span>
+                }
+            </dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["ServiceRequest_CompletedDate"]</dt>
+            <dd>@Utils.FormatDate(Model.CompletedDate)</dd>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+            <dt class="text-muted">@L["ServiceRequest_Content"]</dt>
+            <dd class="whitespace-pre-line break-words mt-1">@Model.Content</dd>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+            <dt class="text-muted">@L["ServiceRequest_Response"]</dt>
+            @if (!string.IsNullOrWhiteSpace(Model.Response))
+            {
+                <dd class="whitespace-pre-line break-words mt-1">@Model.Response</dd>
+            }
+            else
+            {
+                <dd class="text-muted mt-1">@L["ServiceRequest_NoResponse"]</dd>
+            }
+        </div>
+    </dl>
+</section>

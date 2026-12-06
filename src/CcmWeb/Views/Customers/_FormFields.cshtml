@@ -4,6 +4,7 @@
    when the type is Business (site.js), and the service clears them again on the server. *@
 
 <div asp-validation-summary="ModelOnly" class="text-sm text-danger-ink mb-4 empty:hidden"></div>
+<p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
 
 <fieldset class="mb-4">
     <legend class="block text-sm font-semibold mb-1">@L["Customer_Field_Type"]</legend>
@@ -23,22 +24,24 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="md:col-span-2">
-        <label asp-for="CustomerName" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="CustomerName" class="block text-sm font-semibold mb-1 req"></label>
         <input asp-for="CustomerName" class="input" autocomplete="off" />
         <span asp-validation-for="CustomerName" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
 
     <div>
-        <label asp-for="Email" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Email" class="block text-sm font-semibold mb-1 req"></label>
         <input asp-for="Email" class="input" autocomplete="off" />
         <span asp-validation-for="Email" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
 
     <div>
-        <label asp-for="Phone" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Phone" class="block text-sm font-semibold mb-1 req"></label>
         <input asp-for="Phone" class="input" autocomplete="off" />
         <span asp-validation-for="Phone" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
+
+    <p class="md:col-span-2 text-xs text-muted -mt-2">@L["Customer_ContactRequiredHint"]</p>
 
     <div class="md:col-span-2 grid gap-4 md:grid-cols-2" data-individual-only>
         <div>

@@ -1,0 +1,163 @@
+@model CareTaskDetailsViewModel
+@{
+    ViewData["Title"] = L["Care_Task_Details"];
+    ViewData["PageKey"] = "care";
+    var task = Model.Task;
+}
+<header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+        <a href="/care?tab=mine" class="text-sm text-muted">
+            <i class="fa-solid fa-arrow-left"></i> @L["Care_Back"]
+        </a>
+        <h1 class="text-2xl font-bold mt-1">@L["Care_Task_Details"]</h1>
+        <p class="text-sm text-muted mt-1">
+            <a href="/customers/@task.CustomerId" class="hover:text-primary">@task.CustomerName</a>
+            · @L.LabelOrCode("CareType", task.CareType)
+        </p>
+    </div>
+    <partial name="_Badge" model="BadgeModel.ScheduleStatus(task.ScheduleStatus)" />
+</header>
+
+<div class="grid gap-4 lg:grid-cols-3">
+    <section class="card p-5 lg:col-span-2">
+        <h2 class="font-semibold mb-3">@L["Care_Task_Info"]</h2>
+        <dl class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div>
+                <dt class="text-muted">@L["Care_Task_ScheduledDate"]</dt>
+                <dd class="font-semibold">@Utils.FormatDate(task.ScheduledDate)</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Care_Task_Assignee"]</dt>
+                <dd class="font-semibold">@task.AssignedName</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Customer_Field_Phone"]</dt>
+                <dd>@(string.IsNullOrWhiteSpace(task.Phone) ? "—" : task.Phone)</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Care_Task_Source"]</dt>
+                <dd>@(string.IsNullOrWhiteSpace(task.RuleName) ? L["Care_Task_SourceManual"] : task.RuleName)</dd>
+            </div>
+            @if (task.ContactPersonName is not null)
+            {
+                <div>
+                    <dt class="text-muted">@L["Care_Task_ContactPerson"]</dt>
+                    <dd>@task.ContactPersonName</dd>
+                </div>
+            }
+            <div class="sm:col-span-2">
+                <dt class="text-muted">@L["Common_Content"]</dt>
+                <dd class="whitespace-pre-line">@task.Content</dd>
+            </div>
+        </dl>
+
+        <div class="flex flex-wrap gap-2 mt-4">
+            @if (task.ContractId is { } contractId)
+            {
+                <a href="/contracts/@contractId" class="btn !py-1.5 !text-xs">
+                    <i class="fa-solid fa-file-contract"></i> @L["Care_Task_Contract"]
+                </a>
+            }
+            @if (task.FeedbackId is { } feedbackId)
+            {
+                <a href="/feedbacks/@feedbackId" class="btn !py-1.5 !text-xs">
+                    <i class="fa-solid fa-comment-dots"></i> @L["Care_Task_Feedback"]
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="card p-5">
+        <h2 class="font-semibold mb-1">@L["Care_Task_CompleteTitle"]</h2>
+        <p class="text-xs text-muted mb-3">@L["Care_Task_CompleteHint"]</p>
+
+        <form method="post" action="/care/@task.CareId/complete" class="space-y-3">
+            @Html.AntiForgeryToken()
+            <div>
+                <label for="Result" class="block text-sm font-semibold mb-1 req">@L["Common_Result"]</label>
+                <input id="Result" name="Result" class="input" maxlength="200" required />
+            </div>
+            <div>
+                <label for="Content" class="block text-sm font-semibold mb-1">@L["Common_Content"]</label>
+                <textarea id="Content" name="Content" class="input" rows="2" maxlength="1000"></textarea>
+            </div>
+            @if (Model.RequiresSurvey)
+            {
+                <div>
+                    <label for="SatisfactionScore" class="block text-sm font-semibold mb-1">@L["Care_Score"]</label>
+                    <select id="SatisfactionScore" name="SatisfactionScore" class="input">
+                        <option value="">@L["Care_NoScore"]</option>
+                        @for (byte score = 1; score <= 5; score++)
+                        {
+                            <option value="@score">@score</option>
+                        }
+                    </select>
+                    <p class="text-xs text-muted mt-1">@L["Care_ScoreHint"]</p>
+                </div>
+            }
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label for="NextScheduledDate" class="block text-sm font-semibold mb-1">@L["Care_NextAppointment"]</label>
+                    <input id="NextScheduledDate" name="NextScheduledDate" type="date" class="input" />
+                </div>
+                <div>
+                    <label for="NextCareType" class="block text-sm font-semibold mb-1">@L["Care_Type"]</label>
+                    <select id="NextCareType" name="NextCareType" class="input">
+                        @foreach (var type in Model.Complete.CareTypes)
+                        {
+                            <option value="@type.Name" selected="@(type.Name == task.CareType)">@L.LabelOrCode("CareType", type.Name)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">
+                <i class="fa-solid fa-check"></i> @L["Care_Task_Complete"]
+            </button>
+        </form>
+    </section>
+
+    <section class="card p-5">
+        <h2 class="font-semibold mb-1">@L["Care_Task_RescheduleTitle"]</h2>
+        <p class="text-xs text-muted mb-3">@L["Care_Task_RescheduleHint"]</p>
+
+        <form method="post" action="/care/@task.CareId/reschedule" class="space-y-3">
+            @Html.AntiForgeryToken()
+            <div>
+                <label for="NewDate" class="block text-sm font-semibold mb-1 req">@L["Care_Task_ScheduledDate"]</label>
+                <input id="NewDate" name="ScheduledDate" type="date" class="input"
+                       value="@Model.Reschedule.ScheduledDate?.ToString("yyyy-MM-dd")" required />
+            </div>
+            <div>
+                <label for="AssignedEmployeeId" class="block text-sm font-semibold mb-1">@L["Care_Task_Assignee"]</label>
+                <select id="AssignedEmployeeId" name="AssignedEmployeeId" class="input">
+                    @foreach (var staff in Model.Reschedule.Staff)
+                    {
+                        <option value="@staff.EmployeeId" selected="@(staff.EmployeeId == task.AssignedEmployeeId)">@staff.FullName</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="btn w-full">
+                <i class="fa-solid fa-calendar-day"></i> @L["Care_Task_Reschedule"]
+            </button>
+        </form>
+    </section>
+
+    <section class="card p-5">
+        <h2 class="font-semibold mb-1">@L["Care_Task_CancelTitle"]</h2>
+        <p class="text-xs text-muted mb-3">@L["Care_Task_CancelHint"]</p>
+
+        <form method="post" action="/care/@task.CareId/cancel" class="space-y-3"
+              data-confirm
+              data-confirm-title="@L["Care_Task_CancelTitle"]"
+              data-confirm-body="@L["Care_Task_CancelBody"]">
+            @Html.AntiForgeryToken()
+            <div>
+                <label for="Reason" class="block text-sm font-semibold mb-1 req">@L["Care_CancelReason"]</label>
+                <textarea id="Reason" name="Reason" class="input" rows="3" maxlength="300" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger w-full">
+                <i class="fa-solid fa-ban"></i> @L["Care_Task_Cancel"]
+            </button>
+        </form>
+    </section>
+</div>

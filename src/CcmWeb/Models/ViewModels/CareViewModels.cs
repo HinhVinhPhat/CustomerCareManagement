@@ -10,12 +10,24 @@ public sealed record CareScheduleRow(
     int CustomerId,
     string CustomerName,
     string? Phone,
-    int EmployeeId,
+    int? EmployeeId,
     string EmployeeName,
     string CareType,
     string? Content,
     DateOnly? NextAppointmentDate,
     string ScheduleStatus);
+
+/// <summary>
+/// One customer with a birthday in the current month. <see cref="DaysUntil"/> counts to the next
+/// occurrence (this year or next), <see cref="TurningAge"/> is the age on that day.
+/// </summary>
+public sealed record CareBirthdayRow(
+    int CustomerId,
+    string CustomerName,
+    string? Phone,
+    DateOnly DateOfBirth,
+    int TurningAge,
+    int DaysUntil);
 
 /// <summary>The schedule tab, split into the three groups the view defines.</summary>
 public sealed class CareScheduleViewModel
@@ -37,11 +49,11 @@ public sealed class CareScheduleViewModel
 /// <summary>One row of the care log (<c>CARE</c>).</summary>
 public sealed record CareLogRow(
     int CareId,
-    DateOnly CareDate,
+    DateOnly? CareDate,
     int CustomerId,
     string CustomerName,
-    int EmployeeId,
-    string EmployeeName,
+    int? EmployeeId,
+    string? EmployeeName,
     string CareType,
     string? Content,
     string? Result,
@@ -146,6 +158,9 @@ public sealed class CareLogViewModel
 
     public IReadOnlyList<EmployeeOption> Staff { get; init; } = [];
 
+    /// <summary>The active catalogue, so the filter offers a type a Manager just added.</summary>
+    public IReadOnlyList<CareTypeOption> CareTypes { get; init; } = [];
+
     public string? ErrorKey { get; init; }
 
     public int TotalRows { get; init; }
@@ -178,19 +193,33 @@ public sealed class CareLogViewModel
     }
 }
 
-/// <summary>The /care page: the open tab, the schedule and (on the log tab) the paged log.</summary>
-public sealed class CarePageViewModel
+/// <summary>The /care page: the open tab, the schedule, my tasks and (on the log tab) the paged log.</summary>
+public sealed record CarePageViewModel
 {
     public string Tab { get; init; } = "schedule";
 
     public CareScheduleViewModel Schedule { get; init; } = new();
 
+    /// <summary>The open tasks of the signed-in employee (<c>vw_MyCareTasks</c>).</summary>
+    public CareMyTasksViewModel MyTasks { get; init; } = new();
+
     public CareLogViewModel? Log { get; init; }
+
+    /// <summary>Sinh nhật trong tháng của khách đang hoạt động; rỗng thì khối này không hiện.</summary>
+    public IReadOnlyList<CareBirthdayRow> Birthdays { get; init; } = [];
 
     /// <summary>Set when the schedule could not be read; a failed query is not an empty schedule.</summary>
     public string? ErrorKey { get; init; }
 
+    /// <summary>Set when the "my tasks" list could not be read.</summary>
+    public string? MyTasksErrorKey { get; init; }
+
+    /// <summary>Manager and Support may plan, finish, move or cancel a task.</summary>
+    public bool CanManageTasks { get; init; }
+
     public bool IsLogTab => Tab == "log";
+
+    public bool IsMyTasksTab => Tab == "mine";
 }
 
 /// <summary>
@@ -232,24 +261,48 @@ public sealed class CareFormViewModel : IValidatableObject
 
     public IReadOnlyList<CustomerOption> Customers { get; set; } = [];
 
+    /// <summary>The active catalogue; the type must be one of these (the database refuses the rest).</summary>
+    public IReadOnlyList<CareTypeOption> CareTypes { get; set; } = [];
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (CareType is not null && !WorkConstants.CareTypes.All.Contains(CareType))
+        // Model binding validates before the controller fills CareTypes, so the catalogue rules are
+        // only checked here when the options are already known (a test or a re-rendered form).
+        if (CareTypes.Count > 0)
         {
-            yield return new ValidationResult(
-                "Validation_CareTypeInvalid", [nameof(CareType)]);
-        }
-
-        if (SatisfactionScore is not null && !CareRules.IsSurvey(CareType))
-        {
-            yield return new ValidationResult(
-                "Validation_SurveyScoreInvalid", [nameof(SatisfactionScore)]);
+            foreach (var result in ValidateAgainstCatalogue())
+            {
+                yield return result;
+            }
         }
 
         if (!CareRules.AppointmentIsValid(CareDate, NextAppointmentDate))
         {
             yield return new ValidationResult(
                 "Error_NextAppointmentBeforeCare", [nameof(NextAppointmentDate)]);
+        }
+    }
+
+    /// <summary>
+    /// The two rules that need the catalogue: the type must be an active one and a score belongs only
+    /// to a survey type. The controller calls this right after it loads <see cref="CareTypes"/>.
+    /// </summary>
+    public IEnumerable<ValidationResult> ValidateAgainstCatalogue()
+    {
+        var chosen = CareType is null
+            ? null
+            : CareTypes.FirstOrDefault(t => t.Name == CareType);
+
+        if (CareType is not null && chosen is null)
+        {
+            yield return new ValidationResult(
+                "Validation_CareTypeInvalid", [nameof(CareType)]);
+        }
+
+        if (SatisfactionScore is not null && chosen is { RequiresSurvey: false })
+        {
+            yield return new ValidationResult(
+                "Validation_SurveyScoreInvalid", [nameof(SatisfactionScore)]);
         }
     }
 }

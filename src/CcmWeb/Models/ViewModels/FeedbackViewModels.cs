@@ -232,5 +232,18 @@ public sealed class FeedbackDetailViewModel
     /// <summary>Open and past its due date; the same rule <c>vw_OpenFeedback.IsOverdue</c> uses.</summary>
     public bool IsOverdue { get; init; }
 
+    /// <summary>The first-response clock of <c>vw_FeedbackSla</c>; null once the item is closed.</summary>
+    public FeedbackSlaRow? Sla { get; init; }
+
+    /// <summary>How the customer reached us (file 07 added the column).</summary>
+    public string? Channel { get; init; }
+
+    public byte EscalationLevel { get; init; }
+
+    public DateTime? FirstResponseTime { get; init; }
+
+    /// <summary>One row per creation / status / assignee change (trigger-owned).</summary>
+    public IReadOnlyList<FeedbackHistoryRow> History { get; init; } = [];
+
     public IReadOnlyList<EmployeeOption> Staff { get; init; } = [];
 }

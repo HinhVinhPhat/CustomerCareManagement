@@ -13,6 +13,8 @@ public partial class ProductService
 
     public decimal UnitPrice { get; set; }
 
+    public decimal TaxRate { get; set; }
+
     public string? Description { get; set; }
 
     public virtual ICollection<ContractDetail> ContractDetails { get; set; } = new List<ContractDetail>();

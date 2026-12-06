@@ -1,0 +1,74 @@
+@model ContractDetailViewModel
+@{
+    // Manager and Sales run the workflow; only a Manager decides a payment (requirements.md 5.1).
+    var canManage = User.IsInRole(WorkConstants.Roles.Manager) || User.IsInRole(WorkConstants.Roles.Sales);
+    var isManager = User.IsInRole(WorkConstants.Roles.Manager);
+    var status = Model.Header.Status;
+    var canSend = ContractRules.CanSend(status);
+    // An invoice is issued once; while one is open the button would only get error 50019.
+    var canIssueInvoice = ContractRules.CanIssueInvoice(status)
+        && Model.Invoice?.Status != WorkConstants.InvoiceStatus.Issued;
+    var canDecidePayment = isManager && Model.HasPaymentToDecide;
+    var canRenew = ContractRules.CanRenew(status);
+    var canCancel = ContractRules.CanCancel(status);
+    var hasAny = canSend || canIssueInvoice || canDecidePayment || canRenew || canCancel;
+}
+@if (canManage && hasAny)
+{
+    <div class="flex flex-wrap items-center justify-end gap-2">
+        @if (canSend)
+        {
+            <form method="post" asp-controller="Contracts" asp-action="Send" asp-route-id="@Model.Header.ContractId"
+                  data-confirm
+                  data-confirm-title="@L["Contract_SendTitle"]"
+                  data-confirm-body="@L["Contract_SendBody"]">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i> @L["Contract_Send"]
+                </button>
+            </form>
+        }
+        @if (canIssueInvoice)
+        {
+            <form method="post" asp-controller="Contracts" asp-action="IssueInvoice" asp-route-id="@Model.Header.ContractId"
+                  data-confirm
+                  data-confirm-title="@L["Contract_IssueInvoiceTitle"]"
+                  data-confirm-body="@L["Contract_IssueInvoiceBody"]">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> @L["Contract_IssueInvoice"]
+                </button>
+            </form>
+        }
+        @if (canDecidePayment)
+        {
+            <form method="post" asp-controller="Contracts" asp-action="ConfirmPayment" asp-route-id="@Model.Header.ContractId"
+                  data-confirm
+                  data-confirm-title="@L["Contract_ConfirmPaymentTitle"]"
+                  data-confirm-body="@L["Contract_ConfirmPaymentBody"]">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-circle-check"></i> @L["Contract_ConfirmPayment"]
+                </button>
+            </form>
+            <button type="button" class="btn btn-danger" data-open-reject>
+                <i class="fa-solid fa-circle-xmark"></i> @L["Contract_RejectPayment"]
+            </button>
+        }
+        @if (canRenew)
+        {
+            <button type="button" class="btn" data-open-renew>
+                <i class="fa-solid fa-rotate"></i> @L["Contract_Renew"]
+            </button>
+        }
+        @if (canCancel)
+        {
+            <form method="post" asp-controller="Contracts" asp-action="Cancel" asp-route-id="@Model.Header.ContractId"
+                  data-confirm data-confirm-reason
+                  data-confirm-title="@L["Contract_CancelTitle"]"
+                  data-confirm-body="@L["Contract_CancelBody"]">
+                <input type="hidden" name="reason" value="" data-confirm-value />
+                <button type="submit" class="btn btn-danger">
+                    <i class="fa-solid fa-ban"></i> @L["Contract_Cancel"]
+                </button>
+            </form>
+        }
+    </div>
+}

@@ -1,0 +1,51 @@
+@model PortalHomeViewModel
+@if (Model.Overview is { } overview)
+{
+    var cards = new[]
+    {
+        (Icon: "fa-file-signature", Css: "text-primary",
+            Value: overview.ActiveContracts.ToString("N0", CultureInfo.CurrentUICulture),
+            Label: L["Portal_Kpi_ActiveContracts"].Value,
+            Hint: L["Portal_Kpi_ActiveContractsHint"].Value,
+            Url: "/portal/contracts"),
+        (Icon: "fa-sack-dollar", Css: "text-primary",
+            Value: Utils.FormatMoney(overview.EffectiveValue),
+            Label: L["Portal_Kpi_EffectiveValue"].Value,
+            Hint: L["Portal_Kpi_EffectiveValueHint"].Value,
+            Url: "/portal/contracts"),
+        (Icon: "fa-paper-plane", Css: "text-warning",
+            Value: overview.PendingConfirmation.ToString("N0", CultureInfo.CurrentUICulture),
+            Label: L["Portal_Kpi_PendingConfirmation"].Value,
+            Hint: L["Portal_Kpi_PendingConfirmationHint"].Value,
+            Url: "/portal/contracts"),
+        (Icon: "fa-money-check-dollar", Css: "text-warning",
+            Value: overview.AwaitingPayment.ToString("N0", CultureInfo.CurrentUICulture),
+            Label: L["Portal_Kpi_AwaitingPayment"].Value,
+            Hint: L["Portal_Kpi_AwaitingPaymentHint"].Value,
+            Url: "/portal/contracts"),
+        (Icon: "fa-headset", Css: "text-warning",
+            Value: overview.OpenRequests.ToString("N0", CultureInfo.CurrentUICulture),
+            Label: L["Portal_Kpi_OpenRequests"].Value,
+            Hint: L["Portal_Kpi_OpenRequestsHint"].Value,
+            Url: "/portal/requests"),
+        (Icon: "fa-comments", Css: "text-danger",
+            Value: overview.OpenFeedbacks.ToString("N0", CultureInfo.CurrentUICulture),
+            Label: L["Portal_Kpi_OpenFeedbacks"].Value,
+            Hint: L["Portal_Kpi_OpenFeedbacksHint"].Value,
+            Url: "/portal/feedbacks")
+    };
+
+    <section class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+        @foreach (var card in cards)
+        {
+            <a href="@card.Url" class="card p-4 kpi">
+                <div class="kpi-head">
+                    <i class="fa-solid @card.Icon kpi-icon @card.Css" aria-hidden="true"></i>
+                    <div class="kpi-value">@card.Value</div>
+                </div>
+                <div class="kpi-label">@card.Label</div>
+                <div class="kpi-hint">@card.Hint</div>
+            </a>
+        }
+    </section>
+}

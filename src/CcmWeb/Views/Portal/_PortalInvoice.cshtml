@@ -1,0 +1,145 @@
+@model PortalContractDetailViewModel
+@{
+    var invoice = Model.Detail.Invoice!;
+    var contractId = Model.Detail.Header.ContractId;
+}
+<div class="grid gap-4 lg:grid-cols-2 mb-4">
+    <section class="card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-semibold">@L["Contract_Invoice"]</h2>
+            <partial name="_Badge" model="BadgeModel.InvoiceStatus(invoice.Status)" />
+        </div>
+        <dl class="grid gap-3 sm:grid-cols-2 text-sm">
+            <div>
+                <dt class="text-muted">@L["Contract_InvoiceNo"]</dt>
+                <dd class="font-semibold">@invoice.InvoiceNo</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Contract_InvoiceIssuedDate"]</dt>
+                <dd>@Utils.FormatDate(invoice.IssuedDate)</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Contract_InvoiceDueDate"]</dt>
+                <dd>@Utils.FormatDate(invoice.DueDate)</dd>
+            </div>
+            <div>
+                <dt class="text-muted">@L["Contract_PaymentStatus"]</dt>
+                <dd>
+                    @if (invoice.PaymentStatus is { } paymentStatus)
+                    {
+                        <partial name="_Badge" model="BadgeModel.PaymentStatus(paymentStatus)" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">@L["Contract_NoPaymentYet"]</span>
+                    }
+                </dd>
+            </div>
+        </dl>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm">
+            <span class="text-muted">@L["Contract_InvoiceTotal"]</span>
+            <span class="num font-semibold text-primary">@Utils.FormatMoney(invoice.TotalAmount)</span>
+        </div>
+        @if (invoice.PaymentStatus == WorkConstants.PaymentStatus.Rejected && !string.IsNullOrWhiteSpace(invoice.RejectReason))
+        {
+            <p class="mt-3 text-sm text-danger-ink">
+                <span class="font-semibold">@L["Contract_RejectReason"]:</span> @invoice.RejectReason
+            </p>
+        }
+    </section>
+
+    <section class="card p-5">
+        <h2 class="font-semibold mb-3">@L["Invoice_TransferInfo"]</h2>
+        @if (Model.QrPayload is null || Model.Bank is null)
+        {
+            <div class="rounded-lg border border-line p-4 text-sm text-muted">
+                @if (invoice.Status != WorkConstants.InvoiceStatus.Issued)
+                {
+                    <p>@L["Invoice_QrClosed"]</p>
+                }
+                else
+                {
+                    <p>@L["Invoice_NoBank"]</p>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="flex flex-col sm:flex-row gap-4 items-start">
+                <div id="invoiceQr" class="shrink-0 rounded-lg bg-white p-2 border border-line"></div>
+                <dl class="grid gap-2 text-sm min-w-0">
+                    <div>
+                        <dt class="text-muted">@L["Invoice_Bank"]</dt>
+                        <dd class="font-semibold">@Model.Bank.ShortName — @Model.Bank.BankName</dd>
+                    </div>
+                    <div>
+                        <dt class="text-muted">@L["Invoice_AccountNumber"]</dt>
+                        <dd class="font-semibold">@Model.Bank.AccountNumber</dd>
+                    </div>
+                    <div>
+                        <dt class="text-muted">@L["Invoice_AccountHolder"]</dt>
+                        <dd>@Model.Bank.AccountHolder</dd>
+                    </div>
+                    <div>
+                        <dt class="text-muted">@L["Invoice_Amount"]</dt>
+                        <dd class="num font-semibold text-primary">@Utils.FormatMoney(invoice.TotalAmount)</dd>
+                    </div>
+                    <div>
+                        <dt class="text-muted">@L["Invoice_Content"]</dt>
+                        <dd class="font-semibold">@invoice.InvoiceNo</dd>
+                    </div>
+                </dl>
+            </div>
+            <p class="mt-3 text-sm text-muted">
+                <i class="fa-solid fa-circle-info"></i> @L["Invoice_QrHint"]
+            </p>
+        }
+    </section>
+</div>
+
+<section class="card p-5 mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="font-semibold">@L["Invoice_Proof"]</h2>
+        @if (invoice.PaymentStatus is { } status)
+        {
+            <partial name="_Badge" model="BadgeModel.PaymentStatus(status)" />
+        }
+    </div>
+
+    @if (invoice.PaymentId is { } paymentId && !string.IsNullOrWhiteSpace(invoice.PaymentFileName))
+    {
+        <div class="flex flex-wrap items-center gap-3 text-sm mb-4">
+            <a href="/payment-proofs/@paymentId" target="_blank" rel="noopener" class="btn">
+                <i class="fa-solid fa-paperclip"></i> @L["Invoice_ViewProof"]
+            </a>
+            <span class="text-muted">@invoice.PaymentFileName</span>
+            @if (invoice.SubmittedTime is { } submittedTime)
+            {
+                <span class="text-muted">@L["Invoice_ProofSubmitted"]: @Utils.FormatDateTime(submittedTime)</span>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-sm text-muted mb-4">@L["Invoice_NoProof"]</p>
+    }
+
+    @if (Model.CanSubmitPayment)
+    {
+        <form method="post" asp-controller="Portal" asp-action="SubmitPayment" asp-route-id="@contractId"
+              enctype="multipart/form-data" class="border-t border-line pt-4">
+            <label for="proof" class="block text-sm font-semibold mb-1 req">@L["Portal_UploadProof"]</label>
+            <input id="proof" type="file" name="proof" accept=".jpg,.jpeg,.png,.pdf" class="input" />
+            <p class="text-xs text-muted mt-1">@L["Portal_UploadProofHint"]</p>
+            <button type="submit" class="btn btn-primary mt-3">
+                <i class="fa-solid fa-upload"></i> @L["Portal_SubmitPayment"]
+            </button>
+        </form>
+    }
+    else if (invoice.PaymentStatus == WorkConstants.PaymentStatus.Submitted)
+    {
+        <p class="text-sm text-muted border-t border-line pt-4">
+            <i class="fa-solid fa-hourglass-half"></i> @L["Portal_PaymentSubmitted"]
+        </p>
+    }
+</section>

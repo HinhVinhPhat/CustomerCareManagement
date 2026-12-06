@@ -24,12 +24,13 @@
 }
 else
 {
-    <form method="post" asp-controller="AdminAccounts" asp-action="Create" class="card p-5 max-w-3xl">
+    <form method="post" asp-controller="AdminAccounts" asp-action="Create" class="card p-5">
         <div asp-validation-summary="ModelOnly" class="text-sm text-danger-ink mb-4 empty:hidden"></div>
+        <p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
 
         <div class="grid gap-4 md:grid-cols-2">
             <div class="md:col-span-2">
-                <label asp-for="EmployeeId" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="EmployeeId" class="block text-sm font-semibold mb-1 req"></label>
                 <select asp-for="EmployeeId" class="input">
                     <option value="">@L["Account_Employee_Unset"]</option>
                     @foreach (var employee in Model.Employees)
@@ -43,14 +44,14 @@ else
             </div>
 
             <div>
-                <label asp-for="Username" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="Username" class="block text-sm font-semibold mb-1 req"></label>
                 <input asp-for="Username" class="input" autocomplete="off" />
                 <span class="block text-xs text-muted mt-1">@L["Account_UsernameHint"]</span>
                 <span asp-validation-for="Username" class="block text-sm text-danger-ink min-h-5"></span>
             </div>
 
             <div>
-                <label asp-for="Role" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="Role" class="block text-sm font-semibold mb-1 req"></label>
                 <select asp-for="Role" class="input">
                     <option value="">@L["Account_Role_Unset"]</option>
                     @foreach (var role in WorkConstants.Roles.All)
@@ -62,14 +63,14 @@ else
             </div>
 
             <div>
-                <label asp-for="Password" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="Password" class="block text-sm font-semibold mb-1 req"></label>
                 <input asp-for="Password" class="input" autocomplete="new-password" />
                 <span class="block text-xs text-muted mt-1">@L["Password_LengthHint"]</span>
                 <span asp-validation-for="Password" class="block text-sm text-danger-ink min-h-5"></span>
             </div>
 
             <div>
-                <label asp-for="ConfirmPassword" class="block text-sm font-semibold mb-1"></label>
+                <label asp-for="ConfirmPassword" class="block text-sm font-semibold mb-1 req"></label>
                 <input asp-for="ConfirmPassword" class="input" autocomplete="new-password" />
                 <span asp-validation-for="ConfirmPassword" class="block text-sm text-danger-ink min-h-5"></span>
             </div>

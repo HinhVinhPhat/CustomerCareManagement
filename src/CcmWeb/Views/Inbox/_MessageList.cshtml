@@ -1,0 +1,14 @@
+@model ConversationViewModel
+<div class="chat-list" data-chat-list aria-live="polite">
+    @if (Model.Messages.Count == 0)
+    {
+        <p class="text-sm text-muted text-center py-8" data-chat-empty>@L["Chat_NoMessages"]</p>
+    }
+    else
+    {
+        @foreach (var message in Model.Messages)
+        {
+            <partial name="_ChatBubble" model="message" />
+        }
+    }
+</div>

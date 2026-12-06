@@ -1,0 +1,42 @@
+@model ContractDetailViewModel
+<section class="card overflow-hidden mb-4">
+    <div class="overflow-x-auto">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>@L["Contract_Product"]</th>
+                    <th>@L["Contract_Type"]</th>
+                    <th class="num">@L["Contract_Quantity"]</th>
+                    <th class="num">@L["Contract_UnitPrice"]</th>
+                    <th class="num">@L["Contract_TaxRate"]</th>
+                    <th class="num">@L["Contract_SubTotal"]</th>
+                    <th class="num">@L["Contract_TaxAmount"]</th>
+                    <th class="num">@L["Contract_LineTotal"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var line in Model.Lines)
+                {
+                    <tr>
+                        <td>@line.ProductName</td>
+                        <td>@L.Label("ProductType", line.ProductType)</td>
+                        <td class="num">@line.Quantity</td>
+                        <td class="num">@Utils.FormatMoney(line.UnitPrice)</td>
+                        <td class="num">@line.TaxRate.ToString("0.##", CultureInfo.CurrentUICulture)%</td>
+                        <td class="num">@Utils.FormatMoney(line.LineSubTotal)</td>
+                        <td class="num">@Utils.FormatMoney(line.LineTaxAmount)</td>
+                        <td class="num">@Utils.FormatMoney(line.LineTotal)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5" class="text-right font-semibold">@L["Contract_TotalValue"]</td>
+                    <td class="num">@Utils.FormatMoney(Model.Header.SubTotal)</td>
+                    <td class="num">@Utils.FormatMoney(Model.Header.TaxAmount)</td>
+                    <td class="num font-semibold">@Utils.FormatMoney(Model.Header.TotalValue)</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</section>

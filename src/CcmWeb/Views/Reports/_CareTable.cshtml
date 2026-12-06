@@ -4,9 +4,9 @@
         <thead>
             <tr>
                 <th>@L["Reports_Care_Month"]</th>
-                @foreach (var type in WorkConstants.CareTypes.All)
+                @foreach (var type in Model.Types)
                 {
-                    <th class="text-right">@L.Label("CareType", type)</th>
+                    <th class="text-right">@L.LabelOrCode("CareType", type)</th>
                 }
                 <th class="text-right">@L["Reports_Care_Total"]</th>
                 <th class="text-right">@L["Reports_Care_Survey"]</th>
@@ -19,9 +19,9 @@
                     <td data-label="@L["Reports_Care_Month"]">
                         @CultureInfo.CurrentUICulture.DateTimeFormat.GetMonthName(row.Month)
                     </td>
-                    @foreach (var type in WorkConstants.CareTypes.All)
+                    @foreach (var type in Model.Types)
                     {
-                        <td class="num" data-label="@L.Label("CareType", type)">
+                        <td class="num" data-label="@L.LabelOrCode("CareType", type)">
                             @row.Counts.GetValueOrDefault(type)
                         </td>
                     }
@@ -35,9 +35,9 @@
         <tfoot>
             <tr class="font-bold">
                 <td data-label="@L["Reports_Care_Month"]">@L["Reports_Care_Total"]</td>
-                @foreach (var type in WorkConstants.CareTypes.All)
+                @foreach (var type in Model.Types)
                 {
-                    <td class="num" data-label="@L.Label("CareType", type)">
+                    <td class="num" data-label="@L.LabelOrCode("CareType", type)">
                         @Model.Rows.Sum(row => row.Counts.GetValueOrDefault(type))
                     </td>
                 }

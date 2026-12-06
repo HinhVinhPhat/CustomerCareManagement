@@ -36,7 +36,7 @@ public sealed class ContractFormViewModel
     public DateOnly EndDate { get; set; }
 
     [Display(Name = "Contract_Status")]
-    public string Status { get; set; } = WorkConstants.ContractStatus.Active;
+    public string Status { get; set; } = WorkConstants.ContractStatus.Draft;
 
     [StringLength(500, ErrorMessage = "Validation_ContractNoteTooLong")]
     [Display(Name = "Contract_Note")]
@@ -51,8 +51,6 @@ public sealed class ContractFormViewModel
     public IReadOnlyList<CustomerOption> Customers { get; set; } = [];
     public IReadOnlyList<EmployeeOption> Staff { get; set; } = [];
     public IReadOnlyList<ProductOption> Products { get; set; } = [];
-
-    public bool IsPending => Status == WorkConstants.ContractStatus.Pending;
 }
 
 /// <summary>A customer a contract can belong to.</summary>
@@ -66,8 +64,18 @@ public sealed class ContractDetailViewModel
 {
     public required ContractHeader Header { get; init; }
     public IReadOnlyList<ContractLineRow> Lines { get; init; } = [];
+    public IReadOnlyList<ContractEventRow> Events { get; init; } = [];
     public IReadOnlyList<ContractAuditRow> Audit { get; init; } = [];
+
+    /// <summary>Attachments of the contract (file 08); never carries the bytes.</summary>
+    public IReadOnlyList<ContractFileRow> Files { get; init; } = [];
+    public ContractInvoiceRow? Invoice { get; init; }
     public DateOnly? SuggestedRenewDate { get; init; }
+
+    /// <summary>The action behind the "confirm/reject payment" buttons, when a payment is waiting.</summary>
+    public bool HasPaymentToDecide =>
+        Header.Status == WorkConstants.ContractStatus.PaymentSubmitted
+        && Invoice?.PaymentStatus == WorkConstants.PaymentStatus.Submitted;
 }
 
 /// <summary>The header of a contract: the facts that do not change with its lines.</summary>
@@ -81,6 +89,11 @@ public sealed record ContractHeader(
     DateOnly SignDate,
     DateOnly EndDate,
     int? DaysRemaining,
+    decimal SubTotal,
+    decimal TaxAmount,
     decimal TotalValue,
     string Status,
-    string? Note);
+    string? Note,
+    DateOnly? SentDate,
+    DateOnly? RespondedDate,
+    string? RejectReason);

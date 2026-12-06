@@ -1,0 +1,77 @@
+@model PaymentSettingsViewModel
+<section class="card overflow-hidden">
+    @if (Model.Accounts.Count == 0)
+    {
+        <div class="p-8 text-center">
+            <i class="fa-solid fa-building-columns text-2xl text-muted" aria-hidden="true"></i>
+            <p class="mt-2 font-semibold">@L["Payment_NoAccounts"]</p>
+            <p class="text-sm text-muted mt-1">@L["Payment_NoAccountsHint"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["Payment_Bank"]</th>
+                        <th>@L["Payment_AccountNumber"]</th>
+                        <th>@L["Payment_AccountHolder"]</th>
+                        <th>@L["Payment_State"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var account in Model.Accounts)
+                    {
+                        <tr>
+                            <td data-label="@L["Payment_Bank"]">
+                                @account.ShortName
+                                <span class="text-sm text-muted">(@account.BankBin)</span>
+                            </td>
+                            <td data-label="@L["Payment_AccountNumber"]" class="num">@account.AccountNumber</td>
+                            <td data-label="@L["Payment_AccountHolder"]">@account.AccountHolder</td>
+                            <td data-label="@L["Payment_State"]">
+                                <span class="flex flex-wrap gap-1">
+                                    <span class="badge @(account.IsDefault ? "b-success" : "b-neutral")">
+                                        @(account.IsDefault ? L["Payment_Default"].Value : L["Payment_NotDefault"].Value)
+                                    </span>
+                                    <span class="badge @(account.IsActive ? "b-info" : "b-danger")">
+                                        @(account.IsActive ? L["Payment_Active"].Value : L["Payment_Inactive"].Value)
+                                    </span>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    @if (account.IsActive && !account.IsDefault)
+                                    {
+                                        <form method="post" asp-controller="PaymentSettings" asp-action="SetDefault" asp-route-id="@account.AccountId">
+                                            <button type="submit" class="btn">@L["Payment_SetDefault"]</button>
+                                        </form>
+                                    }
+                                    <button type="button" class="btn" data-open-account data-mode="edit"
+                                            data-id="@account.AccountId"
+                                            data-bank="@account.BankBin"
+                                            data-number="@account.AccountNumber"
+                                            data-holder="@account.AccountHolder"
+                                            data-default="@account.IsDefault.ToString().ToLowerInvariant()">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i> @L["Common_Edit"]
+                                    </button>
+                                    <form method="post" asp-controller="PaymentSettings" asp-action="Toggle" asp-route-id="@account.AccountId"
+                                          data-confirm
+                                          data-confirm-title="@(account.IsActive ? L["Payment_LockTitle"].Value : L["Payment_UnlockTitle"].Value)"
+                                          data-confirm-body="@(account.IsActive ? L["Payment_LockBody"].Value : L["Payment_UnlockBody"].Value)">
+                                        <input type="hidden" name="active" value="@((!account.IsActive).ToString().ToLowerInvariant())" />
+                                        <button type="submit" class="btn @(account.IsActive ? "btn-danger" : null)">
+                                            @(account.IsActive ? L["Payment_Lock"].Value : L["Payment_Unlock"].Value)
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

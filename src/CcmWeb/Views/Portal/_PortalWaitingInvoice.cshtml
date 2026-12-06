@@ -1,0 +1,11 @@
+@* The customer accepted and the contract waits for payment, but the company has not issued the
+   invoice yet: say what happens next instead of leaving the page with nothing to do. *@
+<section class="card p-5 mb-4 border-primary/40">
+    <h2 class="font-semibold mb-1">
+        <i class="fa-solid fa-hourglass-half text-primary" aria-hidden="true"></i> @L["Portal_WaitingInvoice"]
+    </h2>
+    <p class="text-sm text-muted">@L["Portal_WaitingInvoiceHint"]</p>
+    <a href="/portal/contracts/@Model.Detail.Header.ContractId" class="btn mt-4">
+        <i class="fa-solid fa-rotate"></i> @L["Portal_Reload"]
+    </a>
+</section>

@@ -29,10 +29,16 @@ public static class Utils
     /// <summary>Claim holding <c>EMPLOYEE.EmployeeID</c>; the audit-log interceptor reads it.</summary>
     public const string EmployeeIdClaim = "employeeID";
 
+    /// <summary>The customer a portal cookie belongs to; never set on an employee cookie.</summary>
+    public const string CustomerIdClaim = "customerID";
+
     // ------------------------------------------------------------------ claims
 
     public static int? GetEmployeeID(this ClaimsPrincipal? user) =>
         int.TryParse(user?.FindFirst(EmployeeIdClaim)?.Value, out var id) ? id : null;
+
+    public static int? GetCustomerID(this ClaimsPrincipal? user) =>
+        int.TryParse(user?.FindFirst(CustomerIdClaim)?.Value, out var id) ? id : null;
 
     public static int? GetAccountID(this ClaimsPrincipal? user) =>
         int.TryParse(user?.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var id) ? id : null;
@@ -52,6 +58,16 @@ public static class Utils
     /// </summary>
     public static LocalizedString Label(this IStringLocalizer localizer, string group, string? code) =>
         localizer[$"{group}_{code}"];
+
+    /// <summary>
+    /// A code's label, or the code itself when the resource key is missing. The care type list is
+    /// now edited by a Manager, so a type added at run time has no key yet and must still read well.
+    /// </summary>
+    public static string LabelOrCode(this IStringLocalizer localizer, string group, string? code)
+    {
+        var label = localizer.Label(group, code);
+        return label.ResourceNotFound ? code ?? string.Empty : label.Value;
+    }
 
     // ------------------------------------------------------------------ formatting
     // The display format follows the UI language the user picked, never the server's culture.
@@ -73,6 +89,17 @@ public static class Utils
     /// </summary>
     public static string FormatScore(double value) =>
         value.ToString("0.0", CultureInfo.CurrentUICulture);
+
+    /// <summary>
+    /// Attachment size for the file list: bytes under 1 KB, then KB, then MB with one decimal. The
+    /// unit is a plain suffix (not localised) and the number follows the current culture's separator.
+    /// </summary>
+    public static string FormatFileSize(long bytes) => bytes switch
+    {
+        < 1024 => $"{bytes} B",
+        < 1024 * 1024 => $"{bytes / 1024.0:0.#} KB",
+        _ => $"{bytes / (1024.0 * 1024.0):0.#} MB",
+    };
 
     /// <summary>Dates keep <c>dd/MM/yyyy</c> in both languages, so a Vietnamese reader is never in doubt.</summary>
     public static string FormatDate(DateOnly? value) =>
@@ -191,7 +218,9 @@ public static class Utils
     /// <summary>The testable core of <see cref="TranslateSqlError"/>, free of the exception chain.</summary>
     public static string? TranslateSqlNumber(int number, string message) => number switch
     {
-        >= 50001 and <= 50015 => ProcedureErrorKey(number),
+        >= 50001 and <= 50031 => ProcedureErrorKey(number),
+        >= 50032 and <= 50040 => CareErrorKey(number),
+        >= 50050 and <= 50059 => ChatErrorKey(number),
         547 => TranslateConstraintErrorKey(message),
         2601 or 2627 => TranslateDuplicateErrorKey(message),
         _ => null
@@ -215,6 +244,52 @@ public static class Utils
         50013 => "Error_ContractNotFound",
         50014 => "Error_ContractStatusForbids",
         50015 => "Error_DateInvalid",
+        50016 => "Error_ContractStatusForbids",
+        50017 => "Error_ReasonRequired",
+        50018 => "Error_InvoiceNotFound",
+        50019 => "Error_InvoiceAlreadyOpen",
+        50020 => "Error_PaymentNotFound",
+        50021 => "Error_PaymentNotPending",
+        50022 => "Error_NotOwner",
+        50023 => "Error_ServiceRequestNotFound",
+        50024 => "Error_ServiceRequestStatusInvalid",
+        50025 => "Error_SurveyScoreOnly",
+        50026 => "Error_CareTypeInUse",
+        50027 => "Error_ServiceTypeInUse",
+        50028 => "Error_CompanyBankMissing",
+        50029 => "Error_PaymentAmountInvalid",
+        50030 => "Error_CustomerAccountExists",
+        50031 => "Error_CustomerEmailTaken",
+        _ => "Error_Unexpected"
+    };
+
+    /// <summary>
+    /// Message key for each <c>THROW</c> code of the chat file (<c>database/06_PortalChat.sql</c>).
+    /// 50003 / 50006 keep the keys they already had, because those codes are reused from file 02.
+    /// </summary>
+    public static string ChatErrorKey(int number) => number switch
+    {
+        50050 => "Error_ChatConversationNotFound",
+        50051 => "Error_ChatConversationClosed",
+        50052 => "Error_ChatAlreadyOpen",
+        50053 => "Error_ChatNotAssignee",
+        50054 => "Error_ChatBodyInvalid",
+        50055 => "Error_ChatWrongCustomer",
+        _ => "Error_Unexpected"
+    };
+
+    /// <summary>Message key for each <c>THROW</c> code of the care enhancement file (<c>database/07</c>).</summary>
+    public static string CareErrorKey(int number) => number switch
+    {
+        50032 => "Error_CareTaskNotFound",
+        50033 => "Error_CareTaskNotPlanned",
+        50034 => "Error_DateInPast",
+        50035 => "Error_ContactPersonInvalid",
+        50036 => "Error_SurveySourceInvalid",
+        50037 => "Error_SurveyExists",
+        50038 => "Error_ReasonRequired",
+        50039 => "Error_LinkWrongCustomer",
+        50040 => "Error_CareTypeInvalid",
         _ => "Error_Unexpected"
     };
 
@@ -234,6 +309,20 @@ public static class Utils
             ? "Error_CustomerBirthDateInvalid"
         : message.Contains("CHK_Care_SatisfactionScore", StringComparison.Ordinal)
             ? "Error_SurveyScoreOnly"
+        : message.Contains("CHK_Care_ScoreDone", StringComparison.Ordinal)
+            ? "Error_SurveyScoreOnly"
+        : message.Contains("CHK_Care_PlannedShape", StringComparison.Ordinal)
+          || message.Contains("CHK_Care_DoneShape", StringComparison.Ordinal)
+          || message.Contains("CHK_Care_CancelShape", StringComparison.Ordinal)
+          || message.Contains("CHK_Care_Status", StringComparison.Ordinal)
+            ? "Error_CareTaskShapeInvalid"
+        : message.Contains("CHK_Survey_OneSource", StringComparison.Ordinal)
+            ? "Error_SurveySourceInvalid"
+        : message.Contains("CHK_Survey_Csat", StringComparison.Ordinal)
+          || message.Contains("CHK_Survey_Nps", StringComparison.Ordinal)
+            ? "Error_SurveyScoreInvalid"
+        : message.Contains("CHK_Contact_Direction", StringComparison.Ordinal)
+            ? "Error_ContactDirectionInvalid"
         : message.Contains("CHK_Care_NextAppointment", StringComparison.Ordinal)
             ? "Error_NextAppointmentBeforeCare"
         : message.Contains("CHK_Feedback_DueDate", StringComparison.Ordinal)
@@ -256,6 +345,10 @@ public static class Utils
             ? "Error_ProductPriceInvalid"
         : message.Contains("CHK_Account_Role", StringComparison.Ordinal)
             ? "Error_AccountRoleInvalid"
+        : message.Contains("CHK_Message_Body", StringComparison.Ordinal)
+            ? "Error_ChatBodyInvalid"
+        : message.Contains("CHK_Conversation_Status", StringComparison.Ordinal)
+            ? "Error_ChatConversationClosed"
         : message.Contains("FOREIGN KEY", StringComparison.OrdinalIgnoreCase)
           || message.Contains("REFERENCE constraint", StringComparison.OrdinalIgnoreCase)
             ? "Error_RecordReferenced"
@@ -268,5 +361,11 @@ public static class Utils
             ? "Error_SettingAlreadyExists"
         : message.Contains("UX_Employee_DepartmentManager", StringComparison.Ordinal)
             ? "Error_DepartmentHasManager"
+        : message.Contains("UX_Conversation_OpenCustomer", StringComparison.Ordinal)
+            ? "Error_ChatAlreadyOpen"
+        : message.Contains("UX_Survey_", StringComparison.Ordinal)
+            ? "Error_SurveyExists"
+        : message.Contains("UX_Care_RuleEvent", StringComparison.Ordinal)
+            ? "Error_CareTaskDuplicate"
             : "Error_DuplicateData";
 }

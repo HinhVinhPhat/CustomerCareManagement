@@ -1,0 +1,72 @@
+@model PortalNotificationSummaryViewModel
+@* The customer's own bell: counts and items come from the customer's contracts, invoices and service
+   requests only. A group that could not be read is hidden and not counted (same rule as the staff
+   bell). *@
+<div class="relative" id="bell">
+    <button type="button" id="bellBtn" class="btn relative" aria-label="@L["Bell_Notifications"]"
+            aria-haspopup="true" aria-expanded="false">
+        <i class="fa-solid fa-bell"></i>
+        @if (Model.Total > 0)
+        {
+            <span class="absolute -top-1 -right-1 bg-danger text-white text-[11px] rounded-full w-5 h-5 grid place-items-center">@Model.Total</span>
+        }
+    </button>
+
+    <div id="bellPanel" class="hidden absolute right-0 mt-2 w-80 card p-3 text-sm shadow-lg">
+        <div class="font-semibold mb-2">@L["Bell_NeedsAttention"]</div>
+
+        @if (Model.Groups.Count == 0 || Model.Total == 0)
+        {
+            <p class="text-sm text-muted py-3">@L["Bell_Empty"]</p>
+        }
+        else
+        {
+            <ul class="space-y-3">
+                @foreach (var group in Model.Groups)
+                {
+                    <li>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-medium">
+                                <i class="fa-solid @group.Icon text-muted mr-2"></i>@L[group.TitleKey]
+                            </span>
+                            <span class="badge b-neutral">@group.Count</span>
+                        </div>
+
+                        @if (group.Items.Count == 0)
+                        {
+                            <p class="text-xs text-muted pl-6">@L["Bell_None"]</p>
+                        }
+                        else
+                        {
+                            <ul class="space-y-1 pl-6">
+                                @foreach (var item in group.Items)
+                                {
+                                    <li class="text-xs">
+                                        @if (item.Link is not null)
+                                        {
+                                            <a href="@item.Link" class="font-medium hover:underline">@item.Title</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="font-medium">@item.Title</span>
+                                        }
+                                        <span class="text-muted">· @item.Detail</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+
+                        @if (group.Count > group.Items.Count)
+                        {
+                            <a href="@group.Url" class="block text-xs text-primary mt-1 pl-6">
+                                @L["Common_ViewAll"]
+                            </a>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+
+        <p class="mt-3 text-xs text-muted">@L["Bell_DetailNote"]</p>
+    </div>
+</div>

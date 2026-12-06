@@ -1,0 +1,25 @@
+@model ContractDetailViewModel
+@if (Model.Events.Count > 0)
+{
+    <section class="card p-5">
+        <h2 class="font-semibold mb-3">@L["Contract_EventTimeline"]</h2>
+        @* The event's own Detail column is raw English written by the procedures, so the portal shows
+           the coded event type and who did it, never that text. *@
+        <ol class="timeline">
+            @foreach (var entry in Model.Events)
+            {
+                <li class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold">@L.Label("Contract_Event", entry.EventType)</span>
+                        <span class="text-sm text-muted">@Utils.FormatDateTime(entry.EventTime)</span>
+                        <span class="text-sm text-muted">
+                            <i class="fa-solid fa-user text-xs" aria-hidden="true"></i>
+                            @(entry.ActorName ?? L.Label("Contract_Actor", entry.ActorType))
+                        </span>
+                    </div>
+                </li>
+            }
+        </ol>
+    </section>
+}

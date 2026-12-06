@@ -183,8 +183,31 @@ public sealed class DashboardService(
             careError = BlockError(ex);
         }
 
+        DashboardExtraCounts? extra = null;
+        string? extraError = null;
+
+        try
+        {
+            // Ba con số của M10, đếm trên view có sẵn; Support cũng đọc được vw_ContractInfo.
+            extra = new DashboardExtraCounts(
+                await db.VwContractInfos.AsNoTracking()
+                    .CountAsync(view => view.Status == WorkConstants.ContractStatus.Sent, ct),
+                await db.VwContractInfos.AsNoTracking()
+                    .CountAsync(view => view.Status == WorkConstants.ContractStatus.AwaitingPayment, ct),
+                await db.VwServiceRequestInfos.AsNoTracking()
+                    .CountAsync(view => view.Status == WorkConstants.ServiceRequestStatus.New
+                                     || view.Status == WorkConstants.ServiceRequestStatus.InProgress, ct));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "The extra dashboard counts failed.");
+            extraError = BlockError(ex);
+        }
+
         return new DashboardViewModel
         {
+            Extra = extra,
+            ExtraErrorKey = extraError,
             Year = selectedYear,
             Years = years,
             Summary = summary,

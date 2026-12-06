@@ -24,6 +24,12 @@ public sealed class DashboardSummaryRow
     [Column(TypeName = "decimal(18,2)")]
     public decimal RevenueThisYear { get; set; }
 
+    [Column(TypeName = "decimal(18,2)")]
+    public decimal SubTotalThisYear { get; set; }
+
+    [Column(TypeName = "decimal(18,2)")]
+    public decimal TaxThisYear { get; set; }
+
     /// <summary>Không có lần khảo sát nào trong 180 ngày thì cột này là NULL.</summary>
     [Column(TypeName = "decimal(4,2)")]
     public decimal? AvgSatisfaction180Days { get; set; }
@@ -36,6 +42,13 @@ public sealed class MonthlyRevenueRow
 
     public int ContractCount { get; set; }
 
+    [Column(TypeName = "decimal(18,2)")]
+    public decimal SubTotal { get; set; }
+
+    [Column(TypeName = "decimal(18,2)")]
+    public decimal TaxAmount { get; set; }
+
+    /// <summary>Sub-total plus VAT, the amount the dashboard chart has always shown.</summary>
     [Column(TypeName = "decimal(18,2)")]
     public decimal Revenue { get; set; }
 }

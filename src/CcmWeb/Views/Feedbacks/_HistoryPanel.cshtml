@@ -1,0 +1,52 @@
+@model FeedbackDetailViewModel
+<section class="card p-5 mt-4">
+    <h2 class="font-semibold mb-3">
+        <i class="fa-solid fa-timeline text-muted"></i> @L["Feedback_History"]
+    </h2>
+
+    @if (Model.History.Count == 0)
+    {
+        <p class="text-sm text-muted">@L["Feedback_NoHistory"]</p>
+    }
+    else
+    {
+        <ol class="feedback-history">
+            @foreach (var row in Model.History)
+            {
+                <li>
+                    <div class="text-xs text-muted">@Utils.FormatDateTime(row.ChangedTime)</div>
+                    <div class="text-sm">
+                        @if (row.OldStatus is null && row.OldEmployeeName is null)
+                        {
+                            <span>@L["Feedback_HistoryCreated", L.Label("FeedbackStatus", row.NewStatus)]</span>
+                        }
+                        else if (row.OldStatus != row.NewStatus)
+                        {
+                            <span>
+                                @L["Feedback_HistoryStatus",
+                                    L.Label("FeedbackStatus", row.OldStatus ?? row.NewStatus),
+                                    L.Label("FeedbackStatus", row.NewStatus)]
+                            </span>
+                        }
+                        @if (row.OldEmployeeName != row.NewEmployeeName)
+                        {
+                            <span class="block">
+                                @L["Feedback_HistoryAssignee",
+                                    row.OldEmployeeName ?? L["Feedback_Unassigned"],
+                                    row.NewEmployeeName ?? L["Feedback_Unassigned"]]
+                            </span>
+                        }
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(row.ChangedByName))
+                    {
+                        <div class="text-xs text-muted">@L["Feedback_ChangedBy", row.ChangedByName]</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(row.Note))
+                    {
+                        <p class="text-sm mt-1 whitespace-pre-line break-words">@row.Note</p>
+                    }
+                </li>
+            }
+        </ol>
+    }
+</section>

@@ -1,0 +1,163 @@
+@model CareConfigViewModel
+@* One dialog for both create and edit; the JS swaps the action and fills the fields from data-*.
+   When a submitted rule failed validation the controller sends it back inside Model.RuleForm, so
+   the dialog reopens with the typed values and each message sits under its own field. *@
+@{
+    var form = Model.RuleForm ?? new CareRuleFormViewModel();
+    var errors = Model.RuleErrors;
+    var activeChecked = Model.RuleForm is null || form.IsActive;
+    string? ErrorOf(string field) => errors.TryGetValue(field, out var key) ? L[key].Value : null;
+}
+<dialog id="careRuleDialog" class="confirm-dialog card p-5">
+    <h2 class="font-semibold" id="careRuleDialogTitle">@L["CareRule_Add"]</h2>
+    <form method="post" id="careRuleForm"
+          action="@(form.RuleId > 0 ? $"/admin/care-rules/{form.RuleId}/update" : "/admin/care-rules/create")"
+          class="mt-4 space-y-3">
+        <div>
+            <label class="block text-sm font-semibold mb-1 req" for="careRuleName">@L["CareRule_Name"]</label>
+            <input id="careRuleName" name="RuleName" class="input" maxlength="100" required
+                   value="@form.RuleName" />
+            @if (ErrorOf("RuleName") is { } nameError)
+            {
+                <p class="text-xs text-danger mt-1" role="alert">@nameError</p>
+            }
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+                <label class="block text-sm font-semibold mb-1 req" for="careRuleType">@L["Care_Type"]</label>
+                <select id="careRuleType" name="CareType" class="input" required>
+                    @foreach (var type in Model.CareTypes)
+                    {
+                        var label = L.Label("CareType", type.Name);
+                        <option value="@type.Name" selected="@(type.Name == form.CareType)">@(label.ResourceNotFound ? type.Name : label.Value)</option>
+                    }
+                </select>
+                @if (ErrorOf("CareType") is { } typeError)
+                {
+                    <p class="text-xs text-danger mt-1" role="alert">@typeError</p>
+                }
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1 req" for="careRuleEvent">@L["CareRule_Event"]</label>
+                <select id="careRuleEvent" name="TriggerEvent" class="input" required>
+                    @foreach (var trigger in WorkConstants.CareRuleEvents.All)
+                    {
+                        var label = L.Label("CareRuleEvent", trigger);
+                        <option value="@trigger" selected="@(trigger == form.TriggerEvent)">@(label.ResourceNotFound ? trigger : label.Value)</option>
+                    }
+                </select>
+                @if (ErrorOf("TriggerEvent") is { } eventError)
+                {
+                    <p class="text-xs text-danger mt-1" role="alert">@eventError</p>
+                }
+            </div>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+                <label class="block text-sm font-semibold mb-1" for="careRuleOffset">@L["CareRule_Offset"]</label>
+                <input id="careRuleOffset" name="OffsetDays" type="number" class="input"
+                       value="@form.OffsetDays" required />
+                @if (ErrorOf("OffsetDays") is { } offsetError)
+                {
+                    <p class="text-xs text-danger mt-1" role="alert">@offsetError</p>
+                }
+                <p class="text-xs text-muted mt-1" id="careRuleOffsetHint">@L["CareRule_OffsetHint"]</p>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1" for="careRuleTier">@L["CareRule_TierFilter"]</label>
+                <select id="careRuleTier" name="TierFilter" class="input">
+                    <option value="" selected="@(string.IsNullOrEmpty(form.TierFilter))">@L["CareRule_AllTiers"]</option>
+                    @foreach (var tier in WorkConstants.CustomerTiers.All)
+                    {
+                        <option value="@tier" selected="@(tier == form.TierFilter)">@L.Label("Tier", tier)</option>
+                    }
+                </select>
+                @if (ErrorOf("TierFilter") is { } tierError)
+                {
+                    <p class="text-xs text-danger mt-1" role="alert">@tierError</p>
+                }
+            </div>
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="IsActive" value="true" id="careRuleActive" checked="@activeChecked" />
+            @L["CareRule_IsActiveHint"]
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+            <button type="button" class="btn" data-close-carerule>@L["Common_Cancel"]</button>
+            <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    (function () {
+        var dialog = document.getElementById('careRuleDialog');
+        var form = document.getElementById('careRuleForm');
+        var title = document.getElementById('careRuleDialogTitle');
+        var name = document.getElementById('careRuleName');
+        var type = document.getElementById('careRuleType');
+        var eventSelect = document.getElementById('careRuleEvent');
+        var offset = document.getElementById('careRuleOffset');
+        var tier = document.getElementById('careRuleTier');
+        var active = document.getElementById('careRuleActive');
+        var titleCreate = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["CareRule_Add"].Value));
+        var titleEdit = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["CareRule_Edit"].Value));
+
+        // Keep the input range in step with the event, so the browser refuses an impossible offset
+        // before the form is posted (the server and the CHECK constraint repeat the rule).
+        var ranges = {
+            Birthday: [-30, 30],
+            ContractActivated: [0, 365],
+            ContractExpiring: [-365, 0],
+            FeedbackResolved: [0, 365],
+            NoRecentCare: [0, 0]
+        };
+
+        function applyRange() {
+            var range = ranges[eventSelect.value] || [-365, 365];
+            offset.min = range[0];
+            offset.max = range[1];
+        }
+
+        eventSelect.addEventListener('change', applyRange);
+
+        document.querySelectorAll('[data-open-carerule]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var edit = btn.getAttribute('data-mode') === 'edit';
+                if (edit) {
+                    form.action = '/admin/care-rules/' + btn.getAttribute('data-id') + '/update';
+                    title.textContent = titleEdit;
+                    name.value = btn.getAttribute('data-name');
+                    type.value = btn.getAttribute('data-type');
+                    eventSelect.value = btn.getAttribute('data-event');
+                    offset.value = btn.getAttribute('data-offset');
+                    tier.value = btn.getAttribute('data-tier') || '';
+                    active.checked = btn.getAttribute('data-active') === 'true';
+                } else {
+                    // Start from blank even when the markup still holds a rejected submission.
+                    form.action = '/admin/care-rules/create';
+                    title.textContent = titleCreate;
+                    name.value = '';
+                    type.selectedIndex = 0;
+                    eventSelect.selectedIndex = 0;
+                    offset.value = '0';
+                    tier.value = '';
+                    active.checked = true;
+                }
+                applyRange();
+                dialog.showModal();
+            });
+        });
+
+        var close = document.querySelector('[data-close-carerule]');
+        if (close) close.addEventListener('click', function () { dialog.close(); });
+
+        // The controller sent a rejected rule back: reopen the same dialog with the typed values.
+        var reopening = @(Model.OpenRuleDialog ? "true" : "false");
+        if (reopening) {
+            title.textContent = @(form.RuleId > 0 ? "titleEdit" : "titleCreate");
+            applyRange();
+            dialog.showModal();
+        }
+    })();
+</script>

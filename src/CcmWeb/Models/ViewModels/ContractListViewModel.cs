@@ -17,14 +17,41 @@ public sealed record ContractListRow(
     string Status,
     string? Note);
 
-/// <summary>One product line of a contract: <c>vw_ContractDetail</c>.</summary>
+/// <summary>One product line of a contract: <c>vw_ContractDetail</c>, with the VAT snapshot.</summary>
 public sealed record ContractLineRow(
     int ProductId,
     string ProductName,
     string ProductType,
     int Quantity,
     decimal UnitPrice,
-    decimal? LineTotal);
+    decimal TaxRate,
+    decimal LineSubTotal,
+    decimal LineTaxAmount,
+    decimal LineTotal);
+
+/// <summary>One entry of the contract timeline: <c>CONTRACT_EVENT</c> plus the actor's name.</summary>
+public sealed record ContractEventRow(
+    DateTime EventTime,
+    string EventType,
+    string ActorType,
+    string? ActorName,
+    string? Detail);
+
+/// <summary>The newest invoice of a contract and its last payment attempt (<c>vw_InvoiceInfo</c>).</summary>
+public sealed record ContractInvoiceRow(
+    int InvoiceId,
+    string InvoiceNo,
+    DateOnly IssuedDate,
+    DateOnly DueDate,
+    decimal SubTotal,
+    decimal TaxAmount,
+    decimal TotalAmount,
+    string Status,
+    int? PaymentId,
+    string? PaymentStatus,
+    DateTime? SubmittedTime,
+    string? PaymentFileName,
+    string? RejectReason);
 
 /// <summary>One entry of the audit log for a contract.</summary>
 public sealed record ContractAuditRow(

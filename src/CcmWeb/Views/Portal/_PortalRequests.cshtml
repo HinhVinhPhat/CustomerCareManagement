@@ -1,0 +1,59 @@
+@model IReadOnlyList<PortalRequestRow>
+@if (Model.Count == 0)
+{
+    <p class="px-4 py-6 text-sm text-muted">@L["Portal_NoRequests"]</p>
+}
+else
+{
+    <div class="overflow-x-auto">
+        <table class="tbl tbl-cards">
+            <thead>
+                <tr>
+                    <th>@L["Portal_RequestCode"]</th>
+                    <th>@L["Portal_RequestType"]</th>
+                    <th>@L["Portal_RequestTitle"]</th>
+                    <th>@L["Feedback_Priority"]</th>
+                    <th>@L["Common_Status"]</th>
+                    <th>@L["Feedback_CreatedTime"]</th>
+                    <th class="text-right">@L["Common_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        <td data-label="@L["Portal_RequestCode"]" class="font-semibold">
+                            <a href="/portal/requests/@request.RequestId" class="hover:text-primary">#@request.RequestId</a>
+                        </td>
+                        <td data-label="@L["Portal_RequestType"]">@request.TypeName</td>
+                        <td data-label="@L["Portal_RequestTitle"]">@request.Title</td>
+                        <td data-label="@L["Feedback_Priority"]">
+                            <partial name="_Badge" model="BadgeModel.Priority(request.Priority)" />
+                        </td>
+                        <td data-label="@L["Common_Status"]">
+                            <partial name="_Badge" model="BadgeModel.ServiceRequestStatus(request.Status)" />
+                        </td>
+                        <td data-label="@L["Feedback_CreatedTime"]">@Utils.FormatDate(DateOnly.FromDateTime(request.CreatedTime))</td>
+                        <td data-label="@L["Common_Actions"]" class="text-right">
+                            <a href="/portal/requests/@request.RequestId" class="btn !py-1 !px-2.5 !text-xs">
+                                <i class="fa-solid fa-eye"></i> @L["Common_View"]
+                            </a>
+                            @if (request.Status == WorkConstants.ServiceRequestStatus.New)
+                            {
+                                <form method="post" asp-controller="Portal" asp-action="CancelRequest"
+                                      asp-route-id="@request.RequestId" class="inline"
+                                      data-confirm
+                                      data-confirm-title="@L["Portal_Request_CancelTitle"].Value"
+                                      data-confirm-body="@L["Portal_Request_CancelBody"].Value">
+                                    <button type="submit" class="btn btn-danger !py-1 !px-2.5 !text-xs">
+                                        <i class="fa-solid fa-ban"></i> @L["Portal_Request_Cancel"]
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

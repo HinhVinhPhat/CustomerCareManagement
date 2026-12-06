@@ -1,0 +1,26 @@
+@model CareTypeListViewModel
+@{
+    ViewData["Title"] = L["Nav_AdminCareTypes"];
+    ViewData["PageKey"] = "administration";
+}
+<header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Nav_AdminCareTypes"]</h1>
+        <p class="text-sm text-muted">@L["CareType_Subtitle"]</p>
+    </div>
+    <button type="button" class="btn btn-primary" data-open-caretype data-mode="create">
+        <i class="fa-solid fa-plus"></i> @L["CareType_Add"]
+    </button>
+</header>
+
+<partial name="_AdminTabs" model="@("caretypes")" />
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card mb-4">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+
+<partial name="~/Views/Admin/_CareTypeTable.cshtml" model="Model" />
+<partial name="~/Views/Admin/_CareTypeDialog.cshtml" model="Model" />

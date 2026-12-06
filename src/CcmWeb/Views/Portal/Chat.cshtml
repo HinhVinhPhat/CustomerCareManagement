@@ -1,0 +1,37 @@
+@model PortalChatViewModel
+@{
+    Layout = "_PortalLayout";
+    ViewData["Title"] = L["Portal_Nav_Chat"];
+    ViewData["PageKey"] = "portal-chat";
+}
+
+<header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Portal_Nav_Chat"]</h1>
+        <p class="text-sm text-muted mt-1">@L["Portal_Chat_Subtitle"]</p>
+    </div>
+    <span class="badge b-info" data-chat-status>@L[Model.StatusKey]</span>
+</header>
+
+<div data-chat
+     data-poll-url="/portal/chat/messages"
+     data-last-id="@Model.LastMessageId"
+     data-interval="12000"
+     data-new-message="@L["Portal_Chat_NewMessage"]">
+    @if (Model.ErrorKey is not null)
+    {
+        <section class="card">
+            <partial name="_BlockError" model="Model.ErrorKey" />
+        </section>
+    }
+    else
+    {
+        <section class="card overflow-hidden">
+            <partial name="_PortalChatPanel" model="Model" />
+        </section>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

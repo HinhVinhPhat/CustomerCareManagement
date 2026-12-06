@@ -17,6 +17,10 @@ public sealed class RevenueReportViewModel
     /// <summary>Tổng của 12 dòng, do ứng dụng cộng lại từ chính dữ liệu thủ tục trả về.</summary>
     public decimal Total => Rows.Sum(row => row.Revenue);
 
+    public decimal TotalSubTotal => Rows.Sum(row => row.SubTotal);
+
+    public decimal TotalTax => Rows.Sum(row => row.TaxAmount);
+
     public int ContractTotal => Rows.Sum(row => row.ContractCount);
 
     public string? ErrorKey { get; init; }
@@ -175,6 +179,12 @@ public sealed class CareReportViewModel
 
     public IReadOnlyList<CareMonthRow> Rows { get; init; } = [];
 
+    /// <summary>
+    /// The type columns: the active catalogue in display order, then any type that only appears in
+    /// old care records, so a locked or renamed type never silently hides its numbers.
+    /// </summary>
+    public IReadOnlyList<string> Types { get; init; } = [];
+
     public int TotalVisits => Rows.Sum(row => row.TotalVisits);
 
     /// <summary>Năm không có lần chăm sóc nào: vẫn hiện đủ 12 dòng 0 kèm lời nhắn.</summary>
@@ -210,3 +220,19 @@ public sealed record YearFilterModel(
 
 /// <summary>Nút xuất CSV của một tab: địa chỉ giữ đúng bộ lọc đang xem.</summary>
 public sealed record ExportLinkModel(string Url, string LabelKey);
+
+/// <summary>The care KPI tab: the monthly table plus the eight headline numbers.</summary>
+public sealed class CareKpiReportViewModel
+{
+    public int Year { get; init; }
+
+    public IReadOnlyList<int> Years { get; init; } = [];
+
+    public IReadOnlyList<CareKpiRow> Rows { get; init; } = [];
+
+    public CareDashboardRow? Dashboard { get; init; }
+
+    public string? ErrorKey { get; init; }
+
+    public bool HasData => Rows.Count > 0;
+}

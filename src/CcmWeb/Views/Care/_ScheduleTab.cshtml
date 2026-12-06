@@ -68,7 +68,7 @@ else
                                             <a href="tel:@row.Phone" class="hover:text-primary">@row.Phone</a>
                                         }
                                     </td>
-                                    <td data-label="@L["Care_Type"]">@L.Label("CareType", row.CareType)</td>
+                                    <td data-label="@L["Care_Type"]">@L.LabelOrCode("CareType", row.CareType)</td>
                                     <td data-label="@L["Common_Content"]" class="max-w-md break-words">@row.Content</td>
                                     <td data-label="@L["Care_NextAppointment"]" class="whitespace-nowrap">
                                         <span class="@(row.ScheduleStatus == WorkConstants.ScheduleStatus.Overdue ? "text-danger-ink font-semibold" : null)">
@@ -78,9 +78,9 @@ else
                                     @if (canCreate)
                                     {
                                         <td data-label="@L["Common_Actions"]" class="text-right">
-                                            <a href="@($"/care/create?customerId={row.CustomerId}&returnUrl={Uri.EscapeDataString("/care?tab=schedule")}")"
+                                            <a href="@($"/care/{row.CareId}")"
                                                class="btn !py-1 !px-2.5 !text-xs">
-                                                <i class="fa-solid fa-check"></i> @L["Care_MarkCared"]
+                                                <i class="fa-solid fa-check"></i> @L["Care_Task_Open"]
                                             </a>
                                         </td>
                                     }

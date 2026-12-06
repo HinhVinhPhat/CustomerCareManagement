@@ -1,0 +1,25 @@
+@model ConversationViewModel
+@if (Model.CanReply)
+{
+    <form method="post" action="/inbox/@Model.ConversationId/send" class="chat-reply" data-chat-form>
+        @Html.AntiForgeryToken()
+        <label class="sr-only" for="chatBody">@L["Chat_ReplyLabel"]</label>
+        <textarea id="chatBody" name="body" class="input" rows="2"
+                  maxlength="@WorkConstants.Chat.BodyMaxLength"
+                  placeholder="@L["Chat_ReplyPlaceholder"]" required>@Model.Draft</textarea>
+        <button type="submit" class="btn btn-primary shrink-0">
+            <i class="fa-solid fa-paper-plane"></i> @L["Chat_Send"]
+        </button>
+    </form>
+}
+else
+{
+    <div class="chat-reply">
+        <p class="text-sm text-muted">
+            <i class="fa-solid fa-lock"></i>
+            @(Model.Status == WorkConstants.ChatStatus.Closed
+                ? L["Chat_ClosedHint"].Value
+                : L["Chat_NotAssigneeHint"].Value)
+        </p>
+    </div>
+}

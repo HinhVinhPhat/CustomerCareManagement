@@ -1,0 +1,41 @@
+@model PortalChatViewModel
+<div class="px-4 py-3 border-b flex items-center gap-2 text-sm">
+    <i class="fa-solid fa-headset text-primary" aria-hidden="true"></i>
+    @if (!string.IsNullOrWhiteSpace(Model.AssignedName))
+    {
+        <span>@L["Portal_Chat_Staff", Model.AssignedName]</span>
+    }
+    else
+    {
+        <span>@L["Portal_Chat_Team"]</span>
+    }
+</div>
+
+<div class="chat-list" data-chat-list aria-live="polite">
+    @if (Model.Messages.Count == 0)
+    {
+        <div class="text-center py-8" data-chat-empty>
+            <i class="fa-solid fa-comment-dots text-3xl text-muted" aria-hidden="true"></i>
+            <p class="mt-3 font-semibold">@L["Portal_Chat_Empty"]</p>
+            <p class="text-sm text-muted mt-1">@L["Portal_Chat_EmptyHint"]</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var message in Model.Messages)
+        {
+            <partial name="_ChatBubble" model="message" />
+        }
+    }
+</div>
+
+<form method="post" action="/portal/chat/send" class="chat-reply" data-chat-form>
+    @Html.AntiForgeryToken()
+    <label class="sr-only" for="portalChatBody">@L["Portal_Chat_ReplyLabel"]</label>
+    <textarea id="portalChatBody" name="body" class="input" rows="2"
+              maxlength="@WorkConstants.Chat.BodyMaxLength"
+              placeholder="@L["Portal_Chat_Placeholder"]" required>@Model.Draft</textarea>
+    <button type="submit" class="btn btn-primary shrink-0">
+        <i class="fa-solid fa-paper-plane"></i> @L["Portal_Chat_Send"]
+    </button>
+</form>

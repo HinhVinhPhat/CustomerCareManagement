@@ -1,0 +1,41 @@
+@model ServiceRequestListViewModel
+@{
+    void SortHeader(string field, string labelKey)
+    {
+        var isCurrent = Model.Filter.Sort == field;
+        var icon = !isCurrent ? "fa-sort" : (Model.Filter.Desc ? "fa-sort-down" : "fa-sort-up");
+
+        <th>
+            <a href="/service-requests@(Model.Filter.SortQuery(field))" class="inline-flex items-center gap-1">
+                <span>@L[labelKey]</span>
+                <i class="fa-solid @icon @(isCurrent ? null : "text-muted")" aria-hidden="true"></i>
+            </a>
+        </th>
+    }
+}
+<div class="overflow-x-auto">
+    <table class="tbl tbl-cards">
+        <thead>
+            <tr>
+                @{
+                    SortHeader(ServiceRequestFilter.SortByPriority, "ServiceRequest_Priority");
+                    SortHeader(ServiceRequestFilter.SortByCustomer, "Common_Customer");
+                }
+                <th>@L["ServiceRequest_Type"]</th>
+                <th>@L["ServiceRequest_Title"]</th>
+                <th>@L["ServiceRequest_Status"]</th>
+                <th>@L["ServiceRequest_AssignedTo"]</th>
+                @{
+                    SortHeader(ServiceRequestFilter.SortByCreatedTime, "ServiceRequest_CreatedTime");
+                }
+                <th class="text-right">@L["Common_Actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <partial name="_Row" model="row" />
+            }
+        </tbody>
+    </table>
+</div>

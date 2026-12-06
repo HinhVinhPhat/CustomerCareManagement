@@ -19,5 +19,9 @@ public partial class VwCustomerRevenue
 
     public int? ContractCount { get; set; }
 
+    public decimal TotalSubTotal { get; set; }
+
+    public decimal TotalTax { get; set; }
+
     public decimal TotalValue { get; set; }
 }

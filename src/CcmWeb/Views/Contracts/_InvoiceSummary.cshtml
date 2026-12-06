@@ -1,0 +1,45 @@
+@model InvoicePageViewModel
+<section class="card p-5">
+    <h2 class="font-semibold mb-3">@L["Invoice_Summary"]</h2>
+    <dl class="grid gap-3 sm:grid-cols-2 text-sm">
+        <div>
+            <dt class="text-muted">@L["Contract_InvoiceNo"]</dt>
+            <dd class="font-semibold">@Model.Invoice.InvoiceNo</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["Contract_InvoiceIssuedDate"]</dt>
+            <dd>@Utils.FormatDate(Model.Invoice.IssuedDate)</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["Contract_InvoiceDueDate"]</dt>
+            <dd>@Utils.FormatDate(Model.Invoice.DueDate)</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["Contract_PaymentStatus"]</dt>
+            <dd>
+                @if (Model.Invoice.PaymentStatus is { } paymentStatus)
+                {
+                    <partial name="_Badge" model="BadgeModel.PaymentStatus(paymentStatus)" />
+                }
+                else
+                {
+                    <span class="text-muted">@L["Contract_NoPaymentYet"]</span>
+                }
+            </dd>
+        </div>
+    </dl>
+    <dl class="mt-4 border-t border-line pt-3 grid gap-2 sm:grid-cols-3 text-sm">
+        <div>
+            <dt class="text-muted">@L["Contract_SubTotal"]</dt>
+            <dd class="num">@Utils.FormatMoney(Model.Invoice.SubTotal)</dd>
+        </div>
+        <div>
+            <dt class="text-muted">@L["Contract_TaxAmount"]</dt>
+            <dd class="num">@Utils.FormatMoney(Model.Invoice.TaxAmount)</dd>
+        </div>
+        <div>
+            <dt class="text-muted font-semibold">@L["Contract_InvoiceTotal"]</dt>
+            <dd class="num font-semibold text-primary">@Utils.FormatMoney(Model.Invoice.TotalAmount)</dd>
+        </div>
+    </dl>
+</section>

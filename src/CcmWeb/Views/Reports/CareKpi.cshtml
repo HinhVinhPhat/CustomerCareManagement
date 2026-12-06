@@ -1,0 +1,71 @@
+@model CareKpiReportViewModel
+@{
+    ViewData["Title"] = L["Nav_Reports"];
+    ViewData["PageKey"] = "reports";
+
+    var yearFilter = new YearFilterModel("/reports/care-kpi", Model.Year, Model.Years);
+    var exportLink = new ExportLinkModel(
+        $"/reports/care-kpi/export?year={Model.Year}", "Reports_Kpi_Export");
+}
+<header class="mb-5">
+    <h1 class="text-2xl font-bold">@L["Nav_Reports"]</h1>
+    <p class="text-sm text-muted mt-1">@L["Reports_Kpi_Subtitle"]</p>
+</header>
+
+<partial name="_Tabs" model="WorkConstants.Reports.TabCareKpi" />
+
+<div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+    <partial name="_YearFilter" model="yearFilter" />
+    <partial name="_ExportButton" model="exportLink" />
+</div>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+else
+{
+    @if (Model.Dashboard is { } dash)
+    {
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-5">
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_TasksOverdue"]</p>
+                <p class="text-2xl font-bold @(dash.OverdueTasks > 0 ? "text-danger-ink" : null)">@dash.OverdueTasks</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_TasksToday"]</p>
+                <p class="text-2xl font-bold">@dash.TodayTasks</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_TasksNext7"]</p>
+                <p class="text-2xl font-bold">@dash.Next7DaysTasks</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_Neglected"]</p>
+                <p class="text-2xl font-bold @(dash.NeglectedCustomers > 0 ? "text-warning-ink" : null)">@dash.NeglectedCustomers</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_AtRisk"]</p>
+                <p class="text-2xl font-bold">@dash.AtRiskCustomers</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_SlaBreach"]</p>
+                <p class="text-2xl font-bold @(dash.FeedbackBreachingSla > 0 ? "text-danger-ink" : null)">@dash.FeedbackBreachingSla</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_Csat90"]</p>
+                <p class="text-2xl font-bold">@(dash.AvgCsat90Days?.ToString("0.0") ?? "—")</p>
+            </div>
+            <div class="card p-4">
+                <p class="text-xs text-muted">@L["Reports_Kpi_Nps90"]</p>
+                <p class="text-2xl font-bold">@(dash.Nps90Days?.ToString("0") ?? "—")</p>
+            </div>
+        </div>
+    }
+
+    <section class="card overflow-hidden">
+        <partial name="_CareKpiTable" model="Model" />
+    </section>
+}

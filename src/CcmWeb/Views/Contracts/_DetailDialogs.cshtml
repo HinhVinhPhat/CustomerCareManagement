@@ -1,0 +1,32 @@
+@model ContractDetailViewModel
+@* Renew dialog *@
+<dialog id="renewDialog" class="confirm-dialog card p-5">
+    <h2 class="font-semibold">@L["Contract_RenewTitle"]</h2>
+    <p class="text-sm text-muted mt-1">@L["Contract_RenewBody"]</p>
+    <form method="post" asp-controller="Contracts" asp-action="Renew" asp-route-id="@Model.Header.ContractId" class="mt-4">
+        <label class="block text-sm font-semibold mb-1" for="newEndDate">@L["Contract_NewEndDate"]</label>
+        <input id="newEndDate" name="newEndDate" type="date" class="input"
+               value="@(Model.SuggestedRenewDate?.ToString("yyyy-MM-dd"))" required />
+        <div class="flex justify-end gap-2 mt-4">
+            <button type="button" class="btn" data-close-renew>@L["Common_Cancel"]</button>
+            <button type="submit" class="btn btn-primary">@L["Common_Confirm"]</button>
+        </div>
+    </form>
+</dialog>
+
+@* Reject-payment dialog: the procedure demands a reason (50017). *@
+@if (Model.HasPaymentToDecide)
+{
+    <dialog id="rejectPaymentDialog" class="confirm-dialog card p-5">
+        <h2 class="font-semibold">@L["Contract_RejectPaymentTitle"]</h2>
+        <p class="text-sm text-muted mt-1">@L["Contract_RejectPaymentBody"]</p>
+        <form method="post" asp-controller="Contracts" asp-action="RejectPayment" asp-route-id="@Model.Header.ContractId" class="mt-4">
+            <label class="block text-sm font-semibold mb-1" for="rejectPaymentReason">@L["Contract_RejectPaymentReason"]</label>
+            <textarea id="rejectPaymentReason" name="reason" class="input" rows="3" maxlength="300" required></textarea>
+            <div class="flex justify-end gap-2 mt-4">
+                <button type="button" class="btn" data-close-reject>@L["Common_Cancel"]</button>
+                <button type="submit" class="btn btn-danger">@L["Contract_RejectPayment"]</button>
+            </div>
+        </form>
+    </dialog>
+}

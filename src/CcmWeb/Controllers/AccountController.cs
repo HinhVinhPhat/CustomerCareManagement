@@ -10,9 +10,14 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace CcmWeb.Controllers;
 
-/// <summary>Sign in, sign out (design.md 6.1). The profile page belongs to M06.</summary>
+/// <summary>
+/// Sign in, sign out (design.md 6.1). One form serves both sides: an employee name is checked
+/// against <c>ACCOUNT</c>, and when that yields nothing the same name is tried on
+/// <c>CUSTOMER_ACCOUNT</c> so a portal customer signs in here too and lands on <c>/portal</c>.
+/// </summary>
 public class AccountController(
     IAccountService accounts,
+    ICustomerPortalService portal,
     ISettingService settings,
     ILogger<AccountController> logger) : Controller
 {
@@ -22,7 +27,7 @@ public class AccountController(
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectToLocal(returnUrl);
+            return RedirectToLocal(returnUrl, User.IsInRole(WorkConstants.Roles.Customer));
         }
 
         return View(new LoginViewModel { ReturnUrl = returnUrl });
@@ -40,15 +45,38 @@ public class AccountController(
 
         var outcome = await accounts.AuthenticateAsync(model.Username, model.Password);
 
-        if (outcome.Result != LoginResult.Success)
+        if (outcome.Result == LoginResult.Success)
         {
-            ModelState.AddModelError(string.Empty, outcome.Result == LoginResult.Locked
-                ? "Error_AccountLocked"
-                : "Error_InvalidCredentials");
-            return View(model);
+            return await SignInEmployeeAsync(outcome.User!, model.ReturnUrl);
         }
 
-        var user = outcome.User!;
+        // The employee table has no such name, or the password did not match: try the portal. A
+        // locked or unapproved portal account is reported only after its password matched.
+        var customer = await portal.AuthenticateAsync(model.Username, model.Password);
+
+        switch (customer.Result)
+        {
+            case CustomerLoginResult.Success:
+                return await SignInCustomerAsync(customer.Customer!, model.ReturnUrl);
+
+            case CustomerLoginResult.Locked:
+                ModelState.AddModelError(string.Empty, "Error_AccountLocked");
+                return View(model);
+
+            case CustomerLoginResult.NotApproved:
+                ModelState.AddModelError(string.Empty, "Error_CustomerAccountNotApproved");
+                return View(model);
+
+            default:
+                ModelState.AddModelError(string.Empty, outcome.Result == LoginResult.Locked
+                    ? "Error_AccountLocked"
+                    : "Error_InvalidCredentials");
+                return View(model);
+        }
+    }
+
+    private async Task<IActionResult> SignInEmployeeAsync(AuthenticatedUser user, string? returnUrl)
+    {
         var identity = new ClaimsIdentity(
         [
             new Claim(ClaimTypes.NameIdentifier, user.AccountID.ToString()),
@@ -65,10 +93,30 @@ public class AccountController(
 
         await ApplyChosenSettingsAsync(user.EmployeeID);
 
-        return RedirectToLocal(model.ReturnUrl);
+        return RedirectToLocal(returnUrl, isCustomer: false);
+    }
+
+    private async Task<IActionResult> SignInCustomerAsync(AuthenticatedCustomer user, string? returnUrl)
+    {
+        var identity = new ClaimsIdentity(
+        [
+            new Claim(ClaimTypes.NameIdentifier, user.CustomerAccountId.ToString()),
+            new Claim(ClaimTypes.Name, user.FullName),
+            new Claim(ClaimTypes.Role, WorkConstants.Roles.Customer),
+            new Claim(Utils.CustomerIdClaim, user.CustomerId.ToString())
+        ], CookieAuthenticationDefaults.AuthenticationScheme);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(identity));
+
+        logger.LogInformation("Customer {CustomerAccountID} signed in to the portal.", user.CustomerAccountId);
+
+        return RedirectToLocal(returnUrl, isCustomer: true);
     }
 
     /// <summary>Sign out is a POST, never a link, so it cannot be triggered by a crafted image tag.</summary>
+    [Authorize(Policy = WorkConstants.AuthPolicies.SignedIn)]
     [HttpPost("/logout")]
     public async Task<IActionResult> Logout()
     {
@@ -77,10 +125,12 @@ public class AccountController(
     }
 
     /// <summary>Only a local return URL is honoured, so the login cannot be used as an open redirect.</summary>
-    private IActionResult RedirectToLocal(string? returnUrl) =>
+    private IActionResult RedirectToLocal(string? returnUrl, bool isCustomer) =>
         !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
             ? Redirect(returnUrl)
-            : RedirectToAction(nameof(HomeController.Index), "Home");
+            : isCustomer
+                ? Redirect("/portal")
+                : RedirectToAction(nameof(HomeController.Index), "Home");
 
     /// <summary>
     /// The language and the theme follow the account, not the browser: right after signing in the

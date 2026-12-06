@@ -26,9 +26,12 @@
         <label class="block text-sm font-semibold mb-1" for="type">@L["Care_Type"]</label>
         <select id="type" name="type" class="input">
             <option value="">@L["Care_AllTypes"]</option>
-            @foreach (var type in WorkConstants.CareTypes.All)
+            @foreach (var type in Model.CareTypes)
             {
-                <option value="@type" selected="@(type == filter.CareType)">@L.Label("CareType", type)</option>
+                var typeLabel = L.Label("CareType", type.Name);
+                <option value="@type.Name" selected="@(type.Name == filter.CareType)">
+                    @(typeLabel.ResourceNotFound ? type.Name : typeLabel.Value)
+                </option>
             }
         </select>
     </div>

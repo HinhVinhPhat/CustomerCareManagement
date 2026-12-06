@@ -14,7 +14,19 @@ public static class WorkConstants
         public const string Sales = "Sales";
         public const string Support = "Support";
 
+        /// <summary>Portal accounts only; never stored in <c>ACCOUNT.Role</c> (<c>CHK_Account_Role</c>).</summary>
+        public const string Customer = "Customer";
+
         public static readonly string[] All = [Manager, Sales, Support];
+    }
+
+    /// <summary>
+    /// Named authorization policies. <c>SignedIn</c> means "any authenticated principal, employee or
+    /// customer": sign-out uses it so a portal customer can still end the session.
+    /// </summary>
+    public static class AuthPolicies
+    {
+        public const string SignedIn = "SignedIn";
     }
 
     /// <summary>
@@ -79,6 +91,83 @@ public static class WorkConstants
         public const string Overdue = "Overdue";
         public const string Today = "Today";
         public const string Upcoming = "Upcoming";
+        public const string Later = "Later";
+    }
+
+    /// <summary>Values of <c>CARE.Status</c> (<c>CHK_Care_Status</c>): the lifecycle of a care task.</summary>
+    public static class CareStatus
+    {
+        public const string Planned = "Planned";
+        public const string Done = "Done";
+        public const string Cancelled = "Cancelled";
+
+        public static readonly string[] All = [Planned, Done, Cancelled];
+    }
+
+    /// <summary>Values of <c>CONTACT.Direction</c> (<c>CHK_Contact_Direction</c>).</summary>
+    public static class ContactDirection
+    {
+        public const string Inbound = "Inbound";
+        public const string Outbound = "Outbound";
+
+        public static readonly string[] All = [Inbound, Outbound];
+    }
+
+    /// <summary>Values of <c>FEEDBACK.Channel</c> (<c>CHK_Feedback_Channel</c>).</summary>
+    public static class FeedbackChannel
+    {
+        public const string Portal = "Portal";
+        public const string Phone = "Phone";
+        public const string Email = "Email";
+        public const string Zalo = "Zalo";
+        public const string InPerson = "InPerson";
+        public const string Survey = "Survey";
+        public const string Other = "Other";
+
+        public static readonly string[] All = [Portal, Phone, Email, Zalo, InPerson, Survey, Other];
+    }
+
+    /// <summary>Values of <c>CUSTOMER_SURVEY.Channel</c> (<c>CHK_Survey_Channel</c>).</summary>
+    public static class SurveyChannel
+    {
+        public const string Portal = "Portal";
+        public const string Staff = "Staff";
+    }
+
+    /// <summary>Values of <c>vw_CustomerHealth.HealthStatus</c>.</summary>
+    public static class CustomerHealth
+    {
+        public const string Good = "Good";
+        public const string Watch = "Watch";
+        public const string AtRisk = "AtRisk";
+
+        public static readonly string[] All = [Good, Watch, AtRisk];
+    }
+
+    /// <summary>Answers of <c>vw_CareAlerts.AlertType</c>.</summary>
+    public static class CareAlertType
+    {
+        public const string CareOverdue = "CareOverdue";
+        public const string CareToday = "CareToday";
+        public const string FeedbackOverdue = "FeedbackOverdue";
+
+        /// <summary>M15: a planned task due from tomorrow to three days from today.</summary>
+        public const string CareUpcoming = "CareUpcoming";
+    }
+
+    /// <summary>
+    /// Values of <c>CARE_RULE.TriggerEvent</c> (<c>CHK_CareRule_Event</c>) and the M15 admin screen.
+    /// </summary>
+    public static class CareRuleEvents
+    {
+        public const string Birthday = "Birthday";
+        public const string ContractActivated = "ContractActivated";
+        public const string ContractExpiring = "ContractExpiring";
+        public const string FeedbackResolved = "FeedbackResolved";
+        public const string NoRecentCare = "NoRecentCare";
+
+        public static readonly string[] All =
+            [Birthday, ContractActivated, ContractExpiring, FeedbackResolved, NoRecentCare];
     }
 
     /// <summary>Values of <c>CUSTOMER.CustomerType</c> (<c>CHK_Customer_Type</c>).</summary>
@@ -118,16 +207,78 @@ public static class WorkConstants
     }
 
     /// <summary>
-    /// Status of a contract, from <c>CHK_Contract_Status</c>.
+    /// Status of a contract, from <c>CHK_Contract_Status</c>. Every change goes through a procedure
+    /// (file 02), never through a direct EF update.
     /// </summary>
     public static class ContractStatus
     {
-        public const string Pending = "Pending";
+        public const string Draft = "Draft";
+        public const string Sent = "Sent";
+        public const string Rejected = "Rejected";
+        public const string AwaitingPayment = "AwaitingPayment";
+        public const string PaymentSubmitted = "PaymentSubmitted";
         public const string Active = "Active";
         public const string Expired = "Expired";
         public const string Cancelled = "Cancelled";
 
-        public static readonly string[] All = [Pending, Active, Expired, Cancelled];
+        public static readonly string[] All =
+            [Draft, Sent, Rejected, AwaitingPayment, PaymentSubmitted, Active, Expired, Cancelled];
+
+        /// <summary>Statuses that count as revenue (the database uses the same pair).</summary>
+        public static readonly string[] Effective = [Active, Expired];
+
+        /// <summary>Statuses the company may cancel (requirements.md 3).</summary>
+        public static readonly string[] Cancellable = [Draft, Sent, AwaitingPayment, PaymentSubmitted];
+    }
+
+    /// <summary>Values of <c>INVOICE.Status</c> (<c>CHK_Invoice_Status</c>).</summary>
+    public static class InvoiceStatus
+    {
+        public const string Issued = "Issued";
+        public const string Paid = "Paid";
+        public const string Void = "Void";
+
+        public static readonly string[] All = [Issued, Paid, Void];
+    }
+
+    /// <summary>Values of <c>PAYMENT.Status</c> (<c>CHK_Payment_Status</c>).</summary>
+    public static class PaymentStatus
+    {
+        public const string Submitted = "Submitted";
+        public const string Confirmed = "Confirmed";
+        public const string Rejected = "Rejected";
+
+        public static readonly string[] All = [Submitted, Confirmed, Rejected];
+    }
+
+    /// <summary>Values of <c>PAYMENT.Method</c> (<c>CHK_Payment_Method</c>).</summary>
+    public static class PaymentMethods
+    {
+        public const string BankTransfer = "BankTransfer";
+        public const string Cash = "Cash";
+
+        public static readonly string[] All = [BankTransfer, Cash];
+    }
+
+    /// <summary>Values of <c>SERVICE_REQUEST.Status</c> (<c>CHK_ServiceRequest_Status</c>).</summary>
+    public static class ServiceRequestStatus
+    {
+        public const string New = "New";
+        public const string InProgress = "InProgress";
+        public const string Completed = "Completed";
+        public const string Cancelled = "Cancelled";
+
+        public static readonly string[] All = [New, InProgress, Completed, Cancelled];
+    }
+
+    /// <summary>Values of <c>CONTRACT_EVENT.EventType</c> (written by the procedures in file 02).</summary>
+    public static class ContractEventTypes
+    {
+        public static readonly string[] All =
+        [
+            "Created", "Sent", "Accepted", "Rejected", "InvoiceIssued", "PaymentSubmitted",
+            "PaymentConfirmed", "PaymentRejected", "Cancelled", "Renewed", "Expired"
+        ];
     }
 
     /// <summary>Values of <c>CONTACT.Channel</c> (<c>CHK_Contact_Channel</c>).</summary>
@@ -153,6 +304,40 @@ public static class WorkConstants
         public const string Other = "Other";
 
         public static readonly string[] All = [Renewal, Upsell, Birthday, Survey, RenewalReminder, Other];
+    }
+
+    /// <summary>
+    /// Values of <c>CONVERSATION.Status</c> (<c>CHK_Conversation_Status</c>): <c>Waiting</c> = nobody
+    /// has answered yet (it sits in the shared inbox), <c>Open</c> = somebody claimed it,
+    /// <c>Closed</c> = finished (a new customer message starts a new conversation).
+    /// </summary>
+    public static class ChatStatus
+    {
+        public const string Waiting = "Waiting";
+        public const string Open = "Open";
+        public const string Closed = "Closed";
+
+        public static readonly string[] All = [Waiting, Open, Closed];
+    }
+
+    /// <summary>Values of <c>MESSAGE.SenderType</c> (<c>CHK_Message_SenderType</c>).</summary>
+    public static class ChatSenderType
+    {
+        public const string Customer = "Customer";
+        public const string Employee = "Employee";
+        public const string System = "System";
+    }
+
+    /// <summary>State of the staff inbox, kept in the query string so a tab can be linked.</summary>
+    public static class InboxTabs
+    {
+        public const string Waiting = "waiting";
+        public const string Mine = "mine";
+
+        public static readonly string[] All = [Waiting, Mine];
+
+        public static string Normalise(string? tab) =>
+            tab is not null && All.Contains(tab) ? tab : Waiting;
     }
 
     /// <summary>Values of <c>FEEDBACK.FeedbackType</c> (<c>CHK_Feedback_Type</c>).</summary>
@@ -197,6 +382,7 @@ public static class WorkConstants
         public const string TabRevenue = "revenue";
         public const string TabCustomers = "customers";
         public const string TabCare = "care";
+        public const string TabCareKpi = "care-kpi";
 
         public static readonly string[] RevenueRoles = [Roles.Manager, Roles.Sales];
         public static readonly string[] CustomerRoles = [Roles.Manager, Roles.Sales];
@@ -232,11 +418,37 @@ public static class WorkConstants
         public const int TopCustomerCount = 5;
     }
 
+    /// <summary>The customer portal (M09 GĐ4).</summary>
+    public static class Portal
+    {
+        /// <summary>Rows the home page shows from each list; the full list lives in its own tab.</summary>
+        public const int RecentItemCount = 5;
+
+        /// <summary>Dòng tối đa của khối "Việc cần làm" trên tổng quan portal (M10).</summary>
+        public const int TodoItemCount = 5;
+    }
+
     /// <summary>Chuông thông báo trên thanh trên cùng (design.md 3.2).</summary>
     public static class Bell
     {
         /// <summary>Số việc tối đa mỗi nhóm; phần còn lại xem ở trang đầy đủ.</summary>
         public const int ItemsPerGroup = 3;
+
+        /// <summary>Chuông portal coi hóa đơn "sắp đến hạn" khi còn trong khoảng này.</summary>
+        public const int PortalInvoiceDueDays = 7;
+
+        /// <summary>M15: a care task counts as "upcoming" from tomorrow to this many days ahead.</summary>
+        public const int CareUpcomingDays = 3;
+    }
+
+    /// <summary>Limits of the chat screen (M12). The body length matches <c>CHK_Message_Body</c>.</summary>
+    public static class Chat
+    {
+        /// <summary>Số tin tối đa mỗi lần hỏi tin mới; màn hình chỉ giữ chừng này tin gần nhất.</summary>
+        public const int PollBatch = 200;
+
+        /// <summary>Độ dài tối đa của một tin nhắn (<c>MESSAGE.Body</c> là NVARCHAR(2000)).</summary>
+        public const int BodyMaxLength = 2000;
     }
 
     /// <summary>Ô tìm nhanh khách hàng trên thanh trên cùng.</summary>

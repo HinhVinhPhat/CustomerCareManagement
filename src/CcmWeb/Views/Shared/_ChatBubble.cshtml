@@ -1,0 +1,16 @@
+@model ChatMessageDto
+@* Một bong bóng chat dùng chung cho hộp thư và portal. chat.js dựng đúng cấu trúc này bằng
+   textContent, nên nội dung khách gõ không bao giờ thành HTML. *@
+<div class="chat-row @(Model.IsMine ? "mine" : null)">
+    <div class="chat-bubble">
+        @if (!string.IsNullOrWhiteSpace(Model.SenderName))
+        {
+            <div class="chat-meta">@Model.SenderName · @Model.TimeText</div>
+        }
+        else
+        {
+            <div class="chat-meta">@Model.TimeText</div>
+        }
+        <div class="chat-text">@Model.Body</div>
+    </div>
+</div>

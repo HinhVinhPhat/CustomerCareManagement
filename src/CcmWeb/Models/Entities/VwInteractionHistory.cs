@@ -11,7 +11,7 @@ public partial class VwInteractionHistory
 
     public string Category { get; set; } = null!;
 
-    public string SubType { get; set; } = null!;
+    public string? SubType { get; set; }
 
     public string? Content { get; set; }
 

@@ -2,28 +2,29 @@
 @* The fields of the employee form. A person is edited, never deleted, so the form has no delete
    button; the way to take someone out of the system is to lock the account on the account screen. *@
 <div asp-validation-summary="ModelOnly" class="text-sm text-danger-ink mb-4 empty:hidden"></div>
+<p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="md:col-span-2">
-        <label asp-for="FullName" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="FullName" class="block text-sm font-semibold mb-1 req"></label>
         <input asp-for="FullName" class="input" autocomplete="off" />
         <span asp-validation-for="FullName" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
 
     <div>
-        <label asp-for="Email" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Email" class="block text-sm font-semibold mb-1 req"></label>
         <input asp-for="Email" class="input" autocomplete="off" />
         <span asp-validation-for="Email" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
 
     <div>
-        <label asp-for="Phone" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Phone" class="block text-sm font-semibold mb-1 req"></label>
         <input asp-for="Phone" class="input" inputmode="numeric" autocomplete="off" maxlength="15" />
         <span asp-validation-for="Phone" class="block text-sm text-danger-ink min-h-5"></span>
     </div>
 
     <div>
-        <label asp-for="Gender" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Gender" class="block text-sm font-semibold mb-1 req"></label>
         <select asp-for="Gender" class="input">
             <option value="">@L["Employee_Gender_Unset"]</option>
             @foreach (var gender in WorkConstants.EmployeeGenders.All)
@@ -35,7 +36,7 @@
     </div>
 
     <div>
-        <label asp-for="DepartmentId" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="DepartmentId" class="block text-sm font-semibold mb-1 req"></label>
         <select asp-for="DepartmentId" class="input">
             <option value="">@L["Employee_Department_Unset"]</option>
             @foreach (var department in Model.Departments)
@@ -47,7 +48,7 @@
     </div>
 
     <div class="md:col-span-2">
-        <label asp-for="Position" class="block text-sm font-semibold mb-1"></label>
+        <label asp-for="Position" class="block text-sm font-semibold mb-1 req"></label>
         <select asp-for="Position" class="input">
             <option value="">@L["Employee_Position_Unset"]</option>
             @foreach (var position in WorkConstants.Positions.All)

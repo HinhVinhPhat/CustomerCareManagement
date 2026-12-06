@@ -23,8 +23,11 @@ public static class Navigation
         new("contracts", "Nav_Contracts", "fa-file-contract", "/contracts", WorkConstants.Roles.All, true),
         new("contacts", "Nav_Contacts", "fa-phone", "/contacts", WorkConstants.Roles.All, true),
         new("care", "Nav_Care", "fa-heart", "/care", WorkConstants.Roles.All, true),
+        new("inbox", "Nav_Inbox", "fa-comment-dots", "/inbox", WorkConstants.Roles.All, true),
         new("feedback", "Nav_Feedback", "fa-comments", "/feedbacks",
             [WorkConstants.Roles.Manager, WorkConstants.Roles.Support], true),
+        new("service-requests", "Nav_ServiceRequests", "fa-headset", "/service-requests",
+            WorkConstants.Roles.All, true),
         new("reports", "Nav_Reports", "fa-chart-column", "/reports", WorkConstants.Roles.All, true),
         // Sales and Support may read the product catalogue (design.md 5.1) but not the rest of /admin.
         new("products", "Nav_AdminProducts", "fa-box", "/admin/products",

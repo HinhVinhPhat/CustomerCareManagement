@@ -14,6 +14,7 @@ namespace CcmWeb.Controllers;
 [Authorize]
 public class CustomersController(
     ICustomerService customers,
+    IContactPersonService contactPeople,
     ISettingService settings,
     ILogger<CustomersController> logger) : Controller
 {
@@ -141,7 +142,7 @@ public class CustomersController(
     }
 
     /// <summary>The tabs of the detail page. The open one lives in the address (?tab=contracts).</summary>
-    private static readonly string[] Tabs = ["overview", "contracts", "history", "feedback"];
+    private static readonly string[] Tabs = ["overview", "contacts", "contracts", "invoices", "history", "feedback"];
 
     /// <summary>
     /// The wards of one province for the cascading address dropdown. It reads the local catalogue
@@ -164,6 +165,7 @@ public class CustomersController(
         }
 
         ViewData["Tab"] = tab is not null && Tabs.Contains(tab) ? tab : Tabs[0];
+        customer.ContactPeople = await contactPeople.GetForCustomerAsync(id, ct);
 
         return View(customer);
     }
@@ -232,6 +234,153 @@ public class CustomersController(
 
         return RedirectToAction(nameof(Details), new { id });
     }
+
+    // ------------------------------------------------------------------ contact persons (file 07)
+
+    [HttpGet("/customers/{id:int}/contacts/create")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> CreateContact(int id, CancellationToken ct)
+    {
+        var name = await contactPeople.GetCustomerNameAsync(id, ct);
+
+        if (name is null)
+        {
+            return NotFound();
+        }
+
+        return View(new ContactPersonFormViewModel { CustomerId = id, CustomerName = name });
+    }
+
+    [HttpPost("/customers/{id:int}/contacts/create")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> CreateContact(
+        int id, ContactPersonFormViewModel model, CancellationToken ct)
+    {
+        model.CustomerId = id;
+        model.CustomerName = await contactPeople.GetCustomerNameAsync(id, ct);
+
+        if (model.CustomerName is null)
+        {
+            return NotFound();
+        }
+
+        ValidateContactPerson(model);
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            await contactPeople.CreateAsync(model, ct);
+            TempData["MessageKey"] = "ContactPerson_Created";
+            TempData["MessageOk"] = true;
+            return RedirectToAction(nameof(Details), new { id, tab = "contacts" });
+        }
+        catch (BusinessException ex)
+        {
+            AddContactError(ex.MessageKey);
+            return View(model);
+        }
+    }
+
+    [HttpGet("/customers/{id:int}/contacts/{personId:int}/edit")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> EditContact(int id, int personId, CancellationToken ct)
+    {
+        var model = await contactPeople.GetAsync(id, personId, ct);
+
+        if (model is null)
+        {
+            return NotFound();
+        }
+
+        model.CustomerName = await contactPeople.GetCustomerNameAsync(id, ct);
+        return View(model);
+    }
+
+    [HttpPost("/customers/{id:int}/contacts/{personId:int}/edit")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> EditContact(
+        int id, int personId, ContactPersonFormViewModel model, CancellationToken ct)
+    {
+        model.CustomerId = id;
+        model.ContactPersonId = personId;
+        model.CustomerName = await contactPeople.GetCustomerNameAsync(id, ct);
+
+        if (model.CustomerName is null)
+        {
+            return NotFound();
+        }
+
+        ValidateContactPerson(model);
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            await contactPeople.UpdateAsync(model, ct);
+            TempData["MessageKey"] = "ContactPerson_Updated";
+            TempData["MessageOk"] = true;
+            return RedirectToAction(nameof(Details), new { id, tab = "contacts" });
+        }
+        catch (BusinessException ex)
+        {
+            AddContactError(ex.MessageKey);
+            return View(model);
+        }
+    }
+
+    [HttpPost("/customers/{id:int}/contacts/{personId:int}/status")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> SetContactStatus(
+        int id, int personId, bool isActive, CancellationToken ct)
+    {
+        try
+        {
+            await contactPeople.SetActiveAsync(id, personId, isActive, ct);
+            TempData["MessageKey"] = isActive ? "ContactPerson_Activated" : "ContactPerson_Deactivated";
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+
+        return RedirectToAction(nameof(Details), new { id, tab = "contacts" });
+    }
+
+    private void ValidateContactPerson(ContactPersonFormViewModel model)
+    {
+        if (string.IsNullOrWhiteSpace(model.Email) && string.IsNullOrWhiteSpace(model.Phone))
+        {
+            ModelState.AddModelError(nameof(model.Phone), "Validation_ContactPersonContactRequired");
+        }
+
+        if (model.Role is null || !ContactPersonRoles.All.Contains(model.Role))
+        {
+            ModelState.AddModelError(nameof(model.Role), "Validation_ContactPersonRoleRequired");
+        }
+
+        if (model.IsPrimary && !model.ContactPersonId.HasValue)
+        {
+            // fine: the service moves the flag from the current primary person
+        }
+    }
+
+    private void AddContactError(string messageKey) =>
+        ModelState.AddModelError(
+            messageKey switch
+            {
+                "Error_ContactPersonInvalid" or "Error_ContactPersonNotFound" => nameof(ContactPersonFormViewModel.FullName),
+                _ => string.Empty
+            },
+            messageKey);
 
     /// <summary>The form again, with the owner dropdown and the entered values still in place.</summary>
     private async Task<IActionResult> BackToFormAsync(CustomerFormViewModel model, CancellationToken ct)

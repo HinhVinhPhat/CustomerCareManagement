@@ -1,0 +1,40 @@
+@model InvoicePageViewModel
+@{
+    ViewData["Title"] = L["Invoice_Title"];
+}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+        <a href="/contracts/@Model.ContractId" class="text-sm text-muted hover:opacity-80">
+            <i class="fa-solid fa-arrow-left"></i> @L["Invoice_BackToContract"]
+        </a>
+        <h1 class="text-xl font-bold mt-1">@L["Invoice_Title"] · @Model.Invoice.InvoiceNo</h1>
+        <p class="text-sm text-muted">@Model.CustomerName</p>
+    </div>
+    <partial name="_Badge" model="BadgeModel.InvoiceStatus(Model.Invoice.Status)" />
+</div>
+
+<div class="grid gap-4 lg:grid-cols-2">
+    <partial name="_InvoiceSummary" model="Model" />
+    <partial name="_InvoiceBank" model="Model" />
+</div>
+
+<partial name="_InvoiceProof" model="Model" />
+<partial name="_InvoiceDecision" model="Model" />
+
+@if (Model.QrPayload is not null)
+{
+    <script src="~/lib/qrcode/qrcode.min.js"></script>
+    <script>
+        (function () {
+            var el = document.getElementById('invoiceQr');
+            if (el && window.QRCode) {
+                new QRCode(el, {
+                    text: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.QrPayload)),
+                    width: 220,
+                    height: 220,
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+        })();
+    </script>
+}

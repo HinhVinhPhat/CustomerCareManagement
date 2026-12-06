@@ -29,7 +29,7 @@ else
 
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="font-semibold">@L.Label("HistoryCategory", entry.Category)</span>
-                        <span class="badge b-neutral">@L.Label(SubTypeGroup(entry.Category), entry.SubType)</span>
+                        <span class="badge b-neutral">@L.LabelOrCode(SubTypeGroup(entry.Category), entry.SubType)</span>
                         <span class="text-sm text-muted">
                             @* A care record carries a date, not a time (CareDate is a DATE column and the
                                view casts it to midnight), so it is shown without a misleading 00:00. *@

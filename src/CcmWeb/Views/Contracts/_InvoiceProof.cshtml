@@ -1,0 +1,35 @@
+@model InvoicePageViewModel
+@if (Model.Invoice.PaymentStatus is { } paymentStatus)
+{
+    <section class="card p-5 mt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-semibold">@L["Invoice_Proof"]</h2>
+            <partial name="_Badge" model="BadgeModel.PaymentStatus(paymentStatus)" />
+        </div>
+        @if (Model.Invoice.SubmittedTime is { } submittedTime)
+        {
+            <p class="text-sm text-muted">
+                @L["Invoice_ProofSubmitted"]: @Utils.FormatDateTime(submittedTime)
+            </p>
+        }
+        <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
+            @if (Model.Invoice.PaymentId is { } paymentId && !string.IsNullOrWhiteSpace(Model.Invoice.PaymentFileName))
+            {
+                <a href="/payment-proofs/@paymentId" target="_blank" rel="noopener" class="btn">
+                    <i class="fa-solid fa-paperclip"></i> @L["Invoice_ViewProof"]
+                </a>
+                <span class="text-muted">@Model.Invoice.PaymentFileName</span>
+            }
+            else
+            {
+                <span class="text-muted">@L["Invoice_NoProof"]</span>
+            }
+        </div>
+        @if (paymentStatus == WorkConstants.PaymentStatus.Rejected && !string.IsNullOrWhiteSpace(Model.Invoice.RejectReason))
+        {
+            <p class="mt-3 text-sm text-danger-ink">
+                <span class="font-semibold">@L["Contract_RejectReason"]:</span> @Model.Invoice.RejectReason
+            </p>
+        }
+    </section>
+}

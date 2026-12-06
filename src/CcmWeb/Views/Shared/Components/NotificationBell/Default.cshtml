@@ -23,6 +23,12 @@
             <ul class="space-y-3">
                 @foreach (var group in Model.Groups)
                 {
+                    // The new "upcoming care" group is only useful when it has something in it
+                    // (requirements.md 3.2); the older groups keep their always-visible card.
+                    if (group.Count == 0 && group.TitleKey == "Bell_MyCareUpcoming")
+                    {
+                        continue;
+                    }
                     <li>
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="font-medium">

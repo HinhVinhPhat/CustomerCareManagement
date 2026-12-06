@@ -153,4 +153,40 @@ public sealed class ReportService(
             throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
         }
     }
+
+    public async Task<IReadOnlyList<CareKpiRow>> GetCareKpiAsync(
+        int year, CancellationToken ct = default)
+    {
+        try
+        {
+            var rows = await db.Database
+                .SqlQueryRaw<CareKpiRow>(
+                    "EXEC dbo.sp_CareKpiReport @Year = {0}", year)
+                .ToListAsync(ct);
+
+            return rows.OrderBy(row => row.Month).ToList();
+        }
+        catch (SqlException ex)
+        {
+            logger.LogError(ex, "sp_CareKpiReport failed for year {Year}.", year);
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task<CareDashboardRow?> GetCareDashboardAsync(CancellationToken ct = default)
+    {
+        try
+        {
+            var rows = await db.Database
+                .SqlQueryRaw<CareDashboardRow>("EXEC dbo.sp_CareDashboard")
+                .ToListAsync(ct);
+
+            return rows.FirstOrDefault();
+        }
+        catch (SqlException ex)
+        {
+            logger.LogError(ex, "sp_CareDashboard failed.");
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
 }

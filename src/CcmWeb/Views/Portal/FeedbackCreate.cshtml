@@ -1,0 +1,72 @@
+@model PortalFeedbackFormViewModel
+@{
+    Layout = "_PortalLayout";
+    ViewData["Title"] = L["Portal_Feedback_CreateTitle"];
+    ViewData["PageKey"] = "portal-feedbacks";
+}
+
+<header class="mb-5">
+    <a href="/portal/feedbacks" class="text-sm text-muted">
+        <i class="fa-solid fa-arrow-left"></i> @L["Portal_BackToFeedbacks"]
+    </a>
+    <h1 class="text-2xl font-bold mt-1">@L["Portal_Feedback_CreateTitle"]</h1>
+    <p class="text-sm text-muted mt-1">@L["Portal_Feedback_CreateHint"]</p>
+</header>
+
+<form method="post" asp-controller="Portal" asp-action="CreateFeedback">
+    <section class="card p-5">
+        <p class="text-xs text-muted mb-4">@L["Common_RequiredHint"]</p>
+
+        <div class="grid gap-4 md:grid-cols-2">
+            <div>
+                <label asp-for="FeedbackType" class="block text-sm font-semibold mb-1 req"></label>
+                <select asp-for="FeedbackType" class="input">
+                    <option value="">@L["Feedback_ChooseType"]</option>
+                    @foreach (var type in WorkConstants.FeedbackTypes.All)
+                    {
+                        <option value="@type">@L.Label("FeedbackType", type)</option>
+                    }
+                </select>
+                <span asp-validation-for="FeedbackType" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div>
+                <label asp-for="Priority" class="block text-sm font-semibold mb-1"></label>
+                <select asp-for="Priority" class="input">
+                    @foreach (var priority in WorkConstants.FeedbackPriorities.All)
+                    {
+                        <option value="@priority">@L.Label("Priority", priority.ToString())</option>
+                    }
+                </select>
+                <span asp-validation-for="Priority" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div class="md:col-span-2">
+                <label asp-for="ServiceRequestId" class="block text-sm font-semibold mb-1"></label>
+                <select asp-for="ServiceRequestId" class="input">
+                    <option value="">@L["Portal_Feedback_NoRequest"]</option>
+                    @foreach (var request in Model.Requests)
+                    {
+                        <option value="@request.RequestId">#@request.RequestId — @request.Title</option>
+                    }
+                </select>
+                <span asp-validation-for="ServiceRequestId" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+
+            <div class="md:col-span-2">
+                <label asp-for="Content" class="block text-sm font-semibold mb-1 req"></label>
+                <textarea asp-for="Content" class="input" rows="5" maxlength="2000"></textarea>
+                <span asp-validation-for="Content" class="block text-sm text-danger-ink min-h-5"></span>
+            </div>
+        </div>
+    </section>
+
+    <div asp-validation-summary="ModelOnly" class="text-sm text-danger-ink mt-4"></div>
+
+    <div class="flex items-center gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> @L["Portal_Feedback_Send"]
+        </button>
+        <a href="/portal/feedbacks" class="btn">@L["Common_Cancel"]</a>
+    </div>
+</form>

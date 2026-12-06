@@ -1,0 +1,82 @@
+@model CareKpiReportViewModel
+@{
+    // One row per month of the chosen year (sp_CareKpiReport always returns twelve); an empty month
+    // shows 0, and a rate that has no denominator shows a dash instead of a false 0%.
+    string Rate(decimal? value) => value is { } number ? number.ToString("0.0") + "%" : "—";
+    string Score(decimal? value) => value is { } number ? number.ToString("0.0") : "—";}
+<div class="overflow-x-auto">
+    <table class="tbl tbl-cards">
+        <thead>
+            <tr>
+                <th>@L["Reports_Kpi_Month"]</th>
+                <th class="text-right">@L["Reports_Kpi_Planned"]</th>
+                <th class="text-right">@L["Reports_Kpi_OnTime"]</th>
+                <th class="text-right">@L["Reports_Kpi_Late"]</th>
+                <th class="text-right">@L["Reports_Kpi_StillOverdue"]</th>
+                <th class="text-right">@L["Reports_Kpi_Cancelled"]</th>
+                <th class="text-right">@L["Reports_Kpi_CareOnTimeRate"]</th>
+                <th class="text-right">@L["Reports_Kpi_Surveys"]</th>
+                <th class="text-right">@L["Reports_Kpi_Csat"]</th>
+                <th class="text-right">@L["Reports_Kpi_Nps"]</th>
+                <th class="text-right">@L["Reports_Kpi_FeedbackReceived"]</th>
+                <th class="text-right">@L["Reports_Kpi_FeedbackResolved"]</th>
+                <th class="text-right">@L["Reports_Kpi_AvgResolveDays"]</th>
+                <th class="text-right">@L["Reports_Kpi_SlaOnTimeRate"]</th>
+                <th class="text-right">@L["Reports_Kpi_Renewed"]</th>
+                <th class="text-right">@L["Reports_Kpi_Expired"]</th>
+                <th class="text-right">@L["Reports_Kpi_RenewalRate"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td data-label="@L["Reports_Kpi_Month"]">
+                        @CultureInfo.CurrentUICulture.DateTimeFormat.GetMonthName(row.Month)
+                    </td>
+                    <td class="num" data-label="@L["Reports_Kpi_Planned"]">@row.TasksPlanned</td>
+                    <td class="num" data-label="@L["Reports_Kpi_OnTime"]">@row.DoneOnTime</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Late"]">@row.DoneLate</td>
+                    <td class="num @(row.StillOverdue > 0 ? "text-danger-ink font-semibold" : null)"
+                        data-label="@L["Reports_Kpi_StillOverdue"]">@row.StillOverdue</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Cancelled"]">@row.Cancelled</td>
+                    <td class="num" data-label="@L["Reports_Kpi_CareOnTimeRate"]">@Rate(row.CareOnTimeRate)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Surveys"]">@row.SurveyAnswers</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Csat"]">@Score(row.AvgCsat)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Nps"]">@Score(row.Nps)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_FeedbackReceived"]">@row.FeedbackReceived</td>
+                    <td class="num" data-label="@L["Reports_Kpi_FeedbackResolved"]">@row.FeedbackResolved</td>
+                    <td class="num" data-label="@L["Reports_Kpi_AvgResolveDays"]">@Score(row.AvgResolveDays)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_SlaOnTimeRate"]">@Rate(row.SlaOnTimeRate)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Renewed"]">@row.ContractsRenewed</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Expired"]">@row.ContractsExpired</td>
+                    <td class="num" data-label="@L["Reports_Kpi_RenewalRate"]">@Rate(row.RenewalRate)</td>
+                </tr>
+            }
+        </tbody>
+        @if (Model.Rows.Count > 0)
+        {
+            <tfoot>
+                <tr class="font-bold">
+                    <td data-label="@L["Reports_Kpi_Month"]">@L["Reports_Care_Total"]</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Planned"]">@Model.Rows.Sum(r => r.TasksPlanned)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_OnTime"]">@Model.Rows.Sum(r => r.DoneOnTime)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Late"]">@Model.Rows.Sum(r => r.DoneLate)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_StillOverdue"]">@Model.Rows.Sum(r => r.StillOverdue)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Cancelled"]">@Model.Rows.Sum(r => r.Cancelled)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_CareOnTimeRate"]"></td>
+                    <td class="num" data-label="@L["Reports_Kpi_Surveys"]">@Model.Rows.Sum(r => r.SurveyAnswers)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Csat"]"></td>
+                    <td class="num" data-label="@L["Reports_Kpi_Nps"]"></td>
+                    <td class="num" data-label="@L["Reports_Kpi_FeedbackReceived"]">@Model.Rows.Sum(r => r.FeedbackReceived)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_FeedbackResolved"]">@Model.Rows.Sum(r => r.FeedbackResolved)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_AvgResolveDays"]"></td>
+                    <td class="num" data-label="@L["Reports_Kpi_SlaOnTimeRate"]"></td>
+                    <td class="num" data-label="@L["Reports_Kpi_Renewed"]">@Model.Rows.Sum(r => r.ContractsRenewed)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_Expired"]">@Model.Rows.Sum(r => r.ContractsExpired)</td>
+                    <td class="num" data-label="@L["Reports_Kpi_RenewalRate"]"></td>
+                </tr>
+            </tfoot>
+        }
+    </table>
+</div>

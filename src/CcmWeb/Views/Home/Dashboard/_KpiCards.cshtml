@@ -17,28 +17,28 @@ else
     // Hỗ trợ không có thẻ doanh thu (requirements.md mục 3).
     // Bốn thẻ đếm nằm ở hàng trên; doanh thu và phản hồi xuống hàng dưới, doanh thu chiếm một ô rộng
     // để con số tiền dài không tràn khỏi thẻ.
-    var cards = new List<(string Icon, string Css, string Value, string Label, string Hint, string Url)>
+    var cards = new List<(string Icon, string Css, string Value, string Label, string Hint, string Url, string Note)>
     {
         ("fa-users", "text-primary",
             summary.TotalCustomers.ToString("N0", CultureInfo.CurrentUICulture),
             L["Dashboard_Kpi_TotalCustomers"].Value,
             L["Dashboard_Kpi_TotalCustomersHint"].Value,
-            "/customers"),
+            "/customers", ""),
         ("fa-user-plus", "text-success",
             summary.NewCustomers30Days.ToString("N0", CultureInfo.CurrentUICulture),
             L["Dashboard_Kpi_NewCustomers"].Value,
             L["Dashboard_Kpi_NewCustomersHint"].Value,
-            "/customers?sort=CreatedDate&desc=true"),
+            "/customers?sort=CreatedDate&desc=true", ""),
         ("fa-file-signature", "text-primary",
             summary.ActiveContracts.ToString("N0", CultureInfo.CurrentUICulture),
             L["Dashboard_Kpi_ActiveContracts"].Value,
             L["Dashboard_Kpi_ActiveContractsHint"].Value,
-            "/contracts?status=Active"),
+            "/contracts?status=Active", ""),
         ("fa-hourglass-half", "text-warning",
             summary.ExpiringContracts.ToString("N0", CultureInfo.CurrentUICulture),
             L["Dashboard_Kpi_ExpiringContracts"].Value,
             L["Dashboard_Kpi_ExpiringContractsHint"].Value,
-            "/contracts?expiring=true")
+            "/contracts?expiring=true", "")
     };
 
     if (DashboardRules.SeesRevenue(role))
@@ -46,8 +46,9 @@ else
         cards.Add(("fa-sack-dollar", "text-primary",
             Utils.FormatMoney(summary.RevenueThisYear),
             L["Dashboard_Kpi_Revenue"].Value,
-            L["Dashboard_Kpi_RevenueHint"].Value,
-            "/reports/revenue"));
+            L["Dashboard_Kpi_RevenueSplit", Utils.FormatMoney(summary.SubTotalThisYear), Utils.FormatMoney(summary.TaxThisYear)].Value,
+            "/reports/revenue",
+            L["Dashboard_Kpi_RevenueNote"].Value));
     }
 
     if (DashboardRules.SeesFeedback(role))
@@ -56,7 +57,7 @@ else
             summary.OpenFeedback.ToString("N0", CultureInfo.CurrentUICulture),
             L["Dashboard_Kpi_OpenFeedback"].Value,
             L["Dashboard_Kpi_OverdueCount", summary.OverdueFeedback].Value,
-            "/feedbacks"));
+            "/feedbacks", ""));
     }
 
     var topCards = cards.Take(4).ToList();
@@ -93,8 +94,55 @@ else
                     </div>
                     <div class="kpi-label">@card.Label</div>
                     <div class="kpi-hint">@card.Hint</div>
+                    @if (!string.IsNullOrEmpty(card.Note))
+                    {
+                        <div class="kpi-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> @card.Note</div>
+                    }
                 </a>
             }
+        </section>
+    }
+
+    @* Ba ô đếm của M10: HĐ chờ khách xác nhận, HĐ chờ thanh toán và yêu cầu dịch vụ đang mở. *@
+    @if (Model.Extra is { } extra)
+    {
+        var extraCards = new[]
+        {
+            (Icon: "fa-paper-plane", Css: "text-warning",
+                Value: extra.PendingConfirmation.ToString("N0", CultureInfo.CurrentUICulture),
+                Label: L["Dashboard_Kpi_PendingConfirmation"].Value,
+                Hint: L["Dashboard_Kpi_PendingConfirmationHint"].Value,
+                Url: "/contracts?status=Sent"),
+            (Icon: "fa-money-check-dollar", Css: "text-warning",
+                Value: extra.AwaitingPayment.ToString("N0", CultureInfo.CurrentUICulture),
+                Label: L["Dashboard_Kpi_AwaitingPayment"].Value,
+                Hint: L["Dashboard_Kpi_AwaitingPaymentHint"].Value,
+                Url: "/contracts?status=AwaitingPayment"),
+            (Icon: "fa-headset", Css: "text-primary",
+                Value: extra.OpenServiceRequests.ToString("N0", CultureInfo.CurrentUICulture),
+                Label: L["Dashboard_Kpi_OpenRequests"].Value,
+                Hint: L["Dashboard_Kpi_OpenRequestsHint"].Value,
+                Url: "/service-requests")
+        };
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            @foreach (var card in extraCards)
+            {
+                <a href="@card.Url" class="card p-4 kpi">
+                    <div class="kpi-head">
+                        <i class="fa-solid @card.Icon kpi-icon @card.Css" aria-hidden="true"></i>
+                        <div class="kpi-value">@card.Value</div>
+                    </div>
+                    <div class="kpi-label">@card.Label</div>
+                    <div class="kpi-hint">@card.Hint</div>
+                </a>
+            }
+        </section>
+    }
+    else if (Model.ExtraErrorKey is { } extraError)
+    {
+        <section class="card mb-4">
+            <partial name="_BlockError" model="extraError" />
         </section>
     }
 }

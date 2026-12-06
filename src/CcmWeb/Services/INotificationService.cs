@@ -9,5 +9,12 @@ public interface INotificationService
     /// tới danh sách đầy đủ. Nhóm mà vai trò không được mở là <c>null</c>.
     /// </summary>
     Task<NotificationSummaryViewModel> GetSummaryAsync(
-        string? role, CancellationToken ct = default);
+        string? role, int? employeeId = null, CancellationToken ct = default);
+
+    /// <summary>
+    /// Chuông của cổng khách hàng (M10): chỉ việc của chính khách <paramref name="customerId"/> -
+    /// hợp đồng chờ xác nhận / chờ thanh toán, yêu cầu dịch vụ có phản hồi mới, hóa đơn sắp đến hạn.
+    /// </summary>
+    Task<PortalNotificationSummaryViewModel> GetPortalSummaryAsync(
+        int customerId, CancellationToken ct = default);
 }

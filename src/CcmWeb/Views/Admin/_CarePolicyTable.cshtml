@@ -1,0 +1,46 @@
+@model CareConfigViewModel
+<section class="card overflow-hidden">
+    <div class="p-4 border-b border-line">
+        <h2 class="font-semibold">
+            <i class="fa-solid fa-gauge-high text-primary" aria-hidden="true"></i>
+            @L["CarePolicy_Section"]
+        </h2>
+        <p class="text-sm text-muted mt-1">@L["CarePolicy_SectionHint"]</p>
+    </div>
+
+    <form method="post" action="/admin/care-rules/policies">
+        <div class="overflow-x-auto">
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>@L["Customer_Tier"]</th>
+                        <th class="num">@L["CarePolicy_MaxDays"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.Policies.Count; i++)
+                    {
+                        var row = Model.Policies[i];
+                        <tr>
+                            <td>
+                                <input type="hidden" name="Items[@i].Tier" value="@row.Tier" />
+                                <partial name="_Badge" model="BadgeModel.Tier(row.Tier)" />
+                            </td>
+                            <td class="num">
+                                <input type="number" name="Items[@i].MaxDaysWithoutCare"
+                                       value="@row.MaxDaysWithoutCare" min="7" max="730"
+                                       class="input !py-1 text-right" style="max-width: 8rem; margin-left: auto;"
+                                       required />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="flex justify-end p-4 border-t border-line">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @L["Common_Save"]
+            </button>
+        </div>
+    </form>
+</section>

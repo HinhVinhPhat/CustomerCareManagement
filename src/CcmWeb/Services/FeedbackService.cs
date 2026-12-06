@@ -212,6 +212,30 @@ public sealed class FeedbackService(ApplicationDbContext db, ILogger<FeedbackSer
         var open = feedback.FeedbackStatus is WorkConstants.FeedbackStatuses.New
             or WorkConstants.FeedbackStatuses.InProgress;
 
+        var sla = await db.VwFeedbackSlas
+            .AsNoTracking()
+            .Where(v => v.FeedbackId == feedbackId)
+            .Select(v => new FeedbackSlaRow(
+                v.DueDate,
+                v.HoursUntilDue,
+                v.IsOverdue == 1,
+                v.FirstResponseDueTime,
+                v.FirstResponseTime,
+                v.FirstResponseBreached == 1,
+                v.EscalationLevel))
+            .FirstOrDefaultAsync(ct);
+
+        var history = await (from h in db.FeedbackHistories.AsNoTracking()
+                             where h.FeedbackId == feedbackId
+                             orderby h.ChangedTime, h.HistoryId
+                             select h).ToListAsync(ct);
+
+        var employees = await db.Employees.AsNoTracking()
+            .ToDictionaryAsync(e => e.EmployeeId, e => e.FullName, ct);
+
+        string? Name(int? id) =>
+            id is { } key && employees.TryGetValue(key, out var name) ? name : null;
+
         return new FeedbackDetailViewModel
         {
             FeedbackId = feedback.FeedbackId,
@@ -230,6 +254,20 @@ public sealed class FeedbackService(ApplicationDbContext db, ILogger<FeedbackSer
             ResolvedDate = feedback.ResolvedDate,
             Note = feedback.Note,
             IsOverdue = open && feedback.DueDate is { } due && due < today,
+            Sla = sla,
+            Channel = feedback.Channel,
+            EscalationLevel = feedback.EscalationLevel,
+            FirstResponseTime = feedback.FirstResponseTime,
+            History = history
+                .Select(h => new FeedbackHistoryRow(
+                    h.ChangedTime,
+                    h.OldStatus,
+                    h.NewStatus,
+                    Name(h.OldEmployeeId),
+                    Name(h.NewEmployeeId),
+                    Name(h.ChangedByEmployeeId),
+                    h.Note))
+                .ToList(),
             Staff = await GetStaffAsync(ct)
         };
     }
