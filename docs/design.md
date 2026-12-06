@@ -175,6 +175,10 @@ Rules for the dark theme:
   - Contracts about to expire (`vw_ExpiringContract`)
   - Overdue feedback (`vw_OpenFeedback` with `IsOverdue = 1`)
   - Care appointments overdue and due today (`vw_CareSchedule`)
+  - New service requests nobody has picked up yet (`vw_ServiceRequestInfo`, status New and no assignee)
+- **Customer portal bell**: the portal topbar carries the same bell, fed by four groups scoped to the
+  signed-in customer: contracts waiting for their confirmation, contracts awaiting payment (only when
+  an issued invoice exists), requests with a new staff reply, and issued invoices due within 7 days.
 - User menu: My profile, Change password, Log out.
 
 **Content area**
@@ -224,7 +228,10 @@ Rules for the dark theme:
 ├── /care                        Care schedule and care log
 ├── /feedbacks                        List
 │   └── /feedbacks/{id}               Handling detail
+├── /service-requests                 Service requests sent from the customer portal
+│   └── /service-requests/{id}        Handling detail (assign, status, reply)
 ├── /reports                         Reports
+├── /inbox                           Shared chat inbox; /inbox/{id} is one conversation
 ├── /admin
 │   ├── /admin/products           Products / services
 │   ├── /admin/employees          Employees and departments
@@ -235,6 +242,8 @@ Rules for the dark theme:
 ├── /preferences/theme                Switch light / dark (any visitor)
 ├── /profile                           Profile, change password
 ├── /access-denied                         Access denied (403)
+├── /portal                      Customer portal: contracts, service requests, feedback, care, invoices, chat
+│   └── /portal/chat               Chat with the staff (M12)
 └── 404 · 500
 ```
 
@@ -254,6 +263,8 @@ Legend: **X** view, **S** create/edit, **–** no permission.
 | Contacts | X, S | X, add | X, S |
 | Care | X, S | X | X, S |
 | Feedback | X, S | – | X, S |
+| Service requests | X, S | X, S | X, S |
+| Chat inbox /inbox | X, S | X, S | X, S |
 | Revenue report | X | X | – |
 | Care report | X | – | X |
 | Products | X, S | X | X |
@@ -263,9 +274,9 @@ Legend: **X** view, **S** create/edit, **–** no permission.
 
 ### 5.2. Menu by role
 
-- **Manager**: Dashboard, Customers, Contracts, Contacts, Care, Feedback, Reports, Admin.
-- **Sales**: Dashboard, Customers, Contracts, Contacts, Care (view only), Reports (revenue).
-- **Support**: Dashboard, Customers (view only), Contacts, Care, Feedback, Reports (care).
+- **Manager**: Dashboard, Customers, Contracts, Contacts, Care, Feedback, Service requests, Inbox, Reports, Admin.
+- **Sales**: Dashboard, Customers, Contracts, Contacts, Care (view only), Service requests, Inbox, Reports (revenue).
+- **Support**: Dashboard, Customers (view only), Contacts, Care, Feedback, Service requests, Inbox, Reports (care).
 
 Accessing a page you have no permission for redirects to the 403 page.
 
@@ -290,6 +301,7 @@ Purpose: see at a glance what has to be done today.
 | "Contracts expiring soon" list | Customer, end date, days remaining, Renew button | `vw_ExpiringContract` |
 | "Feedback to handle" list | Priority, content, due date, assignee, overdue marker | `vw_OpenFeedback` |
 | "Care schedule" list | Overdue / Today / Upcoming | `vw_CareSchedule` |
+| Second KPI row (M10) | Contracts sent and waiting for the customer to decide, contracts awaiting payment, open service requests | `vw_ContractInfo`, `vw_ServiceRequestInfo` |
 
 Displayed by role: Sales sees more contract and revenue blocks; Support sees more feedback and care schedule blocks; Manager sees everything. 12-column grid layout: KPI cards in the top row, the chart takes 8 columns on the left, the lists take 4 columns on the right.
 
@@ -359,6 +371,10 @@ Split into two tabs.
 
 **"Schedule to do" tab** (`vw_CareSchedule`): three groups Overdue (red), Today (orange), Upcoming 7 days (blue). Each row has the customer name, phone (tap to call on a phone), type, content, appointment date, and a "Mark as cared for" button (opens a form creating a new `CARE` record for that customer).
 
+Above the schedule, a **birthday reminder card** lists active customers whose birthday falls in the
+current month (date, age on the day, days remaining, phone, a shortcut to record a care visit). The
+card is hidden when nobody has a birthday this month.
+
 **"Care log" tab**: the `CARE` table with filters by customer, staff, type and date range.
 
 **Add care form**: Customer*, Type* (Renewal, Upsell, Birthday, Survey, Renewal reminder, Other), Content, Result, Next appointment date. The **Satisfaction score (1–5, as 5 stars) field appears only when Type = Survey** (matching `CHK_Care_SatisfactionScore`). The appointment date must not be before the care date.
@@ -374,7 +390,20 @@ Split into two tabs.
 - Rule to tell the user: you cannot move to "In progress", "Resolved" or "Closed" before a staff member is assigned (error code 50004).
 - New feedback form: Customer*, Type* (Complaint, Suggestion, Comment, Compliment), Content, Priority level, Due date.
 
-### 6.12. Reports `/reports`
+### 6.12. Service requests `/service-requests`
+Requests a customer sends from the portal, handled by staff.
+- **List**: filter by keyword, status, priority, service type and assignee; sortable table with
+  priority badge, customer, type, title (with the contract it belongs to), status, assignee (or
+  "Unassigned" in warning colour) and creation time.
+- **Detail `/service-requests/{id}`**: full content, customer contacts, linked contract, response.
+  - Assign a staff member (`sp_AssignServiceRequest`, New automatically becomes In progress)
+  - Change status and write the reply (`sp_UpdateServiceRequestStatus`; the database refuses
+    In progress/Completed while nobody is assigned, error 50024)
+  - Cancel the request (dangerous action, confirmation dialog).
+- The reply is what the customer sees in the portal bell and on the request page; a customer may
+  cancel only a New request of their own.
+
+### 6.13. Reports `/reports`
 Split into tabs by permission:
 
 | Tab | Content | Source |
@@ -385,7 +414,7 @@ Split into tabs by permission:
 
 Each tab has an "Export Excel/CSV" button.
 
-### 6.13. Admin (Manager only)
+### 6.14. Admin (Manager only)
 
 | Page | Content |
 |---|---|
@@ -395,10 +424,10 @@ Each tab has an "Export Excel/CSV" button.
 | System audit log | `AUDIT_LOG` table with filters by staff, table, action and time range. |
 | System settings `/settings` | The system-wide defaults (`Language`, `Theme`) from `SETTINGS`, one save button per row, read through `vw_SystemSettings`. The value an individual employee chose for themselves is that person's own business and is **not** listed here; `vw_EffectiveSettings` is what tells the application what the current user gets. |
 
-### 6.14. My profile `/profile`
+### 6.15. My profile `/profile`
 View your own information, change password (enter the old password, the new password, then confirm). The new password is hashed with bcrypt or ASP.NET Identity, not SHA2 like the demo data.
 
-### 6.15. Error pages
+### 6.16. Error pages
 - **403** (`/access-denied`): "You do not have permission to access this page" with a button back to the Dashboard.
 - **404**: "Page not found" with a button back to the Dashboard.
 - **500**: a generic message that does not reveal technical details.

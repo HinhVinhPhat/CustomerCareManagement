@@ -1,0 +1,169 @@
+<h3>4.1.5. Các đối tượng cơ sở dữ liệu hỗ trợ nghiệp vụ</h3>
+
+<p class="p">Ngoài các bảng, cơ sở dữ liệu còn chứa một tầng đối tượng lập trình bảo đảm các quy tắc nghiệp vụ được thực thi thống nhất cho mọi đường truy cập dữ liệu. Tầng này gồm bốn hàm, chín khung nhìn, mười hai thủ tục lưu trữ và chín trigger.</p>
+
+<h4>Hàm do người dùng định nghĩa</h4>
+<table style="font-size:11pt">
+<tr><th style="width:32%">Tên hàm</th><th>Chức năng</th></tr>
+<tr><td>fn_CustomerContractTotal</td><td>Tính tổng giá trị các hợp đồng đang hiệu lực của một khách hàng</td></tr>
+<tr><td>fn_CustomerTier</td><td>Phân hạng khách hàng (Standard / Silver / Gold / Diamond) từ tổng giá trị hợp đồng</td></tr>
+<tr><td>fn_CustomerAge</td><td>Tính tuổi khách hàng cá nhân từ ngày sinh</td></tr>
+<tr><td>fn_ContractDaysRemaining</td><td>Tính số ngày còn lại của hợp đồng so với ngày hiện tại</td></tr>
+</table>
+<p class="cap">Bảng 4.16. Danh sách hàm do người dùng định nghĩa</p>
+
+<h4>Khung nhìn</h4>
+<table style="font-size:11pt">
+<tr><th style="width:32%">Tên khung nhìn</th><th>Nội dung cung cấp cho ứng dụng</th></tr>
+<tr><td>vw_ContractInfo</td><td>Hợp đồng kèm tên khách hàng, tên nhân viên và số ngày còn lại</td></tr>
+<tr><td>vw_ContractDetail</td><td>Các dòng chi tiết hợp đồng kèm tên và loại sản phẩm, thành tiền</td></tr>
+<tr><td>vw_CustomerRevenue</td><td>Khách hàng kèm tổng giá trị hợp đồng và hạng, phục vụ xếp hạng</td></tr>
+<tr><td>vw_ExpiringContract</td><td>Hợp đồng sắp hết hạn trong ngưỡng cảnh báo 30 ngày</td></tr>
+<tr><td>vw_OpenFeedback</td><td>Phản hồi chưa xử lý xong kèm cờ quá hạn và tên người xử lý</td></tr>
+<tr><td>vw_CareSchedule</td><td>Lịch chăm sóc phân nhóm Quá hạn / Hôm nay / Sắp tới</td></tr>
+<tr><td>vw_InteractionHistory</td><td>Dòng thời gian hợp nhất liên hệ, chăm sóc và phản hồi của một khách hàng</td></tr>
+<tr><td>vw_SystemSettings</td><td>Thiết lập mặc định toàn hệ thống</td></tr>
+<tr><td>vw_EffectiveSettings</td><td>Thiết lập thực tế mà một nhân viên nhận được (riêng của nhân viên, nếu không có thì lấy mặc định)</td></tr>
+</table>
+<p class="cap">Bảng 4.17. Danh sách khung nhìn</p>
+
+<h4>Thủ tục lưu trữ</h4>
+<table style="font-size:11pt">
+<tr><th style="width:32%">Tên thủ tục</th><th>Nghiệp vụ đảm nhiệm</th></tr>
+<tr><td>sp_AddContract</td><td>Lập hợp đồng và toàn bộ dòng chi tiết trong một giao dịch, kiểm tra ngày và sản phẩm trùng</td></tr>
+<tr><td>sp_SignContract</td><td>Ký hợp đồng, chuyển trạng thái từ chờ ký sang hiệu lực</td></tr>
+<tr><td>sp_RenewContract</td><td>Gia hạn hợp đồng với ngày kết thúc mới</td></tr>
+<tr><td>sp_CancelContract</td><td>Hủy hợp đồng kèm lý do</td></tr>
+<tr><td>sp_SearchCustomer</td><td>Tìm kiếm khách hàng theo từ khóa, hạng, người phụ trách và trạng thái</td></tr>
+<tr><td>sp_SetCustomerStatus</td><td>Ngừng hoặc kích hoạt chăm sóc khách hàng (khóa mềm)</td></tr>
+<tr><td>sp_AssignFeedback</td><td>Phân công người xử lý phản hồi và chuyển trạng thái sang đang xử lý</td></tr>
+<tr><td>sp_UpdateFeedbackStatus</td><td>Cập nhật trạng thái xử lý phản hồi, kiểm tra điều kiện có người xử lý</td></tr>
+<tr><td>sp_MonthlyRevenue</td><td>Doanh thu và số hợp đồng theo từng tháng của một năm</td></tr>
+<tr><td>sp_MonthlyCareStats</td><td>Thống kê hoạt động chăm sóc theo tháng, theo loại và điểm hài lòng trung bình</td></tr>
+<tr><td>sp_DashboardSummary</td><td>Các chỉ số tổng quan cho bảng điều khiển</td></tr>
+<tr><td>sp_ExpireContracts</td><td>Cập nhật các hợp đồng đã quá ngày kết thúc sang trạng thái hết hạn</td></tr>
+</table>
+<p class="cap">Bảng 4.18. Danh sách thủ tục lưu trữ</p>
+
+<h4>Trigger</h4>
+<table style="font-size:11pt">
+<tr><th style="width:32%">Tên trigger</th><th>Quy tắc được bảo đảm</th></tr>
+<tr><td>trg_ContractDetail_UpdateTotal</td><td>Tự tính lại TotalValue của hợp đồng mỗi khi thêm, sửa hoặc xóa dòng chi tiết</td></tr>
+<tr><td>trg_Contract_UpdateTier</td><td>Tự phân hạng lại khách hàng khi tổng giá trị hợp đồng thay đổi</td></tr>
+<tr><td>trg_Feedback_FillResolvedDate</td><td>Tự điền ngày xử lý khi phản hồi chuyển sang Resolved hoặc Closed</td></tr>
+<tr><td>trg_Customer_PreventDelete</td><td>Chặn xóa cứng khách hàng, buộc dùng thao tác ngừng chăm sóc</td></tr>
+<tr><td>trg_Contract_AuditLog</td><td>Ghi nhật ký khi hợp đồng được thêm mới hoặc đổi trạng thái</td></tr>
+<tr><td>trg_Feedback_AuditLog</td><td>Ghi nhật ký khi phản hồi được phân công hoặc đổi trạng thái</td></tr>
+<tr><td>trg_Product_AuditLog</td><td>Ghi nhật ký thay đổi danh mục sản phẩm, dịch vụ</td></tr>
+<tr><td>trg_Employee_AuditLog</td><td>Ghi nhật ký thay đổi thông tin nhân viên</td></tr>
+<tr><td>trg_Account_AuditLog</td><td>Ghi nhật ký thay đổi tài khoản và phân quyền</td></tr>
+</table>
+<p class="cap">Bảng 4.19. Danh sách trigger</p>
+
+<p class="p">Để nhật ký ghi đúng người thực hiện, mỗi lần mở kết nối tới cơ sở dữ liệu, ứng dụng đặt ngữ cảnh phiên làm việc bằng mã nhân viên đang đăng nhập. Nhờ vậy, dù thao tác được thực hiện từ ứng dụng hay từ công cụ quản trị, dòng nhật ký vẫn xác định được chính xác ai đã thay đổi dữ liệu.</p>
+
+<h2>4.2. Xây dựng chương trình</h2>
+
+<p class="p">Chương trình được xây dựng trên nền ASP.NET Core MVC, dùng Entity Framework Core ở chế độ database-first để ánh xạ các bảng và khung nhìn đã thiết kế. Giao diện sử dụng bảng màu và bố cục thống nhất: thanh điều hướng bên trái theo vai trò, thanh công cụ phía trên có ô tìm kiếm nhanh và chuông thông báo, vùng nội dung chính chứa bộ lọc, bảng dữ liệu và biểu mẫu. Mỗi trang chỉ gọi các khung nhìn và thủ tục lưu trữ đã nêu ở mục 4.1.5, không tự viết lại các phép tính nghiệp vụ.</p>
+
+<h3>4.2.1. Giao diện đăng nhập</h3>
+
+<p class="p">Trang đăng nhập chia hai cột: bên trái là khối màu thương hiệu giới thiệu hệ thống, bên phải là biểu mẫu đăng nhập gồm tên đăng nhập, mật khẩu (có nút hiện/ẩn) và nút đăng nhập. Hệ thống kiểm tra tài khoản trong bảng ACCOUNT, xác thực giá trị băm mật khẩu và trạng thái hoạt động; khi đăng nhập thành công, mã nhân viên và vai trò được lưu vào phiên để phân quyền cho toàn bộ các trang sau.</p>
+
+<p class="fig"><img src="../assets/ui-mock-login.png" style="width:14.0cm"></p>
+<p class="cap">Hình 4.2. Giao diện đăng nhập</p>
+
+<h3>4.2.2. Giao diện Tổng quan</h3>
+
+<p class="p">Trang Tổng quan là nơi làm việc đầu tiên sau khi đăng nhập. Phía trên là dãy thẻ chỉ số: tổng số khách hàng, khách hàng mới trong 30 ngày, số hợp đồng đang hiệu lực, số hợp đồng sắp hết hạn, doanh thu trong năm và số phản hồi chưa xử lý kèm số lượng quá hạn. Bên dưới là biểu đồ doanh thu theo mười hai tháng và ba danh sách công việc: khách hàng có giá trị cao nhất, hợp đồng sắp hết hạn kèm số ngày còn lại, và phản hồi cần xử lý kèm mức ưu tiên. Nội dung các khối thay đổi theo vai trò: vai trò Kinh doanh thấy nhiều thông tin hợp đồng và doanh thu hơn, vai trò Hỗ trợ thấy nhiều thông tin lịch chăm sóc và phản hồi hơn.</p>
+
+<p class="fig"><img src="../assets/ui-app-dashboard.png" style="width:15.2cm"></p>
+<p class="cap">Hình 4.3. Giao diện Tổng quan</p>
+
+<h3>4.2.3. Giao diện danh sách khách hàng</h3>
+
+<p class="p">Trang danh sách khách hàng gồm thanh bộ lọc phía trên (ô tìm kiếm theo tên, email, số điện thoại; chọn hạng khách hàng; chọn nhân viên phụ trách; tùy chọn chỉ hiện khách hàng của tôi) và bảng dữ liệu phía dưới. Mỗi dòng hiển thị tên khách hàng kèm biểu tượng cá nhân hoặc doanh nghiệp, email, điện thoại, hạng khách hàng dưới dạng nhãn màu, nhân viên phụ trách và tổng giá trị hợp đồng được căn phải. Hạng khách hàng do hệ thống tự tính nên người dùng không nhập tay.</p>
+
+<p class="fig"><img src="../assets/ui-mock-customers.png" style="width:15.2cm"></p>
+<p class="cap">Hình 4.4. Giao diện danh sách khách hàng</p>
+
+<h3>4.2.4. Giao diện quản trị</h3>
+
+<p class="p">Khu vực quản trị chỉ hiển thị với vai trò Quản lý, gồm bốn tab: sản phẩm – dịch vụ, nhân viên, tài khoản và nhật ký hệ thống. Trang sản phẩm cho phép thêm, sửa sản phẩm và dịch vụ; sản phẩm đang được dùng trong hợp đồng sẽ không cho xóa mà chỉ cho ngừng sử dụng, nhờ đó không làm hỏng dữ liệu hợp đồng cũ.</p>
+
+<p class="fig"><img src="../assets/ui-app-products.png" style="width:15.2cm"></p>
+<p class="cap">Hình 4.5. Giao diện quản lý sản phẩm, dịch vụ</p>
+
+<p class="p">Trang nhân viên quản lý danh sách nhân viên theo phòng ban và chức vụ. Ràng buộc “mỗi phòng ban chỉ có một trưởng phòng” được cơ sở dữ liệu bảo đảm bằng một chỉ mục duy nhất có điều kiện, nên khi người dùng nhập sai, hệ thống trả về thông báo nghiệp vụ dễ hiểu thay vì lỗi kỹ thuật.</p>
+
+<p class="fig"><img src="../assets/ui-app-employees.png" style="width:15.2cm"></p>
+<p class="cap">Hình 4.6. Giao diện quản lý nhân viên</p>
+
+<p class="p">Trang tài khoản cho phép tạo tài khoản cho nhân viên, gán vai trò, khóa hoặc mở khóa tài khoản và đặt lại mật khẩu. Mật khẩu chỉ được lưu dưới dạng giá trị băm và không bao giờ hiển thị trên giao diện.</p>
+
+<p class="fig"><img src="../assets/ui-app-accounts.png" style="width:15.2cm"></p>
+<p class="cap">Hình 4.7. Giao diện quản lý tài khoản</p>
+
+<p class="p">Trang nhật ký hệ thống hiển thị toàn bộ thao tác thay đổi dữ liệu theo thứ tự mới nhất trước, có bộ lọc theo nhân viên, theo bảng dữ liệu, theo hành động và theo khoảng thời gian. Đây là công cụ để truy vết khi dữ liệu sai lệch và cũng là bằng chứng cho thấy các quy tắc nghiệp vụ đã được áp dụng đúng.</p>
+
+<p class="fig"><img src="../assets/ui-app-audit.png" style="width:15.2cm"></p>
+<p class="cap">Hình 4.8. Giao diện nhật ký hệ thống</p>
+
+<h3>4.2.5. Giao diện trên thiết bị di động</h3>
+
+<p class="p">Giao diện được thiết kế đáp ứng (responsive) theo ba ngưỡng kích thước màn hình. Trên máy tính, thanh điều hướng mở rộng và bảng hiển thị đầy đủ các cột. Trên máy tính bảng, thanh điều hướng thu gọn còn biểu tượng và một số cột phụ được ẩn bớt. Trên điện thoại, thanh điều hướng chuyển thành ngăn kéo mở bằng nút menu, bảng dữ liệu chuyển thành danh sách thẻ và biểu mẫu chuyển về một cột, bảo đảm nhân viên vẫn thao tác được khi đang đi công tác.</p>
+
+<p class="fig"><img src="../assets/ui-app-dashboard-phone.png" style="width:8.2cm"></p>
+<p class="cap">Hình 4.9. Giao diện Tổng quan trên điện thoại</p>
+
+<h1 class="brk">KẾT THÚC</h1>
+
+<p class="p">Báo cáo đã trình bày quá trình phân tích và thiết kế hệ thống quản lý chăm sóc khách hàng cho một doanh nghiệp cung cấp phần mềm và dịch vụ công nghệ thông tin, đi từ khảo sát hiện trạng đến thiết kế cơ sở dữ liệu và giao diện chương trình.</p>
+
+<p class="p"><b>Những kết quả đạt được:</b></p>
+
+<ul>
+<li>Đã mô tả được bài toán, phân tích hiện trạng và xác định rõ mục tiêu, phạm vi của hệ thống, gắn với bốn nhóm vấn đề thực tế của doanh nghiệp: dữ liệu phân tán, quy trình thủ công, thiếu kiểm soát và thiếu thông tin quản trị.</li>
+<li>Đã xây dựng sơ đồ phân cấp chức năng với bảy nhóm chức năng và các chức năng con; lập bảng phân tích xác định tiến trình, tác nhân, hồ sơ dữ liệu; vẽ đầy đủ biểu đồ luồng dữ liệu ở ba mức: mức ngữ cảnh, mức đỉnh và năm biểu đồ mức dưới đỉnh.</li>
+<li>Đã thiết kế cơ sở dữ liệu gồm mười bốn quan hệ, xác định đầy đủ thuộc tính, kiểu dữ liệu, khóa và ràng buộc toàn vẹn; xây dựng mô hình thực thể liên kết, chuyển sang mô hình quan hệ và kiểm tra các quan hệ đều đạt dạng chuẩn BCNF.</li>
+<li>Đã thiết kế tầng đối tượng cơ sở dữ liệu gồm hàm, khung nhìn, thủ tục lưu trữ và trigger, qua đó đưa các quy tắc nghiệp vụ quan trọng (tính tổng giá trị hợp đồng, phân hạng khách hàng, điền ngày xử lý phản hồi, ghi nhật ký) vào đúng nơi có thể bảo đảm tính nhất quán.</li>
+<li>Đã xây dựng được chương trình chạy thực tế minh họa các giao diện chính: đăng nhập, tổng quan, danh sách khách hàng, quản trị sản phẩm – nhân viên – tài khoản – nhật ký, và giao diện trên thiết bị di động.</li>
+</ul>
+
+<p class="p"><b>Hạn chế của đề tài:</b></p>
+
+<ul>
+<li>Hệ thống mới phục vụ một doanh nghiệp đơn lẻ, chưa hỗ trợ nhiều chi nhánh và chưa có phân vùng dữ liệu theo đơn vị.</li>
+<li>Chưa tích hợp với các kênh liên lạc bên ngoài như tổng đài, Zalo, thư điện tử để tự động ghi nhận tương tác; nhân viên vẫn phải nhập tay nội dung liên hệ.</li>
+<li>Chưa có chức năng kế toán, xuất hóa đơn và thanh toán trực tuyến, vì đây là phạm vi đã được xác định là ngoài đề tài.</li>
+</ul>
+
+<p class="p"><b>Hướng phát triển:</b></p>
+
+<ul>
+<li>Bổ sung cơ chế thông báo chủ động qua thư điện tử và tin nhắn cho các hợp đồng sắp hết hạn và phản hồi quá hạn.</li>
+<li>Xây dựng báo cáo phân tích xu hướng nhiều năm, dự báo doanh thu và phân nhóm khách hàng theo hành vi để hỗ trợ quyết định kinh doanh.</li>
+<li>Bổ sung nhật ký đọc dữ liệu và cơ chế sao lưu, phục hồi tự động nhằm nâng cao mức độ an toàn thông tin.</li>
+</ul>
+
+<p class="p">Qua quá trình thực hiện, em nhận thấy việc phân tích và thiết kế kỹ lưỡng ngay từ đầu giúp giảm đáng kể công sức sửa chữa về sau, đồng thời việc đặt các quy tắc nghiệp vụ trong cơ sở dữ liệu là một cách làm hiệu quả để bảo đảm dữ liệu luôn nhất quán dù được truy cập từ bất kỳ đâu.</p>
+
+<h1 class="brk">TÀI LIỆU THAM KHẢO</h1>
+
+<p>[1] PGS. TS. Nguyễn Văn Ba, <i>Phân tích và thiết kế hệ thống thông tin</i>, Nhà xuất bản Đại học Quốc gia Hà Nội, 2019.</p>
+
+<p>[2] TS. Đặng Minh Ất, <i>Giáo trình Phân tích thiết kế hệ thống thông tin</i>, Nhà xuất bản Khoa học và Kỹ thuật, 2018.</p>
+
+<p>[3] TS. Lê Văn Phùng, <i>Hệ thống thông tin quản lý</i>, Nhà xuất bản Thông tin và Truyền thông, 2020.</p>
+
+<p>[4] R. Elmasri, S. B. Navathe, <i>Fundamentals of Database Systems</i>, 7th edition, Pearson, 2016.</p>
+
+<p>[5] A. Silberschatz, H. F. Korth, S. Sudarshan, <i>Database System Concepts</i>, 7th edition, McGraw-Hill, 2020.</p>
+
+<p>[6] Microsoft, <i>SQL Server 2022 Documentation</i>, https://learn.microsoft.com/sql/sql-server/, truy cập tháng 10 năm 2026.</p>
+
+<p>[7] Microsoft, <i>ASP.NET Core MVC Documentation</i>, https://learn.microsoft.com/aspnet/core/mvc/, truy cập tháng 10 năm 2026.</p>
+
+<p>[8] Microsoft, <i>Entity Framework Core Documentation</i>, https://learn.microsoft.com/ef/core/, truy cập tháng 10 năm 2026.</p>
+
+<p>[9] Docker Inc., <i>Docker Compose Documentation</i>, https://docs.docker.com/compose/, truy cập tháng 10 năm 2026.</p>

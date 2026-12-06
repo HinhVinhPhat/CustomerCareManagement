@@ -1,0 +1,133 @@
+<h1 class="brk">CHƯƠNG 2. CƠ SỞ LÝ THUYẾT</h1>
+
+<h2>2.1. Đại cương về Hệ thống Thông tin (HTTT)</h2>
+
+<h3>2.1.1. Các khái niệm cơ bản</h3>
+
+<p class="p"><b>Hệ thống</b> là một tập hợp các phần tử có mối liên hệ tương tác với nhau, được tổ chức theo một cấu trúc nhất định, cùng hoạt động hướng tới một mục đích chung. Mỗi hệ thống luôn có môi trường bên ngoài, ranh giới của hệ thống, đầu vào, đầu ra và cơ chế phản hồi để tự điều chỉnh.</p>
+
+<p class="p"><b>Thông tin</b> là kết quả của việc xử lý dữ liệu, là những hiểu biết về một đối tượng, sự kiện hay hiện tượng nào đó, giúp người nhận đưa ra quyết định. Dữ liệu là các sự kiện thô, chưa được xử lý; dữ liệu chỉ trở thành thông tin khi nó được tổ chức, phân tích trong một ngữ cảnh cụ thể.</p>
+
+<p class="p"><b>Hệ thống thông tin</b> là một tập hợp gồm dữ liệu, con người, quy trình xử lý và các phương tiện kỹ thuật được tổ chức để thu thập, xử lý, lưu trữ và phân phối thông tin, nhằm phục vụ cho việc ra quyết định và kiểm soát trong một tổ chức. Năm thành phần cơ bản của một hệ thống thông tin gồm: phần cứng, phần mềm, dữ liệu, con người và quy trình.</p>
+
+<p class="p">Mục tiêu của một hệ thống thông tin quản lý là bảo đảm cung cấp đúng thông tin, cho đúng người, vào đúng thời điểm, dưới hình thức phù hợp, với chi phí hợp lý. Ba yêu cầu chất lượng quan trọng nhất của thông tin là tính chính xác, tính đầy đủ và tính kịp thời.</p>
+
+<h3>2.1.2. Phân loại Hệ thống Thông tin</h3>
+
+<p class="p">Theo cấp bậc quản lý và chức năng, hệ thống thông tin trong một tổ chức thường được phân thành bốn loại chính:</p>
+
+<ul>
+<li><b>Hệ thống xử lý giao dịch (TPS – Transaction Processing System):</b> ghi nhận các giao dịch hằng ngày như bán hàng, lập hóa đơn, cập nhật thông tin khách hàng. Đây là tầng thấp nhất và là nguồn dữ liệu cho các hệ thống cấp cao hơn.</li>
+<li><b>Hệ thống thông tin quản lý (MIS – Management Information System):</b> tổng hợp dữ liệu giao dịch thành các báo cáo định kỳ phục vụ việc theo dõi và kiểm soát hoạt động.</li>
+<li><b>Hệ thống hỗ trợ quyết định (DSS – Decision Support System):</b> sử dụng mô hình phân tích để giúp nhà quản lý đánh giá các phương án khác nhau trước khi quyết định.</li>
+<li><b>Hệ thống thông tin điều hành (EIS – Executive Information System):</b> cung cấp cho lãnh đạo cấp cao cái nhìn tổng thể, chủ yếu qua các chỉ số đo lường hiệu quả (KPI) và bảng điều khiển trực quan.</li>
+</ul>
+
+<p class="p">Hệ thống quản lý chăm sóc khách hàng được xây dựng trong báo cáo này thuộc nhóm TPS và MIS: vừa ghi nhận giao dịch hằng ngày (khách hàng, hợp đồng, liên hệ, chăm sóc, phản hồi), vừa tổng hợp thành báo cáo doanh thu, báo cáo khách hàng và báo cáo chăm sóc.</p>
+
+<h3>2.1.3. Quy trình phát triển Hệ thống Thông tin</h3>
+
+<p class="p">Quy trình phát triển một hệ thống thông tin thường trải qua các giai đoạn sau:</p>
+
+<ol>
+<li><b>Khảo sát và đánh giá hiện trạng:</b> tìm hiểu tổ chức, quy trình nghiệp vụ đang diễn ra, các vấn đề và khó khăn của người dùng hiện tại.</li>
+<li><b>Phân tích yêu cầu:</b> xác định chức năng hệ thống phải có, dữ liệu hệ thống phải quản lý, các ràng buộc nghiệp vụ và mức ưu tiên của từng yêu cầu.</li>
+<li><b>Thiết kế hệ thống:</b> thiết kế cơ sở dữ liệu, thiết kế xử lý, thiết kế đầu vào, đầu ra và giao diện người dùng.</li>
+<li><b>Cài đặt – lập trình:</b> hiện thực thiết kế trên một nền công nghệ cụ thể.</li>
+<li><b>Kiểm thử:</b> kiểm tra từng chức năng, kiểm tra tích hợp và kiểm tra chấp nhận của người dùng.</li>
+<li><b>Triển khai và bảo trì:</b> đưa hệ thống vào sử dụng, hướng dẫn người dùng, sửa lỗi và nâng cấp theo phát sinh.</li>
+</ol>
+
+<p class="p">Báo cáo này tập trung vào hai giai đoạn có ý nghĩa quyết định là <b>phân tích hệ thống</b> và <b>thiết kế hệ thống</b>, đồng thời minh họa kết quả thiết kế bằng một chương trình chạy thực tế.</p>
+
+<h2>2.2. Phân tích Hệ thống</h2>
+
+<h3>2.2.1. Khái niệm và giai đoạn Phân tích Hệ thống</h3>
+
+<p class="p">Phân tích hệ thống là quá trình tìm hiểu hệ thống hiện tại, xác định các yêu cầu đối với hệ thống mới và mô tả chúng bằng những mô hình có thể kiểm tra được. Mục đích của phân tích là trả lời câu hỏi “hệ thống cần làm gì?” (what), tách biệt với câu hỏi “hệ thống được làm như thế nào?” (how) thuộc về giai đoạn thiết kế.</p>
+
+<p class="p">Kết quả của giai đoạn phân tích thường gồm: mô tả bài toán, sơ đồ phân cấp chức năng, bảng xác định tiến trình – tác nhân – hồ sơ dữ liệu, các biểu đồ luồng dữ liệu ở nhiều mức, và danh sách các yêu cầu chức năng, yêu cầu phi chức năng.</p>
+
+<h3>2.2.2. Các phương pháp thu thập thông tin</h3>
+
+<p class="p">Để có dữ liệu phân tích đáng tin cậy, người phân tích thường kết hợp nhiều phương pháp:</p>
+
+<ul>
+<li><b>Phỏng vấn:</b> trao đổi trực tiếp với nhân viên và nhà quản lý để hiểu công việc thực tế, các khó khăn và mong muốn của họ. Phỏng vấn có thể dùng câu hỏi mở, câu hỏi đóng hoặc kết hợp cả hai.</li>
+<li><b>Quan sát:</b> theo dõi trực tiếp quá trình làm việc tại chỗ để phát hiện những bước công việc mà người trong cuộc cho là hiển nhiên nên không nhắc đến khi phỏng vấn.</li>
+<li><b>Nghiên cứu tài liệu:</b> đọc các biểu mẫu, báo cáo, quy định nội bộ, sổ sách và tệp dữ liệu hiện có để nắm cấu trúc thông tin và các ràng buộc nghiệp vụ.</li>
+<li><b>Bảng câu hỏi:</b> phát phiếu khảo sát cho nhiều người cùng lúc để thu thập ý kiến trên diện rộng, phù hợp khi số lượng người dùng lớn.</li>
+<li><b>Phân tích dữ liệu sẵn có:</b> khai thác dữ liệu đang được lưu trong các tệp bảng tính, hệ thống cũ để suy ra cấu trúc và các quy tắc ẩn.</li>
+</ul>
+
+<h3>2.2.3. Mô hình hóa chức năng</h3>
+
+<p class="p"><b>Sơ đồ phân cấp chức năng (BFD – Business Function Diagram)</b> phân rã toàn bộ chức năng của hệ thống thành các mức từ tổng quát đến chi tiết. Mức 0 là hệ thống, mức 1 là các nhóm chức năng lớn, mức 2 là các chức năng con. BFD giúp thấy rõ phạm vi hệ thống, tránh bỏ sót chức năng và là cơ sở để phân chia công việc.</p>
+
+<p class="p"><b>Biểu đồ luồng dữ liệu (DFD – Data Flow Diagram)</b> mô tả hệ thống theo góc nhìn dữ liệu: dữ liệu đi từ đâu đến, được xử lý ở đâu, lưu vào đâu và đi ra đâu. Bốn thành phần của một DFD gồm:</p>
+
+<ul>
+<li><b>Tác nhân ngoài (External Entity):</b> người hoặc tổ chức bên ngoài hệ thống, là nguồn gửi dữ liệu vào hoặc nơi nhận dữ liệu ra, ký hiệu bằng hình chữ nhật.</li>
+<li><b>Tiến trình (Process):</b> công việc biến đổi dữ liệu vào thành dữ liệu ra, ký hiệu bằng hình tròn hoặc hình chữ nhật bo tròn, có đánh số thứ tự.</li>
+<li><b>Kho dữ liệu (Data Store):</b> nơi lưu trữ dữ liệu, ký hiệu bằng hai đường song song hoặc hình chữ nhật hở hai đầu, đặt tên bắt đầu bằng chữ D.</li>
+<li><b>Luồng dữ liệu (Data Flow):</b> đường di chuyển của dữ liệu giữa các thành phần trên, ký hiệu bằng mũi tên có nhãn.</li>
+</ul>
+
+<p class="p">DFD được vẽ theo ba mức: <b>mức ngữ cảnh</b> (một tiến trình duy nhất đại diện toàn bộ hệ thống, các tác nhân ngoài và các luồng dữ liệu vào ra), <b>mức đỉnh</b> (phân rã hệ thống thành các tiến trình chính và các kho dữ liệu chính), và <b>mức dưới đỉnh</b> (phân rã tiếp từng tiến trình ở mức đỉnh). Nguyên tắc cân bằng luồng dữ liệu đòi hỏi các luồng vào ra của một tiến trình ở mức dưới phải khớp với luồng vào ra của chính tiến trình đó ở mức trên.</p>
+
+<h2>2.3. Thiết kế Hệ thống</h2>
+
+<h3>2.3.1. Tổng quan về Thiết kế Hệ thống</h3>
+
+<p class="p">Thiết kế hệ thống là giai đoạn chuyển các yêu cầu đã phân tích thành một bản thiết kế chi tiết, đủ rõ để lập trình viên có thể cài đặt. Thiết kế hệ thống gồm ba phần chính: thiết kế cơ sở dữ liệu, thiết kế xử lý và thiết kế giao diện. Một bản thiết kế tốt phải bảo đảm tính đúng đắn, tính nhất quán, khả năng mở rộng và khả năng bảo trì.</p>
+
+<h3>2.3.2. Thiết kế Cơ sở Dữ liệu (CSDL)</h3>
+
+<p class="p">Thiết kế CSDL trải qua ba bước: thiết kế mức khái niệm, thiết kế mức logic và thiết kế mức vật lý.</p>
+
+<p class="p"><b>Mô hình thực thể liên kết (ERD)</b> là công cụ thiết kế mức khái niệm. Các thành phần của ERD gồm:</p>
+
+<ul>
+<li><b>Thực thể (Entity):</b> một đối tượng, sự vật có thực trong nghiệp vụ cần quản lý, ví dụ Khách hàng, Hợp đồng, Nhân viên.</li>
+<li><b>Thuộc tính (Attribute):</b> các đặc trưng mô tả thực thể. Thuộc tính định danh dùng để phân biệt các thể hiện của thực thể; thuộc tính khóa được gạch chân trong sơ đồ.</li>
+<li><b>Mối liên kết (Relationship):</b> quan hệ giữa các thực thể, có bậc liên kết 1-1, 1-nhiều hoặc nhiều-nhiều.</li>
+<li><b>Bản số (Cardinality):</b> số lượng thể hiện tối thiểu và tối đa của thực thể này tham gia vào liên kết với một thể hiện của thực thể kia.</li>
+</ul>
+
+<p class="p">Từ ERD, việc chuyển sang <b>mô hình quan hệ</b> được thực hiện theo các quy tắc: mỗi thực thể trở thành một bảng; mỗi thuộc tính trở thành một cột; khóa của thực thể trở thành khóa chính của bảng; liên kết 1-nhiều được biểu diễn bằng cách đưa khóa chính của bảng phía “một” sang làm khóa ngoại ở bảng phía “nhiều”; liên kết nhiều-nhiều được tách thành một bảng trung gian chứa khóa của cả hai bảng.</p>
+
+<p class="p"><b>Chuẩn hóa CSDL</b> là quá trình tổ chức lại các quan hệ nhằm loại bỏ dư thừa dữ liệu và các bất thường khi thêm, sửa, xóa. Các dạng chuẩn thường dùng:</p>
+
+<ul>
+<li><b>Dạng chuẩn 1 (1NF):</b> mọi thuộc tính đều là thuộc tính đơn, không có nhóm thuộc tính lặp.</li>
+<li><b>Dạng chuẩn 2 (2NF):</b> đạt 1NF và không có phụ thuộc hàm bộ phận vào một phần của khóa chính.</li>
+<li><b>Dạng chuẩn 3 (3NF):</b> đạt 2NF và không có phụ thuộc hàm bắc cầu giữa các thuộc tính không khóa.</li>
+<li><b>Dạng chuẩn Boyce–Codd (BCNF):</b> mọi phụ thuộc hàm không tầm thường đều có vế trái là siêu khóa. BCNF là dạng chuẩn chặt hơn 3NF và là mục tiêu của thiết kế trong báo cáo này.</li>
+</ul>
+
+<h3>2.3.3. Thiết kế Đầu vào, Đầu ra và Giao diện Người dùng</h3>
+
+<h3>2.3.3.1. Thiết kế Đầu vào</h3>
+
+<p class="p">Thiết kế đầu vào xác định hình thức và cách thức thu nhận dữ liệu. Nguyên tắc là giảm thiểu thao tác nhập liệu của người dùng, hạn chế khả năng nhập sai và kiểm tra dữ liệu ngay tại thời điểm nhập. Các biện pháp thường dùng gồm: dùng danh sách chọn thay cho ô nhập tự do đối với những trường có tập giá trị xác định; đặt nhãn rõ ràng và đánh dấu trường bắt buộc; hiển thị thông báo lỗi ngay dưới trường sai; tự động điền những thông tin đã biết như người thực hiện và thời điểm thực hiện.</p>
+
+<h3>2.3.3.2. Thiết kế Đầu ra</h3>
+
+<p class="p">Thiết kế đầu ra xác định hình thức trình bày thông tin cho người dùng: báo cáo, bảng kê, biểu đồ, bảng điều khiển. Đầu ra cần đúng đối tượng, đúng mức tổng hợp, dễ đọc và có thể kết xuất ra tệp để lưu trữ hoặc gửi đi. Với hệ thống quản lý chăm sóc khách hàng, đầu ra chính gồm bảng điều khiển tổng quan, các báo cáo doanh thu, báo cáo khách hàng, báo cáo chăm sóc và danh sách công việc cần xử lý trong ngày.</p>
+
+<h3>2.3.3.3. Thiết kế Giao diện Người dùng</h3>
+
+<p class="p">Giao diện người dùng là phần tiếp xúc trực tiếp với người sử dụng, quyết định mức độ dễ dùng của hệ thống. Một giao diện tốt cần nhất quán về bố cục và màu sắc, phân cấp thông tin rõ ràng, có phản hồi tức thời cho mỗi thao tác và sử dụng được trên nhiều kích thước màn hình. Bố cục chuẩn của hệ thống được xây dựng trong báo cáo gồm thanh điều hướng bên trái theo vai trò người dùng, thanh công cụ phía trên chứa ô tìm kiếm nhanh và chuông thông báo, và vùng nội dung chính chứa bộ lọc, bảng dữ liệu hoặc biểu mẫu.</p>
+
+<h2>2.4. Công cụ và môi trường triển khai</h2>
+
+<p class="p">Hệ thống được thiết kế và minh họa bằng một chương trình chạy thực tế trên nền công nghệ sau:</p>
+
+<ul>
+<li><b>Hệ quản trị cơ sở dữ liệu Microsoft SQL Server 2022:</b> lưu trữ dữ liệu, thực thi các ràng buộc toàn vẹn, các thủ tục lưu trữ, hàm, khung nhìn và trigger. Phần lớn logic nghiệp vụ quan trọng (tính tổng giá trị hợp đồng, phân hạng khách hàng, tự động điền ngày xử lý phản hồi, ghi nhật ký) được đặt ngay trong cơ sở dữ liệu.</li>
+<li><b>Nền tảng ASP.NET Core MVC (.NET 10):</b> xây dựng ứng dụng web theo mô hình Model – View – Controller, trong đó Controller tiếp nhận yêu cầu, Service xử lý nghiệp vụ và View hiển thị giao diện.</li>
+<li><b>Entity Framework Core:</b> ánh xạ các bảng và khung nhìn của cơ sở dữ liệu thành các lớp thực thể trong mã nguồn, theo hướng database-first (sinh mã từ cơ sở dữ liệu có sẵn).</li>
+<li><b>Docker Compose:</b> đóng gói cơ sở dữ liệu và ứng dụng web thành các container, giúp triển khai hệ thống trên một máy khác chỉ bằng một lệnh.</li>
+</ul>
+
+<p class="p">Việc đặt logic nghiệp vụ trong cơ sở dữ liệu mang lại hai lợi ích: các quy tắc được áp dụng thống nhất cho mọi đường truy cập dữ liệu, và ứng dụng không thể vô tình ghi đè lên những giá trị do hệ thống tự tính toán.</p>

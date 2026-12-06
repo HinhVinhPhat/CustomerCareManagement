@@ -192,5 +192,6 @@ just because code or docs were written.
 
 ## Demo accounts
 
-Password `123456`: `john`, `susan` (Manager), `mary`, `kevin` (Sales), `david`, `helen`
-(Support). For development only.
+Password `123456`: `john`, `susan` (Manager), `mary`, `kevin` (Sales), `david`, `helen`,
+`peter`, `linda` (Support). Every employee has a login, so any assignee can be handled.
+For development only.

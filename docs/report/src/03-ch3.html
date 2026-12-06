@@ -1,0 +1,155 @@
+<h1 class="brk">CHƯƠNG 3. PHÂN TÍCH HỆ THỐNG</h1>
+
+<h2>3.1. Mô tả bài toán</h2>
+
+<h3>3.1.1. Mô tả bài toán</h3>
+
+<p class="p">Công ty cung cấp phần mềm và dịch vụ công nghệ thông tin, có ba bộ phận cùng tham gia vào quá trình phục vụ khách hàng: bộ phận Kinh doanh tìm kiếm và ký kết hợp đồng, bộ phận Chăm sóc khách hàng duy trì quan hệ và xử lý phản hồi, ban giám đốc theo dõi và điều hành chung. Công việc hằng ngày của ba bộ phận này liên quan chặt chẽ đến nhau nhưng hiện đang được thực hiện trên những phương tiện rời rạc.</p>
+
+<p class="p">Bài toán đặt ra là xây dựng một hệ thống thông tin quản lý chăm sóc khách hàng cho phép:</p>
+
+<ul>
+<li>Quản lý tập trung, duy nhất và có kiểm soát thông tin khách hàng, bao gồm cả khách hàng cá nhân và khách hàng doanh nghiệp, với địa chỉ theo danh mục hành chính của Việt Nam.</li>
+<li>Quản lý toàn bộ vòng đời hợp đồng: lập hợp đồng kèm danh mục sản phẩm, dịch vụ; ký kết; theo dõi thời hạn; gia hạn; hủy hợp đồng.</li>
+<li>Tự động tính tổng giá trị hợp đồng từ các dòng chi tiết và tự động phân hạng khách hàng theo tổng giá trị hợp đồng đã ký.</li>
+<li>Ghi nhận lịch sử liên hệ và các hoạt động chăm sóc khách hàng, bao gồm khảo sát mức độ hài lòng sau khi cung cấp dịch vụ.</li>
+<li>Tiếp nhận, phân công và theo dõi tiến độ xử lý phản hồi, khiếu nại theo mức ưu tiên và thời hạn cam kết.</li>
+<li>Cung cấp bảng điều khiển và báo cáo về doanh thu, khách hàng, hoạt động chăm sóc; quản lý nhân viên, tài khoản và ghi nhật ký mọi thao tác thay đổi dữ liệu.</li>
+</ul>
+
+<h3>3.1.2. Hiện trạng và Phân tích Vấn đề</h3>
+
+<p class="p">Qua khảo sát thực tế tại Công ty, có thể nhóm các vấn đề hiện tại thành bốn nhóm chính:</p>
+
+<p class="p"><b>Vấn đề về dữ liệu:</b> thông tin khách hàng nằm rải rác trong nhiều tệp bảng tính của nhiều nhân viên, không có khóa định danh thống nhất nên dễ trùng lặp; cùng một khách hàng có thể có hai bản ghi với số điện thoại khác nhau. Dữ liệu không có ràng buộc nên các giá trị không hợp lệ vẫn được nhập vào, ví dụ số điện thoại có chữ cái hoặc ngày sinh sau ngày tạo hồ sơ.</p>
+
+<p class="p"><b>Vấn đề về quy trình:</b> việc theo dõi ngày hết hạn hợp đồng hoàn toàn thủ công; không có cơ chế nhắc việc nên nhiều hợp đồng bị bỏ sót thời điểm gia hạn. Phản hồi của khách hàng không có nơi lưu trữ tập trung, không có người chịu trách nhiệm rõ ràng và không có thời hạn xử lý, dẫn đến tình trạng khách hàng phải gọi lại nhiều lần.</p>
+
+<p class="p"><b>Vấn đề về kiểm soát:</b> không có phân quyền, mọi nhân viên đều có thể đọc và sửa toàn bộ dữ liệu; không có nhật ký thao tác nên khi dữ liệu sai lệch không xác định được ai đã thay đổi. Việc xóa khách hàng được thực hiện trực tiếp, làm mất luôn lịch sử giao dịch liên quan.</p>
+
+<p class="p"><b>Vấn đề về thông tin quản trị:</b> muốn biết doanh thu theo tháng, danh sách khách hàng theo hạng hay số lượng khách hàng hài lòng, người quản lý phải yêu cầu nhân viên tổng hợp thủ công, mất nhiều thời gian và kết quả thường không khớp giữa các bộ phận.</p>
+
+<p class="p">Nguyên nhân gốc của các vấn đề trên là <b>thiếu một cơ sở dữ liệu dùng chung có ràng buộc toàn vẹn và thiếu một ứng dụng nghiệp vụ ghi nhận công việc hằng ngày</b>. Vì vậy, giải pháp là xây dựng một cơ sở dữ liệu quan hệ tập trung, đặt các quy tắc nghiệp vụ quan trọng ngay trong cơ sở dữ liệu, và một ứng dụng web có phân quyền làm giao diện làm việc cho cả ba bộ phận.</p>
+
+<h3>3.1.3. Mục tiêu và Xác định Phạm vi</h3>
+
+<p class="p"><b>Mục tiêu của hệ thống:</b></p>
+
+<ul>
+<li>Chuẩn hóa và tập trung hóa dữ liệu khách hàng, hợp đồng, liên hệ, chăm sóc, phản hồi vào một cơ sở dữ liệu duy nhất.</li>
+<li>Tự động hóa các phép tính và quy tắc nghiệp vụ: tổng giá trị hợp đồng, phân hạng khách hàng, ngày xử lý phản hồi, nhật ký thay đổi.</li>
+<li>Chủ động nhắc việc: hợp đồng sắp hết hạn, phản hồi quá hạn, lịch chăm sóc đến hạn.</li>
+<li>Cung cấp báo cáo và bảng điều khiển phục vụ quản trị, giảm thời gian tổng hợp từ vài giờ xuống còn vài giây.</li>
+<li>Phân quyền theo vai trò và ghi nhật ký để nâng cao trách nhiệm và tính minh bạch.</li>
+</ul>
+
+<p class="p"><b>Phạm vi của hệ thống:</b> hệ thống phục vụ một doanh nghiệp đơn lẻ, không hỗ trợ nhiều chi nhánh. Hệ thống quản lý bảy nhóm chức năng: khách hàng, hợp đồng, liên hệ, chăm sóc, phản hồi, báo cáo và quản trị. Hệ thống <b>không</b> bao gồm kế toán – tài chính, thanh toán trực tuyến, quản lý kho, quản lý nhân sự – tiền lương và các nghiệp vụ hoạch định nguồn lực doanh nghiệp khác. Việc xóa khách hàng được thay bằng thao tác ngừng chăm sóc (khóa mềm) để bảo toàn lịch sử.</p>
+
+<h2>3.2. Sơ đồ phân cấp chức năng (BFD)</h2>
+
+<p class="p">Từ phạm vi đã xác định, toàn bộ chức năng của hệ thống được phân rã thành bảy nhóm chức năng chính và các chức năng con tương ứng, thể hiện trong Hình 3.1.</p>
+
+<p class="fig"><img src="../assets/hinh-3-1-bfd.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.1. Sơ đồ phân cấp chức năng của hệ thống</p>
+
+<p class="p">Bảy nhóm chức năng gồm: <b>(1) Quản lý khách hàng</b> – tiếp nhận hồ sơ, cập nhật thông tin, phân loại tự động theo giá trị hợp đồng, tra cứu và ngừng/kích hoạt chăm sóc; <b>(2) Quản lý hợp đồng</b> – lập, ký, gia hạn, hủy hợp đồng và theo dõi hợp đồng sắp hết hạn; <b>(3) Quản lý liên hệ</b> – ghi nhận và tra cứu lịch sử liên hệ; <b>(4) Quản lý chăm sóc</b> – lập kế hoạch, ghi nhận kết quả chăm sóc và khảo sát mức độ hài lòng; <b>(5) Quản lý phản hồi</b> – tiếp nhận, phân công xử lý và cập nhật trạng thái; <b>(6) Báo cáo – thống kê</b> – báo cáo doanh thu, báo cáo khách hàng theo hạng, báo cáo chăm sóc và kết xuất dữ liệu; <b>(7) Quản trị hệ thống</b> – quản lý sản phẩm dịch vụ, nhân viên phòng ban, tài khoản phân quyền, nhật ký hệ thống và thiết lập hệ thống.</p>
+
+<h2>3.3. Bảng phân tích xác định tiến trình, tác nhân và hồ sơ</h2>
+
+<p class="p">Bảng 3.1 liệt kê các tiến trình nghiệp vụ, tác nhân tham gia, dữ liệu đầu vào, dữ liệu đầu ra và kho dữ liệu mà mỗi tiến trình đọc hoặc ghi. Bảng này là cơ sở để vẽ các biểu đồ luồng dữ liệu ở mục 3.4 và để xác định các bảng dữ liệu trong chương 4.</p>
+
+<table style="font-size:10pt">
+<tr>
+<th style="width:8%">Mã tiến trình</th>
+<th style="width:17%">Tên tiến trình</th>
+<th style="width:15%">Tác nhân</th>
+<th style="width:20%">Đầu vào</th>
+<th style="width:18%">Đầu ra</th>
+<th style="width:22%">Kho dữ liệu liên quan</th>
+</tr>
+<tr><td class="c">1</td><td>Quản lý khách hàng</td><td>Khách hàng, Nhân viên kinh doanh</td><td>Thông tin cá nhân hoặc thông tin doanh nghiệp, yêu cầu cập nhật hồ sơ</td><td>Hồ sơ khách hàng đã xác thực, danh sách khách hàng</td><td>Khách hàng, Hợp đồng, Tỉnh thành, Phường xã, Nhân viên</td></tr>
+<tr><td class="c">1.1</td><td>Tiếp nhận hồ sơ khách hàng</td><td>Khách hàng, Nhân viên kinh doanh</td><td>Họ tên hoặc tên công ty, email, điện thoại, địa chỉ, nguồn khách hàng</td><td>Hồ sơ khách hàng mới</td><td>Khách hàng</td></tr>
+<tr><td class="c">1.2</td><td>Cập nhật, phân loại khách hàng</td><td>Nhân viên kinh doanh</td><td>Hồ sơ hiện tại, tổng giá trị hợp đồng</td><td>Hồ sơ cập nhật, hạng khách hàng</td><td>Khách hàng, Hợp đồng</td></tr>
+<tr><td class="c">1.3</td><td>Tra cứu, tìm kiếm khách hàng</td><td>Nhân viên kinh doanh, Nhân viên chăm sóc</td><td>Từ khóa, hạng khách hàng, nhân viên phụ trách</td><td>Danh sách khách hàng</td><td>Khách hàng, Hợp đồng</td></tr>
+<tr><td class="c">1.4</td><td>Ngừng / kích hoạt chăm sóc</td><td>Nhân viên kinh doanh, Nhà quản lý</td><td>Yêu cầu ngừng chăm sóc, lý do</td><td>Trạng thái hoạt động của khách hàng</td><td>Khách hàng, Nhật ký hệ thống</td></tr>
+<tr><td class="c">2</td><td>Quản lý hợp đồng</td><td>Nhân viên kinh doanh, Nhà quản lý</td><td>Thông tin hợp đồng, danh mục sản phẩm dịch vụ</td><td>Hợp đồng mới, hợp đồng đã ký, đã gia hạn hoặc đã hủy</td><td>Hợp đồng, Chi tiết hợp đồng, Sản phẩm dịch vụ, Khách hàng</td></tr>
+<tr><td class="c">2.1</td><td>Lập hợp đồng</td><td>Nhân viên kinh doanh</td><td>Khách hàng, nhân viên ký, ngày ký, ngày kết thúc, danh sách dòng chi tiết</td><td>Hợp đồng mới kèm chi tiết, tổng giá trị</td><td>Hợp đồng, Chi tiết hợp đồng, Sản phẩm dịch vụ</td></tr>
+<tr><td class="c">2.2</td><td>Ký hợp đồng</td><td>Nhân viên kinh doanh, Nhà quản lý</td><td>Hợp đồng ở trạng thái chờ ký</td><td>Hợp đồng ở trạng thái hiệu lực</td><td>Hợp đồng, Nhật ký hệ thống</td></tr>
+<tr><td class="c">2.3</td><td>Gia hạn hợp đồng</td><td>Nhân viên kinh doanh</td><td>Hợp đồng sắp hết hạn, ngày kết thúc mới</td><td>Hợp đồng đã gia hạn</td><td>Hợp đồng, Nhật ký hệ thống</td></tr>
+<tr><td class="c">2.4</td><td>Hủy hợp đồng</td><td>Nhà quản lý</td><td>Hợp đồng cần hủy, lý do hủy</td><td>Hợp đồng ở trạng thái đã hủy</td><td>Hợp đồng, Nhật ký hệ thống</td></tr>
+<tr><td class="c">2.5</td><td>Theo dõi hợp đồng sắp hết hạn</td><td>Nhân viên kinh doanh</td><td>Ngày hiện tại, ngưỡng cảnh báo 30 ngày</td><td>Danh sách hợp đồng sắp hết hạn</td><td>Hợp đồng, Khách hàng</td></tr>
+<tr><td class="c">3</td><td>Quản lý liên hệ</td><td>Nhân viên kinh doanh, Nhân viên chăm sóc</td><td>Nội dung trao đổi, kênh liên hệ, kết quả</td><td>Lịch sử liên hệ của khách hàng</td><td>Liên hệ, Khách hàng</td></tr>
+<tr><td class="c">4</td><td>Quản lý chăm sóc</td><td>Nhân viên chăm sóc</td><td>Kế hoạch chăm sóc, kết quả chăm sóc, điểm hài lòng</td><td>Lịch chăm sóc, nhật ký chăm sóc</td><td>Chăm sóc, Khách hàng</td></tr>
+<tr><td class="c">4.1</td><td>Lập kế hoạch chăm sóc</td><td>Nhân viên chăm sóc</td><td>Khách hàng, loại chăm sóc, ngày hẹn</td><td>Lịch chăm sóc</td><td>Chăm sóc, Khách hàng</td></tr>
+<tr><td class="c">4.2</td><td>Ghi nhận kết quả chăm sóc</td><td>Nhân viên chăm sóc</td><td>Nội dung, kết quả, ngày hẹn tiếp theo</td><td>Nhật ký chăm sóc</td><td>Chăm sóc</td></tr>
+<tr><td class="c">4.3</td><td>Khảo sát mức độ hài lòng</td><td>Nhân viên chăm sóc</td><td>Điểm hài lòng 1–5</td><td>Điểm hài lòng gắn với lần chăm sóc</td><td>Chăm sóc</td></tr>
+<tr><td class="c">5</td><td>Xử lý phản hồi</td><td>Khách hàng, Nhân viên chăm sóc</td><td>Nội dung phản hồi, mức ưu tiên, thời hạn</td><td>Phản hồi đã phân công, đã xử lý</td><td>Phản hồi, Nhân viên, Nhật ký hệ thống</td></tr>
+<tr><td class="c">5.1</td><td>Tiếp nhận phản hồi</td><td>Khách hàng, Nhân viên chăm sóc</td><td>Loại phản hồi, nội dung, mức ưu tiên, thời hạn</td><td>Phản hồi mới</td><td>Phản hồi, Khách hàng</td></tr>
+<tr><td class="c">5.2</td><td>Phân công xử lý</td><td>Nhà quản lý, Nhân viên chăm sóc</td><td>Phản hồi chưa có người xử lý, nhân viên được chọn</td><td>Phản hồi đã phân công</td><td>Phản hồi, Nhân viên, Nhật ký hệ thống</td></tr>
+<tr><td class="c">5.3</td><td>Cập nhật trạng thái xử lý</td><td>Nhân viên chăm sóc</td><td>Trạng thái mới, ghi chú xử lý</td><td>Phản hồi đã xử lý kèm ngày xử lý</td><td>Phản hồi, Nhật ký hệ thống</td></tr>
+<tr><td class="c">6</td><td>Báo cáo – thống kê</td><td>Nhà quản lý, Nhân viên</td><td>Yêu cầu xem báo cáo, năm báo cáo</td><td>Báo cáo doanh thu, báo cáo khách hàng, báo cáo chăm sóc</td><td>Hợp đồng, Khách hàng, Chăm sóc</td></tr>
+<tr><td class="c">7</td><td>Quản trị hệ thống</td><td>Nhà quản lý</td><td>Danh mục sản phẩm, nhân viên, tài khoản, thiết lập</td><td>Danh mục chuẩn, tài khoản, nhật ký hệ thống</td><td>Sản phẩm dịch vụ, Nhân viên, Tài khoản, Nhật ký hệ thống, Thiết lập</td></tr>
+<tr><td class="c">7.1</td><td>Quản lý sản phẩm, nhân viên, phòng ban</td><td>Nhà quản lý</td><td>Thông tin sản phẩm dịch vụ, nhân viên, phòng ban</td><td>Danh mục sản phẩm, nhân viên</td><td>Sản phẩm dịch vụ, Nhân viên, Phòng ban</td></tr>
+<tr><td class="c">7.2</td><td>Quản lý tài khoản, phân quyền</td><td>Nhà quản lý</td><td>Tên đăng nhập, mật khẩu, vai trò, trạng thái khóa</td><td>Tài khoản và quyền tương ứng</td><td>Tài khoản, Nhân viên, Nhật ký hệ thống</td></tr>
+<tr><td class="c">7.3</td><td>Xem nhật ký, thiết lập hệ thống</td><td>Nhà quản lý</td><td>Điều kiện lọc nhật ký, giá trị thiết lập</td><td>Danh sách thao tác, thiết lập mới</td><td>Nhật ký hệ thống, Thiết lập</td></tr>
+</table>
+<p class="cap">Bảng 3.1. Bảng phân tích xác định tiến trình, tác nhân và hồ sơ</p>
+
+<h2>3.4. Biểu đồ luồng dữ liệu</h2>
+
+<h3>3.4.1. Mức ngữ cảnh</h3>
+
+<p class="p">Biểu đồ luồng dữ liệu mức ngữ cảnh coi toàn bộ hệ thống là một tiến trình duy nhất và chỉ ra ba nhóm tác nhân ngoài có trao đổi dữ liệu với hệ thống: <b>Khách hàng</b>, <b>Nhân viên</b> (gồm nhân viên kinh doanh và nhân viên chăm sóc) và <b>Nhà quản lý</b>.</p>
+
+<p class="fig"><img src="../assets/hinh-3-2-dfd-ngu-canh.png" style="width:14.5cm"></p>
+<p class="cap">Hình 3.2. Biểu đồ luồng dữ liệu mức ngữ cảnh</p>
+
+<p class="p">Các luồng dữ liệu chính ở mức ngữ cảnh gồm: khách hàng gửi <i>thông tin cá nhân</i>, <i>phản hồi, khiếu nại</i> vào hệ thống và nhận lại <i>thông tin hợp đồng</i>, <i>kết quả chăm sóc</i>; nhân viên gửi <i>hồ sơ khách hàng</i>, <i>thông tin hợp đồng</i>, <i>nội dung liên hệ, chăm sóc</i> và nhận lại <i>danh sách khách hàng</i>, <i>danh sách công việc cần xử lý</i>; nhà quản lý gửi <i>danh mục, tài khoản, thiết lập</i> và nhận lại <i>báo cáo, nhật ký</i>.</p>
+
+<h3>3.4.2. Mức đỉnh</h3>
+
+<p class="p">Mức đỉnh phân rã hệ thống thành sáu tiến trình chính và bảy kho dữ liệu. Bảy nhóm chức năng của BFD được ánh xạ vào sáu tiến trình: nhóm chức năng 3 (Quản lý liên hệ) và 4 (Quản lý chăm sóc) giữ nguyên thành hai tiến trình riêng; nhóm 6 (Báo cáo – thống kê) và nhóm 7 (Quản trị hệ thống) được gộp thành một tiến trình “Báo cáo – quản trị” vì hai nhóm này dùng chung tác nhân Nhà quản lý và chung kho dữ liệu sản phẩm, nhân viên, tài khoản, nhật ký.</p>
+
+<p class="fig"><img src="../assets/hinh-3-3-dfd-muc-dinh.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.3. Biểu đồ luồng dữ liệu mức đỉnh</p>
+
+<p class="p">Sáu tiến trình ở mức đỉnh gồm: (1) Quản lý khách hàng, (2) Quản lý hợp đồng, (3) Quản lý liên hệ, (4) Quản lý chăm sóc, (5) Xử lý phản hồi, (6) Báo cáo – quản trị. Các kho dữ liệu gồm: Khách hàng, Hợp đồng, Liên hệ, Chăm sóc, Phản hồi, Sản phẩm – Nhân viên – Tài khoản, và Nhật ký hệ thống.</p>
+
+<h3>3.4.3. Mức dưới đỉnh</h3>
+
+<p class="p">Mỗi tiến trình ở mức đỉnh được phân rã tiếp thành các tiến trình con, bảo đảm nguyên tắc cân bằng luồng dữ liệu: các luồng vào ra của nhóm tiến trình con khớp với luồng vào ra của tiến trình cha.</p>
+
+<h3>3.4.3.1. Quản lý khách hàng</h3>
+
+<p class="p">Tiến trình 1 được phân rã thành ba tiến trình con: <b>1.1 Tiếp nhận hồ sơ khách hàng</b> (nhận thông tin cá nhân hoặc thông tin doanh nghiệp từ khách hàng và nhân viên kinh doanh, kiểm tra tính hợp lệ, ghi vào kho Khách hàng), <b>1.2 Cập nhật, phân loại khách hàng</b> (cập nhật hồ sơ và tính hạng khách hàng từ tổng giá trị hợp đồng đọc ở kho Hợp đồng), và <b>1.3 Tra cứu, tìm kiếm khách hàng</b> (trả về danh sách khách hàng theo từ khóa, hạng và nhân viên phụ trách).</p>
+
+<p class="fig"><img src="../assets/hinh-3-4-dfd-khach-hang.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.4. Biểu đồ luồng dữ liệu mức dưới đỉnh – Quản lý khách hàng</p>
+
+<h3>3.4.3.2. Quản lý hợp đồng</h3>
+
+<p class="p">Tiến trình 2 được phân rã thành bốn tiến trình con: <b>2.1 Lập hợp đồng và chi tiết hợp đồng</b> (đọc danh mục sản phẩm, ghi hợp đồng và các dòng chi tiết), <b>2.2 Ký hợp đồng</b> (chuyển hợp đồng từ trạng thái chờ ký sang hiệu lực), <b>2.3 Gia hạn hợp đồng</b> (cập nhật ngày kết thúc mới) và <b>2.4 Hủy hợp đồng</b> (cập nhật trạng thái hủy kèm lý do). Mọi thay đổi trạng thái đều được ghi vào kho Nhật ký hệ thống.</p>
+
+<p class="fig"><img src="../assets/hinh-3-5-dfd-hop-dong.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.5. Biểu đồ luồng dữ liệu mức dưới đỉnh – Quản lý hợp đồng</p>
+
+<h3>3.4.3.3. Liên hệ và chăm sóc khách hàng</h3>
+
+<p class="p">Hai tiến trình 3 và 4 được trình bày chung trong một biểu đồ vì chúng chia sẻ cùng tác nhân và cùng đọc kho Khách hàng: <b>3.1 Ghi nhận liên hệ</b> ghi nội dung trao đổi vào kho Liên hệ; <b>4.1 Lập kế hoạch chăm sóc</b> tạo lịch chăm sóc; <b>4.2 Ghi nhận kết quả chăm sóc</b> lưu nội dung, kết quả và điểm hài lòng (chỉ với loại chăm sóc khảo sát) vào kho Chăm sóc.</p>
+
+<p class="fig"><img src="../assets/hinh-3-6-dfd-lien-he-cham-soc.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.6. Biểu đồ luồng dữ liệu mức dưới đỉnh – Liên hệ và chăm sóc</p>
+
+<h3>3.4.3.4. Xử lý phản hồi</h3>
+
+<p class="p">Tiến trình 5 được phân rã thành ba tiến trình con theo đúng vòng đời của một phản hồi: <b>5.1 Tiếp nhận phản hồi</b> (ghi nội dung, loại, mức ưu tiên, thời hạn), <b>5.2 Phân công xử lý</b> (gán người chịu trách nhiệm, đọc danh sách nhân viên, đồng thời chuyển trạng thái sang “đang xử lý”) và <b>5.3 Cập nhật trạng thái xử lý</b> (ghi nhận kết quả, tự động điền ngày xử lý khi chuyển sang “đã xử lý” hoặc “đã đóng”).</p>
+
+<p class="fig"><img src="../assets/hinh-3-7-dfd-phan-hoi.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.7. Biểu đồ luồng dữ liệu mức dưới đỉnh – Xử lý phản hồi</p>
+
+<h3>3.4.3.5. Báo cáo và quản trị hệ thống</h3>
+
+<p class="p">Tiến trình 6 gộp hai nhóm chức năng báo cáo và quản trị, được phân rã thành <b>6.1 Tổng hợp báo cáo và thống kê</b> (đọc dữ liệu hợp đồng và chăm sóc để tạo báo cáo doanh thu theo tháng, báo cáo khách hàng theo hạng, báo cáo chăm sóc), <b>7.1 Quản lý danh mục sản phẩm, nhân viên, phòng ban</b> và <b>7.2 Quản lý tài khoản, phân quyền</b> (tạo, khóa tài khoản và gán vai trò; mọi thao tác đều ghi nhật ký).</p>
+
+<p class="fig"><img src="../assets/hinh-3-8-dfd-bao-cao-quan-tri.png" style="width:15.6cm"></p>
+<p class="cap">Hình 3.8. Biểu đồ luồng dữ liệu mức dưới đỉnh – Báo cáo và quản trị</p>

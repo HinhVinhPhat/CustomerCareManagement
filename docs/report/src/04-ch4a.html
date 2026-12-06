@@ -1,0 +1,262 @@
+<h1 class="brk">CHƯƠNG 4. THIẾT KẾ HỆ THỐNG</h1>
+
+<h2>4.1. Thiết kế CSDL</h2>
+
+<h3>4.1.1. Các thực thể, thuộc tính</h3>
+
+<p class="p">Từ bảng phân tích tiến trình, tác nhân và hồ sơ ở mục 3.3, các thực thể và thuộc tính của hệ thống được xác định như sau. Ký hiệu trong cột “Khóa”: <b>PK</b> là khóa chính, <b>FK</b> là khóa ngoại, <b>UQ</b> là ràng buộc duy nhất, <b>CK</b> là ràng buộc kiểm tra giá trị.</p>
+
+<h4>Bảng DEPARTMENT</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>DepartmentID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng; định danh phòng ban</td></tr>
+<tr><td class="c">2</td><td>DepartmentName</td><td>NVARCHAR(100)</td><td class="c">UQ</td><td>Tên phòng ban, không được trùng</td></tr>
+</table>
+<p class="cap">Bảng 4.1. Bảng DEPARTMENT – Phòng ban</p>
+
+<h4>Bảng EMPLOYEE</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>EmployeeID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>FullName</td><td>NVARCHAR(100)</td><td class="c"></td><td>Họ tên nhân viên, bắt buộc</td></tr>
+<tr><td class="c">3</td><td>Email</td><td>NVARCHAR(100)</td><td class="c">UQ, CK</td><td>Email công vụ, duy nhất và đúng định dạng</td></tr>
+<tr><td class="c">4</td><td>Phone</td><td>NVARCHAR(15)</td><td class="c">UQ, CK</td><td>Số điện thoại, duy nhất, chỉ gồm chữ số, độ dài 9–11</td></tr>
+<tr><td class="c">5</td><td>Gender</td><td>NVARCHAR(10)</td><td class="c">CK</td><td>Giới tính: Male / Female / Other</td></tr>
+<tr><td class="c">6</td><td>Position</td><td>NVARCHAR(50)</td><td class="c">CK</td><td>Chức vụ: Manager / Staff; mỗi phòng ban tối đa một Manager</td></tr>
+<tr><td class="c">7</td><td>DepartmentID</td><td>INT</td><td class="c">FK</td><td>Tham chiếu DEPARTMENT(DepartmentID)</td></tr>
+</table>
+<p class="cap">Bảng 4.2. Bảng EMPLOYEE – Nhân viên</p>
+
+<h4>Bảng ACCOUNT</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>AccountID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>Username</td><td>NVARCHAR(50)</td><td class="c">UQ</td><td>Tên đăng nhập, duy nhất</td></tr>
+<tr><td class="c">3</td><td>PasswordHash</td><td>VARCHAR(255)</td><td class="c"></td><td>Chỉ lưu giá trị băm, không bao giờ lưu mật khẩu thô</td></tr>
+<tr><td class="c">4</td><td>Role</td><td>NVARCHAR(30)</td><td class="c">CK</td><td>Vai trò: Manager / Sales / Support</td></tr>
+<tr><td class="c">5</td><td>EmployeeID</td><td>INT</td><td class="c">UQ, FK</td><td>Mỗi nhân viên có tối đa một tài khoản; tham chiếu EMPLOYEE</td></tr>
+<tr><td class="c">6</td><td>IsActive</td><td>BIT</td><td class="c"></td><td>Trạng thái khóa tài khoản, mặc định 1</td></tr>
+</table>
+<p class="cap">Bảng 4.3. Bảng ACCOUNT – Tài khoản đăng nhập</p>
+
+<h4>Bảng PROVINCE</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>ProvinceCode</td><td>INT</td><td class="c">PK</td><td>Mã tỉnh, thành phố theo danh mục hành chính</td></tr>
+<tr><td class="c">2</td><td>ProvinceName</td><td>NVARCHAR(100)</td><td class="c"></td><td>Tên tỉnh, thành phố</td></tr>
+<tr><td class="c">3</td><td>DivisionType</td><td>NVARCHAR(50)</td><td class="c"></td><td>Loại đơn vị: tỉnh hoặc thành phố trung ương</td></tr>
+<tr><td class="c">4</td><td>IsActive</td><td>BIT</td><td class="c"></td><td>0 = không còn trong danh mục nguồn, giữ lại cho địa chỉ cũ</td></tr>
+</table>
+<p class="cap">Bảng 4.4. Bảng PROVINCE – Tỉnh, thành phố</p>
+
+<h4>Bảng WARD</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>WardCode</td><td>INT</td><td class="c">PK</td><td>Mã phường, xã</td></tr>
+<tr><td class="c">2</td><td>ProvinceCode</td><td>INT</td><td class="c">FK</td><td>Tham chiếu PROVINCE(ProvinceCode)</td></tr>
+<tr><td class="c">3</td><td>WardName</td><td>NVARCHAR(100)</td><td class="c"></td><td>Tên phường, xã</td></tr>
+<tr><td class="c">4</td><td>DivisionType</td><td>NVARCHAR(50)</td><td class="c"></td><td>Loại đơn vị: phường / xã / đặc khu</td></tr>
+<tr><td class="c">5</td><td>IsActive</td><td>BIT</td><td class="c"></td><td>0 = không còn trong danh mục nguồn</td></tr>
+</table>
+<p class="cap">Bảng 4.5. Bảng WARD – Phường, xã</p>
+
+<h4>Bảng CUSTOMER</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>CustomerID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>CustomerName</td><td>NVARCHAR(100)</td><td class="c"></td><td>Họ tên cá nhân hoặc tên doanh nghiệp</td></tr>
+<tr><td class="c">3</td><td>CustomerType</td><td>NVARCHAR(20)</td><td class="c">CK</td><td>Individual (cá nhân) hoặc Business (doanh nghiệp)</td></tr>
+<tr><td class="c">4</td><td>Email</td><td>NVARCHAR(100)</td><td class="c">UQ, CK</td><td>Duy nhất khi có giá trị; phải đúng định dạng</td></tr>
+<tr><td class="c">5</td><td>Phone</td><td>NVARCHAR(15)</td><td class="c">CK</td><td>Chỉ gồm chữ số, độ dài 9–11</td></tr>
+<tr><td class="c">6</td><td>Gender</td><td>NVARCHAR(10)</td><td class="c">CK</td><td>Bắt buộc với khách hàng cá nhân, để trống với doanh nghiệp</td></tr>
+<tr><td class="c">7</td><td>DateOfBirth</td><td>DATE</td><td class="c">CK</td><td>Phải nhỏ hơn ngày tạo hồ sơ; để trống với doanh nghiệp</td></tr>
+<tr><td class="c">8</td><td>Address</td><td>NVARCHAR(255)</td><td class="c"></td><td>Số nhà, tên đường; hồ sơ cũ giữ nguyên địa chỉ ba cấp</td></tr>
+<tr><td class="c">9</td><td>ProvinceCode</td><td>INT</td><td class="c">FK</td><td>Tham chiếu PROVINCE, có thể để trống với hồ sơ cũ</td></tr>
+<tr><td class="c">10</td><td>WardCode</td><td>INT</td><td class="c">FK</td><td>Tham chiếu WARD, phường phải thuộc tỉnh đã chọn</td></tr>
+<tr><td class="c">11</td><td>Source</td><td>NVARCHAR(50)</td><td class="c"></td><td>Nguồn khách hàng: Website / Referral / Event / Facebook / Phone</td></tr>
+<tr><td class="c">12</td><td>CreatedDate</td><td>DATE</td><td class="c"></td><td>Ngày tạo hồ sơ, mặc định ngày hiện tại</td></tr>
+<tr><td class="c">13</td><td>Tier</td><td>NVARCHAR(50)</td><td class="c">CK</td><td>Hạng khách hàng: Standard / Silver / Gold / Diamond; do trigger tính, không sửa tay</td></tr>
+<tr><td class="c">14</td><td>OwnerEmployeeID</td><td>INT</td><td class="c">FK</td><td>Nhân viên phụ trách; tham chiếu EMPLOYEE</td></tr>
+<tr><td class="c">15</td><td>IsActive</td><td>BIT</td><td class="c"></td><td>0 = ngừng chăm sóc (khóa mềm), không xóa cứng khách hàng</td></tr>
+</table>
+<p class="cap">Bảng 4.6. Bảng CUSTOMER – Khách hàng</p>
+
+<p class="p">Ngoài các ràng buộc theo từng cột, bảng CUSTOMER còn có hai ràng buộc toàn hàng: <b>CHK_Customer_Contact</b> bắt buộc phải có ít nhất email hoặc số điện thoại, và <b>CHK_Customer_Business</b> buộc khách hàng doanh nghiệp không được có giới tính và ngày sinh.</p>
+
+<h4>Bảng PRODUCT_SERVICE</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>ProductID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>ProductName</td><td>NVARCHAR(150)</td><td class="c">UQ</td><td>Tên sản phẩm hoặc dịch vụ, không trùng</td></tr>
+<tr><td class="c">3</td><td>ProductType</td><td>NVARCHAR(50)</td><td class="c">CK</td><td>Loại: Product (sản phẩm) hoặc Service (dịch vụ)</td></tr>
+<tr><td class="c">4</td><td>UnitPrice</td><td>DECIMAL(18,2)</td><td class="c">CK</td><td>Đơn giá hiện hành, không âm</td></tr>
+<tr><td class="c">5</td><td>Description</td><td>NVARCHAR(500)</td><td class="c"></td><td>Mô tả ngắn</td></tr>
+</table>
+<p class="cap">Bảng 4.7. Bảng PRODUCT_SERVICE – Sản phẩm, dịch vụ</p>
+
+<h4>Bảng CONTRACT</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>ContractID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>CustomerID</td><td>INT</td><td class="c">FK</td><td>Tham chiếu CUSTOMER(CustomerID)</td></tr>
+<tr><td class="c">3</td><td>EmployeeID</td><td>INT</td><td class="c">FK</td><td>Nhân viên ký hợp đồng; tham chiếu EMPLOYEE</td></tr>
+<tr><td class="c">4</td><td>SignDate</td><td>DATE</td><td class="c"></td><td>Ngày ký, mặc định ngày hiện tại</td></tr>
+<tr><td class="c">5</td><td>EndDate</td><td>DATE</td><td class="c">CK</td><td>Ngày kết thúc, phải lớn hơn hoặc bằng ngày ký</td></tr>
+<tr><td class="c">6</td><td>TotalValue</td><td>DECIMAL(18,2)</td><td class="c">CK</td><td>Tổng giá trị, do trigger tính từ chi tiết hợp đồng, không sửa tay</td></tr>
+<tr><td class="c">7</td><td>Status</td><td>NVARCHAR(30)</td><td class="c">CK</td><td>Trạng thái: Active / Expired / Cancelled / Pending</td></tr>
+<tr><td class="c">8</td><td>Note</td><td>NVARCHAR(500)</td><td class="c"></td><td>Ghi chú, lý do hủy</td></tr>
+</table>
+<p class="cap">Bảng 4.8. Bảng CONTRACT – Hợp đồng</p>
+
+<h4>Bảng CONTRACT_DETAIL</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>ContractID</td><td>INT</td><td class="c">PK, FK</td><td>Một phần khóa chính; tham chiếu CONTRACT</td></tr>
+<tr><td class="c">2</td><td>ProductID</td><td>INT</td><td class="c">PK, FK</td><td>Một phần khóa chính; tham chiếu PRODUCT_SERVICE</td></tr>
+<tr><td class="c">3</td><td>Quantity</td><td>INT</td><td class="c">CK</td><td>Số lượng, phải lớn hơn 0</td></tr>
+<tr><td class="c">4</td><td>UnitPrice</td><td>DECIMAL(18,2)</td><td class="c">CK</td><td>Đơn giá tại thời điểm ký, không âm</td></tr>
+</table>
+<p class="cap">Bảng 4.9. Bảng CONTRACT_DETAIL – Chi tiết hợp đồng</p>
+
+<h4>Bảng CONTACT</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>ContactID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>CustomerID</td><td>INT</td><td class="c">FK</td><td>Tham chiếu CUSTOMER</td></tr>
+<tr><td class="c">3</td><td>EmployeeID</td><td>INT</td><td class="c">FK</td><td>Nhân viên thực hiện liên hệ</td></tr>
+<tr><td class="c">4</td><td>ContactTime</td><td>DATETIME</td><td class="c"></td><td>Thời điểm liên hệ, mặc định thời điểm hiện tại</td></tr>
+<tr><td class="c">5</td><td>Channel</td><td>NVARCHAR(50)</td><td class="c">CK</td><td>Kênh: Phone / Email / Zalo / InPerson / Other</td></tr>
+<tr><td class="c">6</td><td>Content</td><td>NVARCHAR(1000)</td><td class="c"></td><td>Nội dung trao đổi</td></tr>
+<tr><td class="c">7</td><td>Result</td><td>NVARCHAR(200)</td><td class="c"></td><td>Kết quả liên hệ</td></tr>
+</table>
+<p class="cap">Bảng 4.10. Bảng CONTACT – Lịch sử liên hệ</p>
+
+<h4>Bảng CARE</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>CareID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>CustomerID</td><td>INT</td><td class="c">FK</td><td>Tham chiếu CUSTOMER</td></tr>
+<tr><td class="c">3</td><td>EmployeeID</td><td>INT</td><td class="c">FK</td><td>Nhân viên thực hiện chăm sóc</td></tr>
+<tr><td class="c">4</td><td>CareDate</td><td>DATE</td><td class="c"></td><td>Ngày chăm sóc, mặc định ngày hiện tại</td></tr>
+<tr><td class="c">5</td><td>CareType</td><td>NVARCHAR(80)</td><td class="c">CK</td><td>Loại: Renewal / Upsell / Birthday / Survey / RenewalReminder / Other</td></tr>
+<tr><td class="c">6</td><td>Content</td><td>NVARCHAR(1000)</td><td class="c"></td><td>Nội dung chăm sóc</td></tr>
+<tr><td class="c">7</td><td>Result</td><td>NVARCHAR(200)</td><td class="c"></td><td>Kết quả chăm sóc</td></tr>
+<tr><td class="c">8</td><td>SatisfactionScore</td><td>TINYINT</td><td class="c">CK</td><td>Điểm hài lòng 1–5, chỉ được nhập khi loại chăm sóc là Survey</td></tr>
+<tr><td class="c">9</td><td>NextAppointmentDate</td><td>DATE</td><td class="c">CK</td><td>Ngày hẹn chăm sóc lần sau, không sớm hơn ngày chăm sóc</td></tr>
+</table>
+<p class="cap">Bảng 4.11. Bảng CARE – Chăm sóc khách hàng</p>
+
+<h4>Bảng FEEDBACK</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>FeedbackID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>CustomerID</td><td>INT</td><td class="c">FK</td><td>Tham chiếu CUSTOMER</td></tr>
+<tr><td class="c">3</td><td>EmployeeID</td><td>INT</td><td class="c">FK</td><td>Nhân viên xử lý; NULL nghĩa là chưa phân công</td></tr>
+<tr><td class="c">4</td><td>CreatedTime</td><td>DATETIME</td><td class="c"></td><td>Thời điểm tiếp nhận</td></tr>
+<tr><td class="c">5</td><td>FeedbackType</td><td>NVARCHAR(50)</td><td class="c">CK</td><td>Loại: Complaint / Suggestion / GeneralFeedback / Compliment</td></tr>
+<tr><td class="c">6</td><td>Content</td><td>NVARCHAR(2000)</td><td class="c"></td><td>Nội dung phản hồi</td></tr>
+<tr><td class="c">7</td><td>Priority</td><td>TINYINT</td><td class="c">CK</td><td>Mức ưu tiên: 1–Cao, 2–Trung bình, 3–Thấp</td></tr>
+<tr><td class="c">8</td><td>FeedbackStatus</td><td>NVARCHAR(50)</td><td class="c">CK</td><td>Trạng thái: New / InProgress / Resolved / Closed</td></tr>
+<tr><td class="c">9</td><td>DueDate</td><td>DATE</td><td class="c">CK</td><td>Hạn xử lý, không sớm hơn ngày tiếp nhận</td></tr>
+<tr><td class="c">10</td><td>ResolvedDate</td><td>DATE</td><td class="c">CK</td><td>Ngày xử lý xong; do trigger tự điền khi chuyển sang Resolved hoặc Closed</td></tr>
+<tr><td class="c">11</td><td>Note</td><td>NVARCHAR(500)</td><td class="c"></td><td>Ghi chú xử lý</td></tr>
+</table>
+<p class="cap">Bảng 4.12. Bảng FEEDBACK – Phản hồi, khiếu nại</p>
+
+<p class="p">Bảng FEEDBACK có ràng buộc toàn hàng <b>CHK_Feedback_Assignee</b>: chỉ phản hồi ở trạng thái “New” mới được phép chưa có người xử lý; ngay khi chuyển sang “InProgress”, “Resolved” hoặc “Closed” thì bắt buộc phải có nhân viên chịu trách nhiệm.</p>
+
+<h4>Bảng AUDIT_LOG</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>LogID</td><td>BIGINT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>LogTime</td><td>DATETIME2(0)</td><td class="c"></td><td>Thời điểm ghi nhật ký</td></tr>
+<tr><td class="c">3</td><td>EmployeeID</td><td>INT</td><td class="c">FK</td><td>Người thực hiện; NULL nghĩa là không xác định được</td></tr>
+<tr><td class="c">4</td><td>TableName</td><td>NVARCHAR(50)</td><td class="c"></td><td>Tên bảng bị tác động</td></tr>
+<tr><td class="c">5</td><td>RecordID</td><td>INT</td><td class="c"></td><td>Khóa của bản ghi bị tác động</td></tr>
+<tr><td class="c">6</td><td>Action</td><td>NVARCHAR(30)</td><td class="c"></td><td>Hành động: Insert / StatusChange / Delete / Assign</td></tr>
+<tr><td class="c">7</td><td>Detail</td><td>NVARCHAR(500)</td><td class="c"></td><td>Mô tả chi tiết thay đổi</td></tr>
+</table>
+<p class="cap">Bảng 4.13. Bảng AUDIT_LOG – Nhật ký hệ thống</p>
+
+<h4>Bảng SETTINGS</h4>
+<table>
+<tr><th style="width:8%">STT</th><th style="width:30%">Tên thuộc tính</th><th style="width:20%">Kiểu dữ liệu</th><th style="width:12%">Khóa</th><th>Ghi chú</th></tr>
+<tr><td class="c">1</td><td>SettingID</td><td>INT</td><td class="c">PK</td><td>Khóa chính, tự tăng</td></tr>
+<tr><td class="c">2</td><td>EmployeeID</td><td>INT</td><td class="c">FK</td><td>NULL = giá trị mặc định toàn hệ thống; có giá trị = lựa chọn riêng của nhân viên</td></tr>
+<tr><td class="c">3</td><td>SettingKey</td><td>NVARCHAR(50)</td><td class="c">CK, UQ</td><td>Khóa thiết lập: Language / Theme / PageSize; mỗi phạm vi chỉ một giá trị cho mỗi khóa</td></tr>
+<tr><td class="c">4</td><td>SettingValue</td><td>NVARCHAR(100)</td><td class="c">CK</td><td>Giá trị; phải hợp lệ với khóa và kiểu dữ liệu tương ứng</td></tr>
+<tr><td class="c">5</td><td>DataType</td><td>VARCHAR(20)</td><td class="c">CK</td><td>Kiểu dữ liệu của giá trị: String / Int / Bool</td></tr>
+<tr><td class="c">6</td><td>Category</td><td>VARCHAR(30)</td><td class="c">CK</td><td>Nhóm thiết lập: Localization / Appearance / General</td></tr>
+<tr><td class="c">7</td><td>Description</td><td>NVARCHAR(300)</td><td class="c"></td><td>Mô tả thiết lập</td></tr>
+<tr><td class="c">8</td><td>UpdatedDate</td><td>DATETIME</td><td class="c"></td><td>Thời điểm cập nhật gần nhất</td></tr>
+</table>
+<p class="cap">Bảng 4.14. Bảng SETTINGS – Thiết lập hệ thống</p>
+
+<h3>4.1.2. Xây dựng mô hình thực thể liên kết</h3>
+
+<p class="p">Từ các thực thể và thuộc tính đã xác định, mô hình thực thể liên kết của hệ thống được xây dựng trong Hình 4.1. Trong sơ đồ, ký hiệu mũi tên thể hiện hướng của khóa ngoại, “1” và “n” thể hiện bậc liên kết.</p>
+
+<p class="fig"><img src="../assets/hinh-4-1-erd.png" style="width:16.0cm"></p>
+<p class="cap">Hình 4.1. Mô hình thực thể liên kết của hệ thống</p>
+
+<p class="p">Các liên kết chính trong mô hình gồm:</p>
+
+<ul>
+<li><b>DEPARTMENT – EMPLOYEE (1–n):</b> một phòng ban có nhiều nhân viên, mỗi nhân viên thuộc một phòng ban. Ràng buộc duy nhất có điều kiện bảo đảm mỗi phòng ban chỉ có tối đa một nhân viên giữ chức vụ Manager.</li>
+<li><b>EMPLOYEE – ACCOUNT (1–1):</b> mỗi nhân viên có tối đa một tài khoản đăng nhập và mỗi tài khoản thuộc đúng một nhân viên.</li>
+<li><b>PROVINCE – WARD (1–n):</b> một tỉnh, thành phố có nhiều phường, xã; mỗi phường, xã thuộc một tỉnh, thành phố.</li>
+<li><b>EMPLOYEE – CUSTOMER (1–n):</b> một nhân viên phụ trách nhiều khách hàng; mỗi khách hàng có thể chưa hoặc đã có người phụ trách.</li>
+<li><b>PROVINCE / WARD – CUSTOMER (1–n, tùy chọn):</b> địa chỉ khách hàng gắn với danh mục hành chính hai cấp, có thể để trống với hồ sơ cũ.</li>
+<li><b>CUSTOMER – CONTRACT (1–n):</b> một khách hàng có nhiều hợp đồng qua các năm.</li>
+<li><b>CONTRACT – CONTRACT_DETAIL (1–n):</b> một hợp đồng có nhiều dòng chi tiết; khi xóa hợp đồng, các dòng chi tiết bị xóa theo (ON DELETE CASCADE).</li>
+<li><b>PRODUCT_SERVICE – CONTRACT_DETAIL (1–n):</b> một sản phẩm, dịch vụ xuất hiện trong nhiều dòng chi tiết hợp đồng.</li>
+<li><b>CUSTOMER – CONTACT / CARE / FEEDBACK (1–n):</b> một khách hàng có nhiều lượt liên hệ, nhiều lần chăm sóc và nhiều phản hồi.</li>
+<li><b>EMPLOYEE – CONTRACT / CONTACT / CARE / FEEDBACK / AUDIT_LOG (1–n):</b> một nhân viên ký nhiều hợp đồng, thực hiện nhiều lượt liên hệ, chăm sóc, xử lý nhiều phản hồi và sinh ra nhiều dòng nhật ký.</li>
+<li><b>EMPLOYEE – SETTINGS (1–n, tùy chọn):</b> mỗi nhân viên có thể có nhiều dòng thiết lập riêng; dòng có EmployeeID NULL là thiết lập mặc định của hệ thống.</li>
+</ul>
+
+<h3>4.1.3. Chuyển từ mô hình thực thể liên kết sang mô hình quan hệ</h3>
+
+<p class="p">Áp dụng các quy tắc chuyển đổi đã trình bày ở mục 2.3.2, mô hình quan hệ của hệ thống gồm mười bốn quan hệ sau (khóa chính được gạch chân về mặt ngữ nghĩa, khóa ngoại ghi rõ bảng tham chiếu):</p>
+
+<p style="margin-left:0.6cm">
+DEPARTMENT(<u>DepartmentID</u>, DepartmentName)<br>
+EMPLOYEE(<u>EmployeeID</u>, FullName, Email, Phone, Gender, Position, DepartmentID &rarr; DEPARTMENT)<br>
+ACCOUNT(<u>AccountID</u>, Username, PasswordHash, Role, EmployeeID &rarr; EMPLOYEE, IsActive)<br>
+PROVINCE(<u>ProvinceCode</u>, ProvinceName, DivisionType, IsActive)<br>
+WARD(<u>WardCode</u>, ProvinceCode &rarr; PROVINCE, WardName, DivisionType, IsActive)<br>
+CUSTOMER(<u>CustomerID</u>, CustomerName, CustomerType, Email, Phone, Gender, DateOfBirth, Address, ProvinceCode &rarr; PROVINCE, WardCode &rarr; WARD, Source, CreatedDate, Tier, OwnerEmployeeID &rarr; EMPLOYEE, IsActive)<br>
+PRODUCT_SERVICE(<u>ProductID</u>, ProductName, ProductType, UnitPrice, Description)<br>
+CONTRACT(<u>ContractID</u>, CustomerID &rarr; CUSTOMER, EmployeeID &rarr; EMPLOYEE, SignDate, EndDate, TotalValue*, Status, Note)<br>
+CONTRACT_DETAIL(<u>ContractID &rarr; CONTRACT, ProductID &rarr; PRODUCT_SERVICE</u>, Quantity, UnitPrice)<br>
+CONTACT(<u>ContactID</u>, CustomerID &rarr; CUSTOMER, EmployeeID &rarr; EMPLOYEE, ContactTime, Channel, Content, Result)<br>
+CARE(<u>CareID</u>, CustomerID &rarr; CUSTOMER, EmployeeID &rarr; EMPLOYEE, CareDate, CareType, Content, Result, SatisfactionScore, NextAppointmentDate)<br>
+FEEDBACK(<u>FeedbackID</u>, CustomerID &rarr; CUSTOMER, EmployeeID &rarr; EMPLOYEE, CreatedTime, FeedbackType, Content, Priority, FeedbackStatus, DueDate, ResolvedDate*, Note)<br>
+AUDIT_LOG(<u>LogID</u>, LogTime, EmployeeID &rarr; EMPLOYEE, TableName, RecordID, Action, Detail)<br>
+SETTINGS(<u>SettingID</u>, EmployeeID &rarr; EMPLOYEE, SettingKey, SettingValue, DataType, Category, Description, UpdatedDate)
+</p>
+
+<p class="note">Ghi chú: <b>TotalValue*</b> và <b>ResolvedDate*</b> là các thuộc tính không do người dùng nhập mà do trigger của cơ sở dữ liệu tự tính và tự điền nhằm bảo đảm tính nhất quán của dữ liệu.</p>
+
+<h3>4.1.4. Chuẩn hóa</h3>
+
+<p class="p">Các quan hệ trong mô hình đã được kiểm tra và đưa về dạng chuẩn Boyce–Codd (BCNF). Bảng 4.15 trình bày mức chuẩn đạt được và lý do của từng quan hệ.</p>
+
+<table style="font-size:11pt">
+<tr><th style="width:22%">Bảng</th><th style="width:12%">Mức đạt</th><th>Lý do</th></tr>
+<tr><td>DEPARTMENT</td><td class="c">BCNF</td><td>Mọi thuộc tính phụ thuộc vào khóa chính DepartmentID; khóa ứng viên DepartmentName (UNIQUE) cũng xác định duy nhất bản ghi, không có phụ thuộc bắc cầu.</td></tr>
+<tr><td>EMPLOYEE</td><td class="c">BCNF</td><td>EmployeeID là khóa chính; Email và Phone là khóa ứng viên. Không có thuộc tính không khóa nào xác định thuộc tính khác ngoài khóa.</td></tr>
+<tr><td>ACCOUNT</td><td class="c">BCNF</td><td>AccountID là khóa chính, Username và EmployeeID là khóa ứng viên. Mỗi thuộc tính còn lại phụ thuộc trực tiếp vào khóa.</td></tr>
+<tr><td>PROVINCE</td><td class="c">BCNF</td><td>ProvinceCode xác định duy nhất tên và loại đơn vị hành chính; không có phụ thuộc hàm ngoài khóa.</td></tr>
+<tr><td>WARD</td><td class="c">BCNF</td><td>WardCode xác định duy nhất bản ghi; ProvinceCode là khóa ngoại, không gây dư thừa vì tên tỉnh được lưu riêng ở PROVINCE.</td></tr>
+<tr><td>CUSTOMER</td><td class="c">BCNF</td><td>CustomerID là khóa chính; Email là khóa ứng viên có điều kiện. Địa chỉ hành chính được tách sang PROVINCE và WARD nên không còn phụ thuộc bắc cầu. Hạng khách hàng là giá trị dẫn xuất nhưng được trigger đồng bộ nên không tạo bất thường cập nhật.</td></tr>
+<tr><td>PRODUCT_SERVICE</td><td class="c">BCNF</td><td>ProductID là khóa chính, ProductName là khóa ứng viên; các thuộc tính còn lại phụ thuộc trực tiếp vào khóa.</td></tr>
+<tr><td>CONTRACT</td><td class="c">BCNF</td><td>ContractID là khóa chính; các thông tin phụ thuộc duy nhất vào hợp đồng. Tổng giá trị là thuộc tính dẫn xuất được trigger cập nhật tự động.</td></tr>
+<tr><td>CONTRACT_DETAIL</td><td class="c">BCNF</td><td>Khóa chính là tổ hợp (ContractID, ProductID); không có thuộc tính không khóa phụ thuộc vào một phần khóa, do đó đạt 2NF và tiếp tục đạt BCNF.</td></tr>
+<tr><td>CONTACT</td><td class="c">BCNF</td><td>ContactID là khóa chính; thông tin khách hàng và nhân viên đã được tách sang bảng riêng, không lưu trùng.</td></tr>
+<tr><td>CARE</td><td class="c">BCNF</td><td>CareID là khóa chính; không có thuộc tính không khóa nào xác định lẫn nhau. Điểm hài lòng gắn với đúng một lần chăm sóc.</td></tr>
+<tr><td>FEEDBACK</td><td class="c">BCNF</td><td>FeedbackID là khóa chính; trạng thái và ngày xử lý là thuộc tính của phản hồi, không phụ thuộc bắc cầu.</td></tr>
+<tr><td>AUDIT_LOG</td><td class="c">BCNF</td><td>LogID là khóa chính; bản ghi nhật ký chỉ phụ thuộc vào chính nó, không có khóa ứng viên nào khác gây dư thừa.</td></tr>
+<tr><td>SETTINGS</td><td class="c">BCNF</td><td>SettingID là khóa chính; khóa ứng viên (EmployeeID, SettingKey) xác định duy nhất giá trị, bảo đảm mỗi phạm vi chỉ có một giá trị cho mỗi khóa thiết lập.</td></tr>
+</table>
+<p class="cap">Bảng 4.15. Bảng chuẩn hóa các quan hệ</p>

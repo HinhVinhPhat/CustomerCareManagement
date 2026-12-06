@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1040" viewBox="0 0 1560 1040"><rect width="1560" height="1040" fill="#FFFFFF"/><rect x="445" y="98" width="270" height="84" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="580" y="135.98" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">1</text>
+<text x="580" y="153.48" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">Quản lý khách hàng</text>
+<rect x="1010" y="117" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="117" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="145" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D1</text>
+<text x="1062" y="145" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">KHÁCH HÀNG</text>
+<path d="M715,140 L1005,140 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,140 L994,135 L994,145 Z" fill="#334155"/>
+<rect x="445" y="238" width="270" height="84" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="580" y="275.98" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">2</text>
+<text x="580" y="293.48" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">Quản lý hợp đồng</text>
+<rect x="1010" y="257" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="257" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="285" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D2</text>
+<text x="1062" y="285" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">HỢP ĐỒNG</text>
+<path d="M715,280 L1005,280 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,280 L994,275 L994,285 Z" fill="#334155"/>
+<rect x="445" y="378" width="270" height="84" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="580" y="415.98" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">3</text>
+<text x="580" y="433.48" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">Quản lý liên hệ</text>
+<rect x="1010" y="397" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="397" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="425" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D3</text>
+<text x="1062" y="425" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">LIÊN HỆ</text>
+<path d="M715,420 L1005,420 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,420 L994,415 L994,425 Z" fill="#334155"/>
+<rect x="445" y="518" width="270" height="84" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="580" y="555.98" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">4</text>
+<text x="580" y="573.48" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">Quản lý chăm sóc</text>
+<rect x="1010" y="537" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="537" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="565" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D4</text>
+<text x="1062" y="565" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">CHĂM SÓC</text>
+<path d="M715,560 L1005,560 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,560 L994,555 L994,565 Z" fill="#334155"/>
+<rect x="445" y="658" width="270" height="84" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="580" y="695.98" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">5</text>
+<text x="580" y="713.48" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">Xử lý phản hồi</text>
+<rect x="1010" y="677" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="677" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="705" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D5</text>
+<text x="1062" y="705" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">PHẢN HỒI</text>
+<path d="M715,700 L1005,700 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,700 L994,695 L994,705 Z" fill="#334155"/>
+<rect x="445" y="798" width="270" height="84" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="580" y="835.98" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">6</text>
+<text x="580" y="853.48" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" text-anchor="middle" fill="#0F172A">Báo cáo – quản trị</text>
+<rect x="1010" y="817" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="817" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D6</text>
+<text x="1062" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">SẢN PHẨM, NHÂN VIÊN, TÀI KHOẢN</text>
+<path d="M715,840 L1005,840 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,840 L994,835 L994,845 Z" fill="#334155"/>
+<rect x="1010" y="930" width="430" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1010" y="930" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1032" y="958" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D7</text>
+<text x="1062" y="958" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">NHẬT KÝ HỆ THỐNG</text>
+<path d="M580,882 L580,953 L1005,953 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1005,953 L994,948 L994,958 Z" fill="#334155"/>
+<path d="M580,182 L580,238 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M580,238 L585,227 L575,227 Z" fill="#334155"/>
+<path d="M580,322 L580,378 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M580,378 L585,367 L575,367 Z" fill="#334155"/>
+<path d="M580,462 L580,518 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M580,518 L585,507 L575,507 Z" fill="#334155"/>
+<path d="M580,602 L580,658 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M580,658 L585,647 L575,647 Z" fill="#334155"/>
+<path d="M580,742 L580,798 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M580,798 L585,787 L575,787 Z" fill="#334155"/>
+<rect x="40" y="105" width="200" height="70" rx="0" fill="#F1F5F9" stroke="#334155" stroke-width="1.4"/>
+<text x="140" y="145" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">Khách hàng</text>
+<rect x="40" y="385" width="200" height="70" rx="0" fill="#F1F5F9" stroke="#334155" stroke-width="1.4"/>
+<text x="140" y="425" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">Nhân viên</text>
+<rect x="40" y="825" width="200" height="70" rx="0" fill="#F1F5F9" stroke="#334155" stroke-width="1.4"/>
+<text x="140" y="865" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">Nhà quản lý</text>
+<path d="M240,132 L445,132 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M445,132 L434,127 L434,137 Z" fill="#334155"/>
+<path d="M445,162 L240,162 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M240,162 L251,167 L251,157 Z" fill="#334155"/>
+<path d="M240,175 L300,175 L300,700 L445,700 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M445,700 L434,695 L434,705 Z" fill="#334155"/>
+<path d="M240,400 L350,400 L350,280 L445,280 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M445,280 L434,275 L434,285 Z" fill="#334155"/>
+<path d="M445,420 L380,420 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M380,420 L391,425 L391,415 Z" fill="#334155"/>
+<path d="M240,440 L395,440 L395,560 L445,560 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M445,560 L434,555 L434,565 Z" fill="#334155"/>
+<path d="M445,580 L330,580 L330,862 L240,862 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M240,862 L251,867 L251,857 Z" fill="#334155"/>
+<path d="M240,878 L445,878 L445,850 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M445,850 L440,861 L450,861 Z" fill="#334155"/>
+<rect x="800.14" y="115.5" width="119.73" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="860" y="128" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhận khách hàng</text><rect x="805.91" y="255.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="860" y="268" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhận hợp đồng</text><rect x="808.8" y="395.5" width="102.4" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="860" y="408" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhận liên hệ</text><rect x="805.91" y="535.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="860" y="548" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhận chăm sóc</text><rect x="805.91" y="675.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="860" y="688" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhận phản hồi</text><rect x="800.14" y="815.5" width="119.73" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="860" y="828" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Danh mục, tài khoản</text><rect x="763.24" y="928.5" width="73.53" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="800" y="941" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhật ký</text><rect x="528.8" y="203.5" width="102.4" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="580" y="216" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Hồ sơ khách hàng</text><rect x="517.25" y="343.5" width="125.5" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="580" y="356" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Khách hàng, hợp đồng</text><rect x="497.04" y="483.5" width="165.93" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="580" y="496" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Khách hàng, lịch sử liên hệ</text><rect x="528.8" y="623.5" width="102.4" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="580" y="636" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Kết quả chăm sóc</text><rect x="525.91" y="763.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="580" y="776" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Phản hồi đã xử lý</text><rect x="274.36" y="107.5" width="131.28" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="340" y="120" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Hồ sơ, yêu cầu hỗ trợ</text><rect x="259.04" y="165.5" width="165.93" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="342" y="178" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Thông tin sản phẩm, dịch vụ</text><rect x="345" y="487.5" width="119.73" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="350" y="500" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#0F172A">Phản hồi, khiếu nại</text><rect x="353" y="317.5" width="160.15" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="358" y="330" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#0F172A">Hồ sơ khách hàng, hợp đồng</text><rect x="348.25" y="397.5" width="125.5" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="411" y="410" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Danh sách khách hàng</text><rect x="245" y="449.5" width="160.15" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="250" y="462" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#0F172A">Nội dung liên hệ, chăm sóc</text><rect x="335" y="799.5" width="102.4" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="340" y="812" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#0F172A">Báo cáo, nhật ký</text><rect x="345" y="877.5" width="183.25" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="350" y="890" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#0F172A">Danh mục, tài khoản, thiết lập</text></svg>

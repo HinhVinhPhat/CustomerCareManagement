@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="640" viewBox="0 0 1720 640"><rect width="1720" height="640" fill="#FFFFFF"/><rect x="580" y="17" width="560" height="56" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="1.4"/>
+<text x="860" y="50.25" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A">HỆ THỐNG QUẢN LÝ CHĂM SÓC KHÁCH HÀNG</text>
+<path d="M860,73 L860,104 L140,104 L1580,104" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M140,104 L140,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M380,104 L380,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M620,104 L620,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M860,104 L860,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1100,104 L1100,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1340,104 L1340,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1580,104 L1580,140" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="27" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="140" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">1. Quản lý khách hàng</text>
+<rect x="267" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="380" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">2. Quản lý hợp đồng</text>
+<rect x="507" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="620" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">3. Quản lý liên hệ</text>
+<rect x="747" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="860" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">4. Quản lý chăm sóc</text>
+<rect x="987" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="1100" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">5. Quản lý phản hồi</text>
+<rect x="1227" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="1340" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">6. Báo cáo – thống kê</text>
+<rect x="1467" y="140" width="226" height="56" rx="4" fill="#EFF6FF" stroke="#334155" stroke-width="1.4"/>
+<text x="1580" y="172.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">7. Quản trị hệ thống</text>
+<path d="M140,196 L140,222 L140,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="35" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="140" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">1.1. Tiếp nhận hồ sơ khách hàng</text>
+<rect x="35" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="140" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">1.2. Cập nhật thông tin khách hàng</text>
+<path d="M140,285 L140,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="35" y="347" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="140" y="374.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">1.3. Phân loại khách hàng tự động</text>
+<path d="M140,347 L140,355" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="35" y="409" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="140" y="436.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">1.4. Tra cứu, tìm kiếm khách hàng</text>
+<path d="M140,409 L140,417" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="35" y="471" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="140" y="498.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">1.5. Ngừng / kích hoạt chăm sóc</text>
+<path d="M140,471 L140,479" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M140,222 L140,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M380,196 L380,222 L380,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="275" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="380" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">2.1. Lập hợp đồng</text>
+<rect x="275" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="380" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">2.2. Ký hợp đồng</text>
+<path d="M380,285 L380,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="275" y="347" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="380" y="374.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">2.3. Gia hạn hợp đồng</text>
+<path d="M380,347 L380,355" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="275" y="409" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="380" y="436.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">2.4. Hủy hợp đồng</text>
+<path d="M380,409 L380,417" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="275" y="471" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="380" y="498.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">2.5. Theo dõi hợp đồng sắp hết hạn</text>
+<path d="M380,471 L380,479" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M380,222 L380,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M620,196 L620,222 L620,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="515" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="620" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">3.1. Ghi nhận liên hệ</text>
+<rect x="515" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="620" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">3.2. Tra cứu lịch sử liên hệ</text>
+<path d="M620,285 L620,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M620,222 L620,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M860,196 L860,222 L860,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="755" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="860" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">4.1. Lập kế hoạch chăm sóc</text>
+<rect x="755" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="860" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">4.2. Ghi nhận kết quả chăm sóc</text>
+<path d="M860,285 L860,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="755" y="347" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="860" y="374.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">4.3. Khảo sát mức độ hài lòng</text>
+<path d="M860,347 L860,355" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M860,222 L860,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1100,196 L1100,222 L1100,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="995" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1100" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">5.1. Tiếp nhận phản hồi</text>
+<rect x="995" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1100" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">5.2. Phân công xử lý phản hồi</text>
+<path d="M1100,285 L1100,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="995" y="347" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1100" y="374.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">5.3. Cập nhật trạng thái xử lý</text>
+<path d="M1100,347 L1100,355" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1100,222 L1100,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1340,196 L1340,222 L1340,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1235" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1340" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">6.1. Báo cáo doanh thu</text>
+<rect x="1235" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1340" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">6.2. Báo cáo khách hàng – phân hạng</text>
+<path d="M1340,285 L1340,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1235" y="347" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1340" y="374.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">6.3. Báo cáo chăm sóc</text>
+<path d="M1340,347 L1340,355" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1235" y="409" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1340" y="436.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">6.4. Kết xuất dữ liệu</text>
+<path d="M1340,409 L1340,417" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1340,222 L1340,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1580,196 L1580,222 L1580,222" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1475" y="223" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1580" y="250.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">7.1. Sản phẩm / dịch vụ</text>
+<rect x="1475" y="285" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1580" y="312.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">7.2. Nhân viên – phòng ban</text>
+<path d="M1580,285 L1580,293" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1475" y="347" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1580" y="374.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">7.3. Tài khoản – phân quyền</text>
+<path d="M1580,347 L1580,355" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1475" y="409" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1580" y="436.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">7.4. Nhật ký hệ thống</text>
+<path d="M1580,409 L1580,417" stroke="#334155" stroke-width="1.3" fill="none"/>
+<rect x="1475" y="471" width="210" height="46" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/>
+<text x="1580" y="498.03" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#0F172A">7.5. Thiết lập hệ thống</text>
+<path d="M1580,471 L1580,479" stroke="#334155" stroke-width="1.3" fill="none"/>
+<path d="M1580,222 L1580,223" stroke="#334155" stroke-width="1.3" fill="none"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640"><rect width="1440" height="640" fill="#FFFFFF"/><rect x="230" y="25" width="220" height="70" rx="0" fill="#F1F5F9" stroke="#334155" stroke-width="1.4"/>
+<text x="340" y="65" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">Khách hàng</text>
+<rect x="680" y="25" width="240" height="70" rx="0" fill="#F1F5F9" stroke="#334155" stroke-width="1.4"/>
+<text x="800" y="65" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">Nhân viên chăm sóc</text>
+<rect x="300" y="174" width="240" height="92" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="420" y="216.13" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">5.1</text>
+<text x="420" y="232.63" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">Tiếp nhận phản hồi</text>
+<rect x="680" y="174" width="240" height="92" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="800" y="216.13" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">5.2</text>
+<text x="800" y="232.63" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">Phân công xử lý</text>
+<rect x="1060" y="174" width="240" height="92" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<text x="1180" y="207.88" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">5.3</text>
+<text x="1180" y="224.38" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">Cập nhật trạng thái</text>
+<text x="1180" y="240.88" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#0F172A">xử lý</text>
+<rect x="280" y="520" width="340" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="280" y="520" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="302" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D1</text>
+<text x="332" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">PHẢN HỒI</text>
+<rect x="640" y="520" width="340" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="640" y="520" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="662" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D2</text>
+<text x="692" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">NHÂN VIÊN</text>
+<rect x="1000" y="520" width="340" height="46" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1000" y="520" width="44" height="46" fill="#E2E8F0" stroke="#334155" stroke-width="1.3"/>
+<text x="1022" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">D3</text>
+<text x="1052" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#0F172A">NHẬT KÝ HỆ THỐNG</text>
+<path d="M340,95 L410,174 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M410,174 L406.45,162.45 L398.96,169.08 Z" fill="#334155"/>
+<path d="M800,95 L800,174 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M800,174 L805,163 L795,163 Z" fill="#334155"/>
+<path d="M540,220 L680,220 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M680,220 L669,215 L669,225 Z" fill="#334155"/>
+<path d="M920,220 L1060,220 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1060,220 L1049,215 L1049,225 Z" fill="#334155"/>
+<path d="M420,266 L420,520 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M420,520 L425,509 L415,509 Z" fill="#334155"/>
+<path d="M760,266 L760,520 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M760,520 L765,509 L755,509 Z" fill="#334155"/>
+<path d="M1180,266 L1180,520 " fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M1180,520 L1185,509 L1175,509 Z" fill="#334155"/>
+<rect x="315.91" y="119.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="370" y="132" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Nội dung phản hồi</text><rect x="745.91" y="119.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="800" y="132" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Yêu cầu phân công</text><rect x="570.35" y="195.5" width="79.3" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="610" y="208" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Phản hồi mới</text><rect x="924.36" y="195.5" width="131.28" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="990" y="208" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Phản hồi đã phân công</text><rect x="365.91" y="387.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="420" y="400" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhận phản hồi</text><rect x="723.24" y="387.5" width="73.53" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="760" y="400" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Người xử lý</text><rect x="1125.91" y="387.5" width="108.18" height="17.5" rx="2" fill="#FFFFFF" stroke="none"/><text x="1180" y="400" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#0F172A">Ghi nhật ký xử lý</text></svg>
