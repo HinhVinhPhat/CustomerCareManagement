@@ -110,15 +110,55 @@ CREATE TABLE CUSTOMER (
 );
 GO
 
--- 7. PRODUCT / SERVICE
+-- 6b. CUSTOMER PORTAL ACCOUNT (self-registration, approved by a Manager; never part of ACCOUNT)
+CREATE TABLE CUSTOMER_ACCOUNT (
+    CustomerAccountID     INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerID            INT NOT NULL UNIQUE,          -- one portal account per customer
+    Username              NVARCHAR(50) NOT NULL UNIQUE,
+    PasswordHash          VARCHAR(255) NOT NULL,        -- PasswordHasher, never plain text
+    Email                 NVARCHAR(100) NOT NULL UNIQUE, -- blocks a second registration with the same email
+    IsApproved            BIT NOT NULL DEFAULT 0,
+    IsActive              BIT NOT NULL DEFAULT 1,
+    CreatedDate           DATETIME NOT NULL DEFAULT SYSDATETIME(),
+    ApprovedByEmployeeID  INT NULL,
+    ApprovedDate          DATETIME NULL,
+    RejectReason          NVARCHAR(300) NULL,
+    LastLoginTime         DATETIME NULL,
+    CONSTRAINT FK_CustomerAccount_Customer FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID),
+    CONSTRAINT FK_CustomerAccount_Employee FOREIGN KEY (ApprovedByEmployeeID) REFERENCES EMPLOYEE(EmployeeID),
+    CONSTRAINT CHK_CustomerAccount_Email CHECK (Email LIKE N'_%@_%._%')
+);
+GO
 CREATE TABLE PRODUCT_SERVICE (
     ProductID      INT IDENTITY(1,1) PRIMARY KEY,
     ProductName     NVARCHAR(150) NOT NULL UNIQUE,
     ProductType    NVARCHAR(50)  NOT NULL,
-    UnitPrice  DECIMAL(18,2) NOT NULL DEFAULT 0,
+    UnitPrice  DECIMAL(18,2) NOT NULL DEFAULT 0,     -- list price BEFORE tax
+    TaxRate    DECIMAL(5,2)  NOT NULL DEFAULT 10,    -- VAT percentage, snapshot into CONTRACT_DETAIL
     Description      NVARCHAR(500),
     CONSTRAINT CHK_Product_Type   CHECK (ProductType IN (N'Product', N'Service')),
-    CONSTRAINT CHK_Product_UnitPrice CHECK (UnitPrice >= 0)
+    CONSTRAINT CHK_Product_UnitPrice CHECK (UnitPrice >= 0),
+    CONSTRAINT CHK_Product_TaxRate CHECK (TaxRate BETWEEN 0 AND 100)
+);
+GO
+
+-- 7b. CUSTOMER CARE TYPE (the company configures its own care types; no more hard-coded CHECK)
+CREATE TABLE CARE_TYPE (
+    CareTypeID     INT IDENTITY(1,1) PRIMARY KEY,
+    TypeName       NVARCHAR(80) NOT NULL UNIQUE,     -- CARE.CareType stores this name (snapshot)
+    RequiresSurvey BIT NOT NULL DEFAULT 0,           -- only these types may carry SatisfactionScore
+    IsActive       BIT NOT NULL DEFAULT 1,
+    SortOrder      INT NOT NULL DEFAULT 0
+);
+GO
+
+-- 7c. SERVICE REQUEST TYPE (what the company offers for customers to request)
+CREATE TABLE SERVICE_TYPE (
+    ServiceTypeID  INT IDENTITY(1,1) PRIMARY KEY,
+    TypeName       NVARCHAR(100) NOT NULL UNIQUE,
+    Description    NVARCHAR(300),
+    IsActive       BIT NOT NULL DEFAULT 1,
+    SortOrder      INT NOT NULL DEFAULT 0
 );
 GO
 
@@ -127,16 +167,43 @@ CREATE TABLE CONTRACT (
     ContractID         INT IDENTITY(1,1) PRIMARY KEY,
     CustomerID         INT NOT NULL,
     EmployeeID         INT NOT NULL,
-    SignDate       DATE NOT NULL DEFAULT GETDATE(),
+    SignDate       DATE NOT NULL DEFAULT GETDATE(),       -- becomes the completion date once Active
     EndDate   DATE NOT NULL,
-    TotalValue       DECIMAL(18,2) NOT NULL DEFAULT 0,   -- auto-updated by trigger from CONTRACT_DETAIL
-    Status  NVARCHAR(30) NOT NULL DEFAULT N'Active',
+    SubTotal   DECIMAL(18,2) NOT NULL DEFAULT 0,           -- auto: SUM(Quantity*UnitPrice), before tax
+    TaxAmount  DECIMAL(18,2) NOT NULL DEFAULT 0,           -- auto: SUM(ROUND(line*TaxRate/100, 0))
+    TotalValue       DECIMAL(18,2) NOT NULL DEFAULT 0,     -- auto: SubTotal + TaxAmount
+    Status  NVARCHAR(30) NOT NULL DEFAULT N'Draft',
+    SentDate       DATE NULL,                              -- sent to the customer
+    RespondedDate  DATE NULL,                              -- customer accepted / rejected
+    RejectReason   NVARCHAR(500) NULL,                     -- why the customer rejected
+    CompletedDate  DATE NULL,                              -- payment confirmed, contract Active
     Note       NVARCHAR(500),
     CONSTRAINT FK_Contract_Customer FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID),
     CONSTRAINT FK_Contract_Employee  FOREIGN KEY (EmployeeID) REFERENCES EMPLOYEE(EmployeeID),
-    CONSTRAINT CHK_Contract_Status CHECK (Status IN (N'Active', N'Expired', N'Cancelled', N'Pending')),
-    CONSTRAINT CHK_Contract_TotalValue    CHECK (TotalValue >= 0),
-    CONSTRAINT CHK_Contract_Dates      CHECK (EndDate >= SignDate)
+    CONSTRAINT CHK_Contract_Status CHECK (Status IN (N'Draft', N'Sent', N'Rejected', N'AwaitingPayment',
+                                                     N'PaymentSubmitted', N'Active', N'Expired', N'Cancelled')),
+    CONSTRAINT CHK_Contract_SubTotal    CHECK (SubTotal >= 0),
+    CONSTRAINT CHK_Contract_TaxAmount   CHECK (TaxAmount >= 0),
+    CONSTRAINT CHK_Contract_TotalValue    CHECK (TotalValue = SubTotal + TaxAmount),
+    CONSTRAINT CHK_Contract_Dates      CHECK (EndDate >= SignDate),
+    CONSTRAINT CHK_Contract_RejectReason CHECK (RejectReason IS NULL OR Status = N'Rejected')
+);
+GO
+
+-- 8b. CONTRACT WORKFLOW EVENTS (timeline shown on the contract page; written by the procedures)
+CREATE TABLE CONTRACT_EVENT (
+    EventID       BIGINT IDENTITY(1,1) PRIMARY KEY,
+    ContractID    INT NOT NULL,
+    EventTime     DATETIME2(0) NOT NULL DEFAULT SYSDATETIME(),
+    EventType     NVARCHAR(30) NOT NULL,   -- Created | Sent | Accepted | Rejected | InvoiceIssued | PaymentSubmitted | PaymentConfirmed | PaymentRejected | Cancelled | Renewed | Expired
+    ActorType     NVARCHAR(10) NOT NULL,   -- Employee | Customer | System
+    ActorEmployeeID INT NULL,
+    ActorCustomerID INT NULL,
+    Detail        NVARCHAR(500),
+    CONSTRAINT FK_ContractEvent_Contract FOREIGN KEY (ContractID) REFERENCES CONTRACT(ContractID) ON DELETE CASCADE,
+    CONSTRAINT FK_ContractEvent_Employee FOREIGN KEY (ActorEmployeeID) REFERENCES EMPLOYEE(EmployeeID),
+    CONSTRAINT FK_ContractEvent_Customer FOREIGN KEY (ActorCustomerID) REFERENCES CUSTOMER(CustomerID),
+    CONSTRAINT CHK_ContractEvent_ActorType CHECK (ActorType IN (N'Employee', N'Customer', N'System'))
 );
 GO
 
@@ -145,12 +212,84 @@ CREATE TABLE CONTRACT_DETAIL (
     ContractID      INT NOT NULL,
     ProductID      INT NOT NULL,
     Quantity   INT NOT NULL DEFAULT 1,
-    UnitPrice  DECIMAL(18,2) NOT NULL,          -- price at signing time
+    UnitPrice  DECIMAL(18,2) NOT NULL,          -- price at signing time, BEFORE tax
+    TaxRate    DECIMAL(5,2) NOT NULL DEFAULT 10, -- VAT snapshot at signing time
     CONSTRAINT PK_ContractDetail PRIMARY KEY (ContractID, ProductID),
     CONSTRAINT FK_ContractDetail_Contract FOREIGN KEY (ContractID) REFERENCES CONTRACT(ContractID) ON DELETE CASCADE,
     CONSTRAINT FK_ContractDetail_Product FOREIGN KEY (ProductID) REFERENCES PRODUCT_SERVICE(ProductID),
     CONSTRAINT CHK_ContractDetail_Quantity CHECK (Quantity > 0),
-    CONSTRAINT CHK_ContractDetail_UnitPrice  CHECK (UnitPrice >= 0)
+    CONSTRAINT CHK_ContractDetail_UnitPrice  CHECK (UnitPrice >= 0),
+    CONSTRAINT CHK_ContractDetail_TaxRate CHECK (TaxRate BETWEEN 0 AND 100)
+);
+GO
+
+-- 9b. BANK (NAPAS BIN catalogue, seeded in 03; no external API at run time)
+CREATE TABLE BANK (
+    BankBin     CHAR(6) NOT NULL PRIMARY KEY,     -- NAPAS 247 BIN used by VietQR
+    BankName    NVARCHAR(100) NOT NULL,
+    ShortName   NVARCHAR(30)  NOT NULL,
+    IsActive    BIT NOT NULL DEFAULT 1
+);
+GO
+
+-- 9c. COMPANY BANK ACCOUNT used to build the payment QR (Manager only)
+CREATE TABLE COMPANY_BANK_ACCOUNT (
+    AccountID      INT IDENTITY(1,1) PRIMARY KEY,
+    BankBin        CHAR(6) NOT NULL,
+    AccountNumber  NVARCHAR(30) NOT NULL,
+    AccountHolder  NVARCHAR(100) NOT NULL,
+    IsDefault      BIT NOT NULL DEFAULT 0,
+    IsActive       BIT NOT NULL DEFAULT 1,
+    CONSTRAINT FK_CompanyBankAccount_Bank FOREIGN KEY (BankBin) REFERENCES BANK(BankBin),
+    CONSTRAINT UQ_CompanyBankAccount UNIQUE (BankBin, AccountNumber),
+    CONSTRAINT CHK_CompanyBankAccount_Number CHECK (AccountNumber NOT LIKE N'%[^0-9]%' AND LEN(AccountNumber) BETWEEN 6 AND 20)
+);
+GO
+CREATE UNIQUE INDEX UX_CompanyBankAccount_Default ON COMPANY_BANK_ACCOUNT(IsDefault) WHERE IsDefault = 1;
+GO
+
+-- 9d. INVOICE (one open invoice per contract; the totals are copied from the contract)
+CREATE TABLE INVOICE (
+    InvoiceID          INT IDENTITY(1,1) PRIMARY KEY,
+    InvoiceNo          NVARCHAR(30) NOT NULL UNIQUE,
+    ContractID         INT NOT NULL,
+    IssuedDate         DATE NOT NULL DEFAULT GETDATE(),
+    DueDate            DATE NOT NULL,
+    SubTotal           DECIMAL(18,2) NOT NULL,
+    TaxAmount          DECIMAL(18,2) NOT NULL,
+    TotalAmount        DECIMAL(18,2) NOT NULL,
+    Status             NVARCHAR(20) NOT NULL DEFAULT N'Issued',
+    Note               NVARCHAR(500),
+    IssuedByEmployeeID INT NULL,
+    CONSTRAINT FK_Invoice_Contract FOREIGN KEY (ContractID) REFERENCES CONTRACT(ContractID),
+    CONSTRAINT FK_Invoice_Employee FOREIGN KEY (IssuedByEmployeeID) REFERENCES EMPLOYEE(EmployeeID),
+    CONSTRAINT CHK_Invoice_Status CHECK (Status IN (N'Issued', N'Paid', N'Void')),
+    CONSTRAINT CHK_Invoice_Total CHECK (TotalAmount = SubTotal + TaxAmount),
+    CONSTRAINT CHK_Invoice_Dates CHECK (DueDate >= IssuedDate)
+);
+GO
+CREATE UNIQUE INDEX UX_Invoice_OpenContract ON INVOICE(ContractID) WHERE Status = N'Issued';
+GO
+
+-- 9e. PAYMENT (proof uploaded by the customer, confirmed manually by a Manager - no bank API)
+CREATE TABLE PAYMENT (
+    PaymentID             INT IDENTITY(1,1) PRIMARY KEY,
+    InvoiceID             INT NOT NULL,
+    Amount                DECIMAL(18,2) NOT NULL,
+    Method                NVARCHAR(20) NOT NULL DEFAULT N'BankTransfer',
+    Reference             NVARCHAR(100) NULL,               -- bank transaction reference typed by the customer
+    ProofFilePath         NVARCHAR(300) NULL,               -- generated file name, stored outside wwwroot
+    ProofFileName         NVARCHAR(200) NULL,               -- original name, display only
+    SubmittedTime         DATETIME NOT NULL DEFAULT SYSDATETIME(),
+    Status                NVARCHAR(20) NOT NULL DEFAULT N'Submitted',
+    ConfirmedByEmployeeID INT NULL,
+    ConfirmedTime         DATETIME NULL,
+    RejectReason          NVARCHAR(300) NULL,
+    CONSTRAINT FK_Payment_Invoice FOREIGN KEY (InvoiceID) REFERENCES INVOICE(InvoiceID),
+    CONSTRAINT FK_Payment_Employee FOREIGN KEY (ConfirmedByEmployeeID) REFERENCES EMPLOYEE(EmployeeID),
+    CONSTRAINT CHK_Payment_Amount CHECK (Amount > 0),
+    CONSTRAINT CHK_Payment_Method CHECK (Method IN (N'BankTransfer', N'Cash')),
+    CONSTRAINT CHK_Payment_Status CHECK (Status IN (N'Submitted', N'Confirmed', N'Rejected'))
 );
 GO
 
@@ -182,17 +321,42 @@ CREATE TABLE CARE (
     NextAppointmentDate  DATE,
     CONSTRAINT FK_Care_Customer FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID),
     CONSTRAINT FK_Care_Employee  FOREIGN KEY (EmployeeID) REFERENCES EMPLOYEE(EmployeeID),
-    CONSTRAINT CHK_Care_Type  CHECK (CareType IN (N'Renewal', N'Upsell', N'Birthday', N'Survey', N'RenewalReminder', N'Other')),
-    CONSTRAINT CHK_Care_SatisfactionScore  CHECK (SatisfactionScore IS NULL OR (SatisfactionScore BETWEEN 1 AND 5 AND CareType = N'Survey')),
+    CONSTRAINT FK_Care_Type FOREIGN KEY (CareType) REFERENCES CARE_TYPE(TypeName) ON UPDATE CASCADE,
+    CONSTRAINT CHK_Care_SatisfactionScore  CHECK (SatisfactionScore IS NULL OR SatisfactionScore BETWEEN 1 AND 5),
     CONSTRAINT CHK_Care_NextAppointment   CHECK (NextAppointmentDate IS NULL OR NextAppointmentDate >= CareDate)
 );
 GO
 
--- 12. FEEDBACK / COMPLAINTS
+-- 12. CUSTOMER SERVICE REQUEST (portal: customer asks the company for a configured service type)
+CREATE TABLE SERVICE_REQUEST (
+    RequestID           INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerID          INT NOT NULL,
+    ServiceTypeID       INT NOT NULL,
+    ContractID          INT NULL,
+    Title               NVARCHAR(200) NOT NULL,
+    Content             NVARCHAR(2000),
+    Priority            TINYINT NOT NULL DEFAULT 2,          -- 1 High | 2 Medium | 3 Low
+    Status              NVARCHAR(20) NOT NULL DEFAULT N'New',
+    CreatedTime         DATETIME NOT NULL DEFAULT SYSDATETIME(),
+    AssignedEmployeeID  INT NULL,
+    CompletedDate       DATE NULL,
+    Response            NVARCHAR(1000) NULL,
+    CONSTRAINT FK_ServiceRequest_Customer FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID),
+    CONSTRAINT FK_ServiceRequest_Type FOREIGN KEY (ServiceTypeID) REFERENCES SERVICE_TYPE(ServiceTypeID),
+    CONSTRAINT FK_ServiceRequest_Contract FOREIGN KEY (ContractID) REFERENCES CONTRACT(ContractID),
+    CONSTRAINT FK_ServiceRequest_Employee FOREIGN KEY (AssignedEmployeeID) REFERENCES EMPLOYEE(EmployeeID),
+    CONSTRAINT CHK_ServiceRequest_Status CHECK (Status IN (N'New', N'InProgress', N'Completed', N'Cancelled')),
+    CONSTRAINT CHK_ServiceRequest_Priority CHECK (Priority IN (1, 2, 3)),
+    CONSTRAINT CHK_ServiceRequest_Completed CHECK (CompletedDate IS NULL OR Status IN (N'Completed', N'Cancelled'))
+);
+GO
+
+-- 13. FEEDBACK / COMPLAINTS
 CREATE TABLE FEEDBACK (
     FeedbackID         INT IDENTITY(1,1) PRIMARY KEY,
     CustomerID         INT NOT NULL,
     EmployeeID         INT NULL,                     -- NULL = not assigned yet
+    ServiceRequestID   INT NULL,                     -- set when the feedback is about a service request
     CreatedTime   DATETIME NOT NULL DEFAULT GETDATE(),
     FeedbackType       NVARCHAR(50) NOT NULL,
     Content    NVARCHAR(2000),
@@ -203,6 +367,7 @@ CREATE TABLE FEEDBACK (
     Note       NVARCHAR(500),
     CONSTRAINT FK_Feedback_Customer FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID),
     CONSTRAINT FK_Feedback_Employee  FOREIGN KEY (EmployeeID) REFERENCES EMPLOYEE(EmployeeID),
+    CONSTRAINT FK_Feedback_ServiceRequest FOREIGN KEY (ServiceRequestID) REFERENCES SERVICE_REQUEST(RequestID),
     CONSTRAINT CHK_Feedback_Type      CHECK (FeedbackType IN (N'Complaint', N'Suggestion', N'GeneralFeedback', N'Compliment')),
     CONSTRAINT CHK_Feedback_Priority    CHECK (Priority IN (1, 2, 3)),
     CONSTRAINT CHK_Feedback_Status CHECK (FeedbackStatus IN (N'New', N'InProgress', N'Resolved', N'Closed')),
@@ -281,6 +446,13 @@ CREATE INDEX IDX_Care_NextAppointmentDate  ON CARE(NextAppointmentDate);
 CREATE INDEX IDX_Feedback_EmployeeID         ON FEEDBACK(EmployeeID);
 CREATE INDEX IDX_Feedback_CustomerID         ON FEEDBACK(CustomerID);
 CREATE INDEX IDX_Feedback_Status    ON FEEDBACK(FeedbackStatus);
+CREATE INDEX IDX_Feedback_ServiceRequest ON FEEDBACK(ServiceRequestID);
+CREATE INDEX IDX_ServiceRequest_Customer ON SERVICE_REQUEST(CustomerID, CreatedTime DESC);
+CREATE INDEX IDX_ServiceRequest_Status ON SERVICE_REQUEST(Status);
+CREATE INDEX IDX_ServiceRequest_Employee ON SERVICE_REQUEST(AssignedEmployeeID);
+CREATE INDEX IDX_ContractEvent_Contract ON CONTRACT_EVENT(ContractID, EventTime);
+CREATE INDEX IDX_Invoice_Contract ON INVOICE(ContractID);
+CREATE INDEX IDX_Payment_Invoice ON PAYMENT(InvoiceID);
 CREATE INDEX IDX_AuditLog_Table_Record     ON AUDIT_LOG(TableName, RecordID);
 CREATE INDEX IDX_AuditLog_LogTime          ON AUDIT_LOG(LogTime DESC);   -- the audit screen reads newest first
 GO

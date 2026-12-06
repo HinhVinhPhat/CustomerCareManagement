@@ -67,4 +67,21 @@ fi
 echo "Running 05_AddressData.sql"
 run -i /database/05_AddressData.sql
 
-echo "OK: app_ccm user and address data are ready"
+# File 06 (portal chat) is safe to run every time as well: the tables are created only when missing
+# and the view / procedures / trigger are re-created. It must come after 01-03 because the
+# conversation points at CUSTOMER and EMPLOYEE.
+echo "Running 06_PortalChat.sql"
+run -i /database/06_PortalChat.sql
+
+# File 07 (care enhancement: care lifecycle, automation, SLA, surveys) must come after 06 because the
+# customer timeline and the customer-delete trigger now read the chat tables. It is safe to run every
+# time: sections 1-4 are skipped once CARE.Status exists, sections 5-9 are re-created.
+echo "Running 07_CareEnhancement.sql"
+run -i /database/07_CareEnhancement.sql
+
+# File 08 (care operations: score history, contract attachments, upcoming alerts) must come after 07
+# because vw_CustomerHealth and sp_RunCareJobs are re-created there. It is safe to run every time.
+echo "Running 08_CareOperations.sql"
+run -i /database/08_CareOperations.sql
+
+echo "OK: app_ccm user, address data, chat objects, care enhancement and care operations objects are ready"

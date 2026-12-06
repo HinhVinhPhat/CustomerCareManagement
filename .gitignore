@@ -9,3 +9,6 @@ obj/
 .vs/
 TestResults/
 *.trx
+
+# Payment proofs are runtime uploads (GĐ2/GĐ4), never source.
+src/CcmWeb/App_Data/payment-proofs/

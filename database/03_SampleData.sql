@@ -43,7 +43,9 @@ INSERT INTO ACCOUNT (Username, PasswordHash, Role, EmployeeID) VALUES
 (N'kevin',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Sales',   7),
 (N'david',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Support', 3),
 (N'susan',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Manager', 4),
-(N'helen',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Support', 8);
+(N'helen',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Support', 8),
+(N'peter',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Support', 5),
+(N'linda',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'Support', 6);
 GO
 
 -- 4. APPLICATION SETTINGS
@@ -70,7 +72,55 @@ INSERT INTO PRODUCT_SERVICE (ProductName, ProductType, UnitPrice, Description) V
 (N'Gói hỗ trợ 24/7',           N'Service',  5000000, N'Dịch vụ hỗ trợ kỹ thuật 24/7');
 GO
 
-/* ---- Tables with dates: use the anchor @today = 00:00 today and add/subtract days ---- */
+-- 5b. CARE TYPE catalogue (Manager can extend it in /admin/care-types)
+INSERT INTO CARE_TYPE (TypeName, RequiresSurvey, IsActive, SortOrder) VALUES
+(N'Renewal',         0, 1, 1),
+(N'Upsell',          0, 1, 2),
+(N'Birthday',        0, 1, 3),
+(N'Survey',          1, 1, 4),
+(N'RenewalReminder', 0, 1, 5),
+(N'Other',           0, 1, 6),
+(N'AfterSales',      0, 1, 7);
+GO
+
+-- 5c. SERVICE TYPE catalogue (what a customer may request from the portal)
+INSERT INTO SERVICE_TYPE (TypeName, Description, SortOrder) VALUES
+(N'Tư vấn sản phẩm',      N'Tư vấn chọn gói phần mềm / dịch vụ phù hợp', 1),
+(N'Bảo hành',             N'Yêu cầu kiểm tra, sửa chữa trong thời hạn bảo hành', 2),
+(N'Lắp đặt / triển khai', N'Cài đặt, cấu hình và đưa hệ thống vào sử dụng', 3),
+(N'Hỗ trợ kỹ thuật',      N'Báo lỗi, cần hỗ trợ vận hành', 4),
+(N'Đào tạo',              N'Đào tạo thêm cho nhân viên sử dụng phần mềm', 5),
+(N'Khác',                 N'Yêu cầu khác chưa có trong danh mục', 6);
+GO
+
+-- 5d. BANK catalogue + the company account used to build the payment QR
+INSERT INTO BANK (BankBin, BankName, ShortName) VALUES
+('970436', N'Ngân hàng TMCP Ngoại thương Việt Nam', N'Vietcombank'),
+('970415', N'Ngân hàng TMCP Công thương Việt Nam', N'VietinBank'),
+('970418', N'Ngân hàng TMCP Đầu tư và Phát triển Việt Nam', N'BIDV'),
+('970405', N'Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam', N'Agribank'),
+('970407', N'Ngân hàng TMCP Kỹ thương Việt Nam', N'Techcombank'),
+('970422', N'Ngân hàng TMCP Quân đội', N'MB Bank'),
+('970416', N'Ngân hàng TMCP Á Châu', N'ACB'),
+('970432', N'Ngân hàng TMCP Việt Nam Thịnh Vượng', N'VPBank'),
+('970423', N'Ngân hàng TMCP Tiên Phong', N'TPBank'),
+('970403', N'Ngân hàng TMCP Sài Gòn Thương Tín', N'Sacombank'),
+('970441', N'Ngân hàng TMCP Quốc tế Việt Nam', N'VIB'),
+('970443', N'Ngân hàng TMCP Sài Gòn - Hà Nội', N'SHB'),
+('970426', N'Ngân hàng TMCP Phát triển TP.HCM', N'HDBank'),
+('970448', N'Ngân hàng TMCP Phương Đông', N'OCB'),
+('970454', N'Ngân hàng TMCP Bản Việt', N'BVBank'),
+('970440', N'Ngân hàng TMCP Đông Nam Á', N'SeABank'),
+('970437', N'Ngân hàng TMCP Hàng Hải Việt Nam', N'MSB'),
+('970429', N'Ngân hàng TMCP Sài Gòn', N'SCB'),
+('970452', N'Ngân hàng TMCP Kiên Long', N'KienLongBank'),
+('970431', N'Ngân hàng TMCP Xuất Nhập khẩu Việt Nam', N'Eximbank');
+GO
+
+INSERT INTO COMPANY_BANK_ACCOUNT (BankBin, AccountNumber, AccountHolder, IsDefault) VALUES
+('970436', '1023456789', N'CONG TY TNHH CUSTOMER CARE', 1);
+GO
+
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 DECLARE @today DATETIME = CAST(CAST(GETDATE() AS DATE) AS DATETIME);
@@ -93,7 +143,14 @@ FROM (VALUES
 ) v(Seq, CustomerName, CustomerType, Email, Phone, Gender, DateOfBirth, Address, Source, CreatedOffset, OwnerEmployeeID)
 ORDER BY v.Seq;
 
--- 7. CONTRACT (TotalValue starts at 0, the trigger computes it from the details;
+-- 6b. CUSTOMER PORTAL ACCOUNTS (demo password: 123456, SHA2 like the staff demo accounts;
+--     the application upgrades the hash to PasswordHasher on the first successful sign-in)
+INSERT INTO CUSTOMER_ACCOUNT (CustomerID, Username, PasswordHash, Email, IsApproved, ApprovedByEmployeeID, ApprovedDate) VALUES
+(1,  N'abc',    CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'abc@company.com',       1, 1, SYSDATETIME()),
+(3,  N'emily',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'emily.clark@mail.com',  1, 1, SYSDATETIME()),
+(10, N'olivia', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', N'123456'), 2), N'olivia.young@mail.com', 0, NULL, NULL);
+
+-- 7. CONTRACT (SubTotal / TaxAmount / TotalValue start at 0, the trigger computes them from the details;
 --    SignOffset/EndOffset are days relative to today)
 --    The status matches the dates: EndOffset < 0 -> "Expired". Contracts 3 and 10 are always
 --    "expiring soon" (15 / 25 days left).
@@ -107,7 +164,7 @@ FROM (VALUES
  (5,  4, 7,  -420,  200, N'Active',  N'Hợp đồng phần mềm cơ bản'),
  (6,  3, 2,  -500,  250, N'Active',  N'Gói tư vấn triển khai'),
  (7,  5, 7,  -540, -180, N'Expired', N'Hợp đồng ERP'),
- (8,  6, 2,     7,  372, N'Pending', N'Chờ ký kết (dự kiến sau 7 ngày)'),
+ (8,  6, 2,     7,  372, N'Sent', N'Đã gửi khách, chờ khách xác nhận'),
  (9,  8, 2,  -300,  400, N'Active',  N'Hợp đồng HRM'),
  (10, 7, 1,  -340,   25, N'Active',  N'Hợp đồng ERP gia hạn - sắp hết hạn'),
  (11, 7, 7,  -560, -380, N'Expired', N'Hợp đồng ERP + bảo trì + hỗ trợ'),
@@ -115,7 +172,10 @@ FROM (VALUES
  (13, 2, 2,  -520,  210, N'Active',  N'Hợp đồng phần mềm nâng cao + đào tạo + hỗ trợ'),
  (14, 3, 7,  -200,  520, N'Active',  N'Tư vấn + bảo trì + đào tạo'),
  (15, 9, 7,   -60,  305, N'Active',  N'Hợp đồng phần mềm cơ bản + bảo trì + đào tạo'),
- (16, 10, 2,  -20,  345, N'Active',  N'Tư vấn + hỗ trợ 24/7')
+ (16, 10, 2,  -20,  345, N'Active',  N'Tư vấn + hỗ trợ 24/7'),
+ (17, 10, 2,    0,  365, N'Draft',   N'Bản nháp, chưa gửi khách'),
+ (18, 6, 2,   -10,  355, N'AwaitingPayment', N'Khách đã đồng ý, chờ thanh toán'),
+ (19, 4, 2,    -5,  360, N'PaymentSubmitted', N'Khách đã gửi minh chứng, chờ quản lý xác nhận')
 ) v(Seq, CustomerID, EmployeeID, SignOffset, EndOffset, Status, Note)
 ORDER BY v.Seq;
 
@@ -136,7 +196,34 @@ INSERT INTO CONTRACT_DETAIL (ContractID, ProductID, Quantity, UnitPrice) VALUES
 (13, 2, 1, 15000000), (13, 6, 1, 2000000), (13, 8, 1, 5000000), (13, 3, 1, 8000000), -- 30m
 (14, 3, 1, 8000000), (14, 4, 1, 3000000), (14, 6, 1, 1000000),                        -- 12m (training discounted)
 (15, 1, 1, 5000000), (15, 6, 2, 2000000), (15, 4, 1, 3000000),                        -- 12m
-(16, 3, 1, 8000000), (16, 8, 1, 5000000);                                             -- 13m
+(16, 3, 1, 8000000), (16, 8, 1, 5000000);
+INSERT INTO CONTRACT_DETAIL (ContractID, ProductID, Quantity, UnitPrice, TaxRate) VALUES
+(17, 1, 1, 5000000, 10), (17, 4, 1, 3000000, 10),
+(18, 2, 1, 15000000, 10), (18, 6, 2, 2000000, 8),
+(19, 5, 1, 50000000, 10), (19, 8, 1, 5000000, 10);
+
+-- 8b. INVOICE / PAYMENT for the two workflow demo contracts (18: waiting, 19: proof submitted)
+INSERT INTO INVOICE (InvoiceNo, ContractID, IssuedDate, DueDate, SubTotal, TaxAmount, TotalAmount, Status, IssuedByEmployeeID)
+SELECT N'INV-' + CONVERT(CHAR(8), @today, 112) + N'-0001', ContractID, CAST(@today AS DATE),
+       DATEADD(DAY, 7, CAST(@today AS DATE)), SubTotal, TaxAmount, TotalValue, N'Issued', 2
+FROM CONTRACT WHERE ContractID = 18;
+
+INSERT INTO INVOICE (InvoiceNo, ContractID, IssuedDate, DueDate, SubTotal, TaxAmount, TotalAmount, Status, IssuedByEmployeeID)
+SELECT N'INV-' + CONVERT(CHAR(8), @today, 112) + N'-0002', ContractID, CAST(@today AS DATE),
+       DATEADD(DAY, 7, CAST(@today AS DATE)), SubTotal, TaxAmount, TotalValue, N'Issued', 2
+FROM CONTRACT WHERE ContractID = 19;
+
+INSERT INTO PAYMENT (InvoiceID, Amount, Method, Reference, ProofFilePath, ProofFileName, Status)
+SELECT i.InvoiceID, i.TotalAmount, N'BankTransfer', N'DEMO-TRANSFER-19', NULL, N'minh-chung-demo.pdf', N'Submitted'
+FROM INVOICE i WHERE i.ContractID = 19;
+
+UPDATE CONTRACT SET SentDate = DATEADD(DAY, -10, CAST(@today AS DATE)), RespondedDate = DATEADD(DAY, -8, CAST(@today AS DATE))
+WHERE ContractID = 18;
+UPDATE CONTRACT SET SentDate = DATEADD(DAY, -5, CAST(@today AS DATE)), RespondedDate = DATEADD(DAY, -3, CAST(@today AS DATE))
+WHERE ContractID = 19;
+UPDATE CONTRACT SET SentDate = DATEADD(DAY, 7, CAST(@today AS DATE))
+WHERE ContractID = 8;
+                                             -- 13m
 -- Expected Tier: C1 128m Diamond | C2 48m Silver | C3 20m Silver | C4 5m Standard
 -- C5 100m Diamond | C6 0 (pending contract) Standard | C7 128m Diamond | C8 20m Silver | C9 12m, C10 13m Standard
 
@@ -186,6 +273,19 @@ FROM (VALUES
 ) v(CustomerID, EmployeeID, CareOffset, CareType, Content, Result, Score, EndOffset)
 ORDER BY v.CareOffset, v.CustomerID;
 
+-- 10b. CUSTOMER SERVICE REQUESTS (portal demo)
+INSERT INTO SERVICE_REQUEST (CustomerID, ServiceTypeID, ContractID, Title, Content, Priority, Status, CreatedTime, AssignedEmployeeID, CompletedDate, Response)
+SELECT v.CustomerID, v.ServiceTypeID, v.ContractID, v.Title, v.Content, v.Priority, v.Status,
+       DATEADD(DAY, v.CreatedOffset, @today), v.EmployeeID,
+       CASE WHEN v.Status = N'Completed' THEN CAST(DATEADD(DAY, v.CreatedOffset + 2, @today) AS DATE) ELSE NULL END,
+       v.Response
+FROM (VALUES
+ (1,  4, 1,    N'Lỗi đăng nhập sau khi cập nhật',  N'Một tài khoản nhân viên không đăng nhập được từ sáng nay.', 1, N'InProgress', -2, 3, N'Đang kiểm tra log máy chủ.'),
+ (2,  1, 13,   N'Cần tư vấn thêm gói đào tạo',      N'Muốn đào tạo thêm cho 10 nhân viên mới.',                   2, N'New',        -1, NULL, NULL),
+ (3,  2, 6,    N'Kiểm tra bảo hành máy chủ',         N'Máy chủ có tiếng ồn lạ, cần kiểm tra trong thời hạn bảo hành.', 1, N'Completed', -20, 4, N'Đã thay quạt tản nhiệt, máy chạy ổn định.'),
+ (10, 5, NULL, N'Đăng ký đào tạo thêm',             N'Cần lớp đào tạo buổi chiều cho nhân viên.',                  3, N'New',        -3, NULL, NULL)
+) v(CustomerID, ServiceTypeID, ContractID, Title, Content, Priority, Status, CreatedOffset, EmployeeID, Response);
+
 -- 11. FEEDBACK / COMPLAINTS  (DueOffset / ResolvedOffset = days relative to today)
 INSERT INTO FEEDBACK (CustomerID, EmployeeID, CreatedTime, FeedbackType, Content, Priority, FeedbackStatus, DueDate, ResolvedDate, Note)
 SELECT v.CustomerID, v.EmployeeID, DATEADD(HOUR, v.Hour, DATEADD(DAY, v.CreatedOffset, @today)), v.FeedbackType, v.Content, v.Priority, v.FeedbackStatus,
@@ -203,6 +303,12 @@ FROM (VALUES
 ) v(CustomerID, EmployeeID, CreatedOffset, Hour, FeedbackType, Content, Priority, FeedbackStatus, DueOffset, ResolvedOffset, Note)
 ORDER BY v.CreatedOffset, v.CustomerID;
 
+-- Link two demo feedback rows to a service request (portal: "phản hồi theo yêu cầu dịch vụ")
+UPDATE FEEDBACK SET ServiceRequestID = (SELECT MIN(RequestID) FROM SERVICE_REQUEST WHERE CustomerID = 1)
+WHERE CustomerID = 1 AND FeedbackType = N'Suggestion';
+UPDATE FEEDBACK SET ServiceRequestID = (SELECT MIN(RequestID) FROM SERVICE_REQUEST WHERE CustomerID = 2)
+WHERE CustomerID = 2 AND FeedbackType = N'Complaint';
+
 COMMIT TRANSACTION;
 GO
 
@@ -212,14 +318,16 @@ DBCC CHECKIDENT ('AUDIT_LOG', RESEED, 0) WITH NO_INFOMSGS;
 EXEC sp_set_session_context @key = N'EmployeeID', @value = NULL;
 GO
 
--- Consistency check: TotalValue = SUM(details) and Tier follows the ranking rule
+-- Consistency check: SubTotal = SUM(details before tax), TotalValue = SubTotal + TaxAmount, and Tier
+-- follows the ranking rule (which uses the pre-tax total)
 IF EXISTS (SELECT 1 FROM CONTRACT h
-           WHERE h.TotalValue <> ISNULL((SELECT SUM(c.Quantity * c.UnitPrice) FROM CONTRACT_DETAIL c WHERE c.ContractID = h.ContractID), 0))
+           WHERE h.SubTotal <> ISNULL((SELECT SUM(c.Quantity * c.UnitPrice) FROM CONTRACT_DETAIL c WHERE c.ContractID = h.ContractID), 0)
+              OR h.TotalValue <> h.SubTotal + h.TaxAmount)
    OR EXISTS (SELECT 1 FROM CUSTOMER k
               WHERE k.Tier <> dbo.fn_CustomerTier(dbo.fn_CustomerContractTotal(k.CustomerID)))
-    PRINT N'WARNING: TotalValue or Tier does not match. Re-check the file run order and the nested-triggers option.';
+    PRINT N'WARNING: tax totals or Tier do not match. Re-check the file run order and the nested-triggers option.';
 ELSE
-    PRINT N'OK: sample data loaded, TotalValue and Tier match the triggers.';
+    PRINT N'OK: sample data loaded, tax totals and Tier match the triggers.';
 GO
 
 -- Quick look at the resulting ranking
