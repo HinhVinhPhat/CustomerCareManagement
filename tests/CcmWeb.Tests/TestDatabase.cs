@@ -31,21 +31,29 @@ public sealed class TestDatabase : IAsyncLifetime
                      "01_CreateTables.sql",
                      "02_Function_View_Proc_Trigger.sql",
                      "03_SampleData.sql",
-                     "05_AddressData.sql"
+                     "05_AddressData.sql",
+                     "06_PortalChat.sql",
+                     "07_CareEnhancement.sql",
+                     "08_CareOperations.sql"
                  })
         {
             var script = await File.ReadAllTextAsync(Path.Combine(databaseFolder, file));
 
             // File 01 drops and recreates the database, so every test run starts from a clean one.
-            await RunAsync(script.Replace(LiveDatabaseName, TestDatabaseName, StringComparison.Ordinal));
+            // It must run against master; the files after it assume they are already inside the DB
+            // (the application scripts are normally run from SSMS with the database selected).
+            await RunAsync(
+                script.Replace(LiveDatabaseName, TestDatabaseName, StringComparison.Ordinal),
+                useTestDatabase: file != "01_CreateTables.sql");
         }
     }
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    private static async Task RunAsync(string script)
+    private static async Task RunAsync(string script, bool useTestDatabase)
     {
-        await using var connection = new SqlConnection(BuildConnectionString("master"));
+        await using var connection = new SqlConnection(
+            BuildConnectionString(useTestDatabase ? TestDatabaseName : "master"));
         await connection.OpenAsync();
 
         foreach (var batch in Batches(script))

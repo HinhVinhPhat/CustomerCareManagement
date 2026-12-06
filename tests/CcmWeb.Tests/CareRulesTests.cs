@@ -11,24 +11,24 @@ namespace CcmWeb.Tests;
 public class CareRulesTests
 {
     [Theory]
-    [InlineData(WorkConstants.CareTypes.Survey, (byte)4, (byte)4)]
-    [InlineData(WorkConstants.CareTypes.Survey, null, null)]
-    [InlineData(WorkConstants.CareTypes.Renewal, (byte)4, null)]
-    [InlineData(WorkConstants.CareTypes.Other, (byte)1, null)]
-    public void A_score_is_kept_only_for_a_survey(string careType, byte? score, byte? expected) =>
-        Assert.Equal(expected, CareRules.NormaliseScore(careType, score));
+    [InlineData(true, (byte)4, (byte)4)]
+    [InlineData(true, null, null)]
+    [InlineData(false, (byte)4, null)]
+    [InlineData(false, (byte)1, null)]
+    public void A_score_is_kept_only_for_a_survey(bool requiresSurvey, byte? score, byte? expected) =>
+        Assert.Equal(expected, CareRules.NormaliseScore(requiresSurvey, score));
 
     [Theory]
-    [InlineData(WorkConstants.CareTypes.Survey, (byte)1, true)]
-    [InlineData(WorkConstants.CareTypes.Survey, (byte)5, true)]
-    [InlineData(WorkConstants.CareTypes.Survey, null, true)]
-    [InlineData(WorkConstants.CareTypes.Survey, (byte)0, false)]
-    [InlineData(WorkConstants.CareTypes.Survey, (byte)6, false)]
-    [InlineData(WorkConstants.CareTypes.Upsell, (byte)5, false)]
-    [InlineData(WorkConstants.CareTypes.Upsell, null, true)]
+    [InlineData(true, (byte)1, true)]
+    [InlineData(true, (byte)5, true)]
+    [InlineData(true, null, true)]
+    [InlineData(true, (byte)0, false)]
+    [InlineData(true, (byte)6, false)]
+    [InlineData(false, (byte)5, false)]
+    [InlineData(false, null, true)]
     public void The_score_range_and_type_match_the_check_constraint(
-        string careType, byte? score, bool valid) =>
-        Assert.Equal(valid, CareRules.ScoreIsValid(careType, score));
+        bool requiresSurvey, byte? score, bool valid) =>
+        Assert.Equal(valid, CareRules.ScoreIsValid(requiresSurvey, score));
 
     [Fact]
     public void An_empty_next_appointment_is_allowed()
@@ -55,7 +55,12 @@ public class CareRulesTests
         {
             CustomerId = 1,
             CareType = WorkConstants.CareTypes.Renewal,
-            SatisfactionScore = 3
+            SatisfactionScore = 3,
+            CareTypes =
+            [
+                new CareTypeOption(WorkConstants.CareTypes.Renewal, RequiresSurvey: false),
+                new CareTypeOption(WorkConstants.CareTypes.Survey, RequiresSurvey: true)
+            ]
         };
 
         var results = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
@@ -74,7 +79,8 @@ public class CareRulesTests
             CustomerId = 1,
             CareType = WorkConstants.CareTypes.Survey,
             SatisfactionScore = 5,
-            NextAppointmentDate = DateOnly.FromDateTime(DateTime.Today).AddDays(-1)
+            NextAppointmentDate = DateOnly.FromDateTime(DateTime.Today).AddDays(-1),
+            CareTypes = [new CareTypeOption(WorkConstants.CareTypes.Survey, RequiresSurvey: true)]
         };
 
         var results = new List<System.ComponentModel.DataAnnotations.ValidationResult>();

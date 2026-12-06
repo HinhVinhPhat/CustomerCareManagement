@@ -24,12 +24,17 @@ public class LocalizationTests
     private static readonly string[] Prefixes =
     [
         "App", "Common", "Nav", "Topbar", "Setting", "Settings", "Language", "Theme", "Role",
-        "Login", "Validation", "Error", "Bell", "Dashboard", "Reports", "Search"
+        "Login", "Validation", "Error", "Bell", "Dashboard", "Reports", "Search", "Portal"
     ];
 
     private static readonly Regex KeyInSource = new(
         "\"((?:" + string.Join("|", Prefixes) + ")_[A-Za-z0-9_]+)\"",
         RegexOptions.Compiled);
+
+    // A folder name can put on the shape of a key ("App_Data" under ContentRoot); it is a path
+    // segment, not a resource string, so the guard ignores it.
+    private static readonly HashSet<string> NotResourceKeys =
+        new(StringComparer.Ordinal) { "App_Data" };
 
     [Fact]
     public void The_two_languages_carry_exactly_the_same_keys() =>
@@ -144,6 +149,7 @@ public class LocalizationTests
             .Where(path => !path.Contains($"{separator}obj{separator}")
                         && !path.Contains($"{separator}bin{separator}"))
             .SelectMany(path => KeyInSource.Matches(File.ReadAllText(path))
-                .Select(match => match.Groups[1].Value));
+                .Select(match => match.Groups[1].Value))
+            .Where(key => !NotResourceKeys.Contains(key));
     }
 }

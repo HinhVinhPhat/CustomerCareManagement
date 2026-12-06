@@ -44,7 +44,10 @@ public class ContractDatabaseTests
             .Select(c => c.Tier).SingleAsync();
 
         Assert.Equal(2, lines.Count);
-        Assert.Equal(60_000_000m, info.TotalValue);   // 2 x 5.000.000 + 50.000.000, from the trigger
+        // 2 x 5.000.000 + 50.000.000 = 60.000.000 before tax, plus 10% VAT, from the trigger
+        Assert.Equal(66_000_000m, info.TotalValue);
+        Assert.Equal(60_000_000m, info.SubTotal);
+        Assert.Equal(6_000_000m, info.TaxAmount);
         Assert.Equal(WorkConstants.CustomerTiers.Gold, tier);
     }
 
@@ -138,34 +141,34 @@ public class ContractDatabaseTests
     }
 
     [Fact]
-    public async Task Signing_a_pending_contract_activates_it_and_writes_a_status_change_entry()
+    public async Task Sending_a_draft_contract_moves_it_to_sent_and_writes_an_event()
     {
         await using var db = CreateContext();
         var customer = await AddCustomerAsync(db);
 
         var contractId = await Service(db).CreateAsync(Form(customer.CustomerId, [Line(1, 1)],
-            status: WorkConstants.ContractStatus.Pending));
+            status: WorkConstants.ContractStatus.Draft));
 
-        await Service(db).SignAsync(contractId, Today);
+        await Service(db).SendAsync(contractId, SalesEmployee);
 
         var info = await db.VwContractInfos.AsNoTracking().SingleAsync(v => v.ContractId == contractId);
-        var entry = await db.AuditLogs.AsNoTracking()
-            .SingleAsync(a => a.TableName == "CONTRACT" && a.RecordId == contractId && a.Action == "StatusChange");
+        var sent = await db.ContractEvents.AsNoTracking()
+            .SingleAsync(e => e.ContractId == contractId && e.EventType == "Sent");
 
-        Assert.Equal(WorkConstants.ContractStatus.Active, info.Status);
-        Assert.Equal("Pending -> Active", entry.Detail);
-        Assert.Equal(SalesEmployee, entry.EmployeeId);
+        Assert.Equal(WorkConstants.ContractStatus.Sent, info.Status);
+        Assert.NotNull(info.SentDate);
+        Assert.Equal(SalesEmployee, sent.ActorEmployeeId);
     }
 
     [Fact]
-    public async Task Signing_an_active_contract_is_refused_by_the_procedure()
+    public async Task Issuing_an_invoice_for_a_draft_contract_is_refused_by_the_procedure()
     {
         await using var db = CreateContext();
         var customer = await AddCustomerAsync(db);
         var contractId = await Service(db).CreateAsync(Form(customer.CustomerId, [Line(1, 1)]));
 
         var exception = await Assert.ThrowsAsync<BusinessException>(
-            () => Service(db).SignAsync(contractId, Today));
+            () => Service(db).IssueInvoiceAsync(contractId, SalesEmployee));
 
         Assert.Equal("Error_ContractStatusForbids", exception.MessageKey);
     }
@@ -205,6 +208,7 @@ public class ContractDatabaseTests
         await using var db = CreateContext();
         var customer = await AddCustomerAsync(db);
         var contractId = await Service(db).CreateAsync(Form(customer.CustomerId, [Line(1, 1)],
+            status: WorkConstants.ContractStatus.Draft,
             note: "Hợp đồng năm đầu"));
 
         await Service(db).CancelAsync(contractId, "Khách hàng đổi kế hoạch");
@@ -221,7 +225,8 @@ public class ContractDatabaseTests
     {
         await using var db = CreateContext();
         var customer = await AddCustomerAsync(db);
-        var contractId = await Service(db).CreateAsync(Form(customer.CustomerId, [Line(1, 1)]));
+        var contractId = await Service(db).CreateAsync(Form(customer.CustomerId, [Line(1, 1)],
+            status: WorkConstants.ContractStatus.Draft));
         await Service(db).CancelAsync(contractId, "once");
 
         var exception = await Assert.ThrowsAsync<BusinessException>(
@@ -257,7 +262,8 @@ public class ContractDatabaseTests
         Assert.NotNull(detail);
         Assert.Equal(customer.CustomerName, detail.Header.CustomerName);
         Assert.Equal(2, detail.Lines.Count);
-        Assert.Equal(18_000_000m, detail.Header.TotalValue);
+        // 2 x 5.000.000 + 8.000.000 = 18.000.000 before tax, plus 10% VAT
+        Assert.Equal(19_800_000m, detail.Header.TotalValue);
         Assert.Contains(detail.Audit, entry => entry.Action == "Insert" && entry.EmployeeId == SalesEmployee);
     }
 

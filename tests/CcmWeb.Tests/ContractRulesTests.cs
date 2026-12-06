@@ -99,19 +99,27 @@ public class ContractRulesTests
     }
 
     [Theory]
-    [InlineData(WorkConstants.ContractStatus.Pending, true, false, true)]
-    [InlineData(WorkConstants.ContractStatus.Active, false, true, true)]
-    [InlineData(WorkConstants.ContractStatus.Expired, false, true, false)]
-    [InlineData(WorkConstants.ContractStatus.Cancelled, false, false, false)]
-    [InlineData("Unknown", false, false, false)]
-    [InlineData(null, false, false, false)]
+    [InlineData(WorkConstants.ContractStatus.Draft, true, false, false, false, true)]
+    [InlineData(WorkConstants.ContractStatus.Sent, false, false, false, false, true)]
+    [InlineData(WorkConstants.ContractStatus.AwaitingPayment, false, true, false, false, true)]
+    [InlineData(WorkConstants.ContractStatus.PaymentSubmitted, false, false, true, false, true)]
+    [InlineData(WorkConstants.ContractStatus.Active, false, false, false, true, false)]
+    [InlineData(WorkConstants.ContractStatus.Expired, false, false, false, true, false)]
+    [InlineData(WorkConstants.ContractStatus.Rejected, false, false, false, false, false)]
+    [InlineData(WorkConstants.ContractStatus.Cancelled, false, false, false, false, false)]
+    [InlineData("Unknown", false, false, false, false, false)]
+    [InlineData(null, false, false, false, false, false)]
     public void Each_status_allows_only_the_actions_the_procedures_accept(
-        string? status, bool canSign, bool canRenew, bool canCancel)
+        string? status, bool canSend, bool canIssueInvoice, bool canDecidePayment, bool canRenew, bool canCancel)
     {
-        Assert.Equal(canSign, ContractRules.CanSign(status));
+        Assert.Equal(canSend, ContractRules.CanSend(status));
+        Assert.Equal(canIssueInvoice, ContractRules.CanIssueInvoice(status));
+        Assert.Equal(canDecidePayment, ContractRules.CanDecidePayment(status));
         Assert.Equal(canRenew, ContractRules.CanRenew(status));
         Assert.Equal(canCancel, ContractRules.CanCancel(status));
-        Assert.Equal(canSign || canRenew || canCancel, ContractRules.HasAnyAction(status));
+        Assert.Equal(
+            canSend || canIssueInvoice || canDecidePayment || canRenew || canCancel,
+            ContractRules.HasAnyAction(status));
     }
 
     [Fact]

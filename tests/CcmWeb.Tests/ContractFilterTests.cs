@@ -76,7 +76,7 @@ public class ContractFilterTests
     [Fact]
     public void A_filter_with_a_value_reports_that_it_has_filters()
     {
-        Assert.True(new ContractFilter { Status = WorkConstants.ContractStatus.Pending }.HasFilters);
+        Assert.True(new ContractFilter { Status = WorkConstants.ContractStatus.Draft }.HasFilters);
         Assert.True(new ContractFilter { Expiring = true }.HasFilters);
         Assert.True(new ContractFilter { Staff = 1 }.HasFilters);
     }
