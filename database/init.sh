@@ -89,4 +89,9 @@ run -i /database/08_CareOperations.sql
 echo "Running 09_GlobalSearch.sql"
 run -i /database/09_GlobalSearch.sql
 
-echo "OK: app_ccm user, address data, chat objects, care enhancement, care operations and search objects are ready"
+# File 10 (SLA by working hours) must come after 07 because it re-creates the feedback trigger and
+# vw_FeedbackSla. It is safe to run every time: only missing weekdays/holidays are inserted.
+echo "Running 10_WorkingHoursSla.sql"
+run -i /database/10_WorkingHoursSla.sql
+
+echo "OK: app_ccm user, address data, chat objects, care enhancement, care operations, search objects and working-hour SLA are ready"

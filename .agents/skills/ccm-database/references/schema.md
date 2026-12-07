@@ -313,7 +313,7 @@ bypassed.
 | Object | Notes |
 |---|---|
 | CARE (new columns) | `Status` (`Planned`/`Done`/`Cancelled`), `AssignedEmployeeID`, `ScheduledDate`, `ContractID`, `FeedbackID`, `ContactPersonID`, `RuleID`, `SourceKey`, `CancelReason`; `EmployeeID` / `CareDate` become NULL-able. `CHK_Care_PlannedShape` (planned = scheduled date + assignee and **no** performed date/employee), `CHK_Care_DoneShape`, `CHK_Care_CancelShape`, `CHK_Care_ScoreDone` (a score only on a Done row). `UX_Care_RuleEvent (RuleID, CustomerID, SourceKey)` = a rule creates one task per customer per event |
-| CARE_RULE / CARE_POLICY / SLA_POLICY | Rules (8 seeded), how many days each tier may go without care (Diamond 30 ... Standard 180), and the first-response / resolve hours per feedback priority (1/2/3). No admin screen: the Manager edits them with SQL |
+| CARE_RULE / CARE_POLICY / SLA_POLICY | Rules (8 seeded), how many days each tier may go without care (Diamond 30 ... Standard 180), and the first-response / resolve hours per feedback priority (1/2/3), counted in working hours by file 10. No admin screen: the Manager edits them with SQL |
 | CUSTOMER_CONTACT_PERSON | Contact persons of a customer (mainly Business customers); every link is checked to belong to the same customer (50039) |
 | CUSTOMER_SURVEY | CSAT 1-5, NPS 0-10, at most ONE source (`CareID` / `FeedbackID` / `ServiceRequestID`, 50036) and one survey per source (50037). `Channel` `Portal` (customer answered) or `Staff` (employee typed it, `SubmittedByEmployeeID` required) |
 | FEEDBACK_HISTORY | One row per creation / status / assignee change with the actor from `SESSION_CONTEXT` (trigger-owned) |
@@ -369,4 +369,27 @@ no trigger; it only re-creates one procedure, so it is safe to run every time.
 
 The page `/search?q=` calls it once and draws at most `WorkConstants.Search.PerSectionRows` (5) rows per
 section, with a "see all" link to the filtered list when `TotalRows` is larger.
+
+## Working-hour SLA (file 10)
+
+File 10 needs file 07 (`SLA_POLICY`, `FEEDBACK`, `vw_FeedbackSla`) and **must run after it**: it
+re-creates `trg_Feedback_SetDueBySLA` and `vw_FeedbackSla`, so running 07 again puts the old clock-hour
+version back and 10 has to be run again. Safe to run every time: the tables are created only when
+missing and only missing weekdays/holidays are inserted.
+
+| Object | Notes |
+|---|---|
+| WORKING_HOUR | One row per weekday: `DayOfWeek` 1 = Monday ... 7 = Sunday (independent of `DATEFIRST`), `IsWorking`, `StartTime`, `EndTime` (NULL on a day off). Seeded Monday-Friday 08:00-17:00. `CHK_WorkingHour_Day`, `CHK_WorkingHour_Time` |
+| HOLIDAY | `HolidayDate` PK, `HolidayName`. Seeded Vietnamese public holidays for 2026-2027; a day listed here is skipped even when it is a weekday |
+| fn_AddWorkingHours | `(@Start DATETIME2(0), @Hours INT) RETURNS DATETIME2(0)`. Adds working hours only: nights, weekends and holidays do not count; a start outside the window moves to the next working moment. `@Hours <= 0` returns `@Start` |
+| trg_Feedback_SetDueBySLA | `DueDate = CAST(dbo.fn_AddWorkingHours(CreatedTime, ResolveHours) AS DATE)` when the row arrives with `DueDate IS NULL`; an explicit due date is kept |
+| vw_FeedbackSla | Same columns as in file 07; `FirstResponseDueTime` and `FirstResponseBreached` now use `fn_AddWorkingHours` |
+
+The application does not compute the SLA itself: `FeedbackService` keeps reading `vw_FeedbackSla`, and
+the KPI/report procedures keep reading `DueDate`, so they inherit the working-hour rule automatically.
+Only feedback inserted after file 10 runs gets the new due date; existing `DueDate` values are kept
+because an explicit due date typed by an employee cannot be told apart from one the old trigger set.
+There is no admin screen, like `SLA_POLICY`: the Manager edits `WORKING_HOUR` / `HOLIDAY` with SQL.
+Example: a Priority 1 feedback created Friday 16:00 has its first response due Monday 11:00 and its
+`DueDate` on Wednesday (24 working hours).
 

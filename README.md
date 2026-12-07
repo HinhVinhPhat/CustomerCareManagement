@@ -9,7 +9,7 @@ database-first) on SQL Server.
 |---|---|
 | `AGENTS.md` | Guide for AI assistants (rules, skills, workflow) |
 | `.agents/skills/` | Topic skills: database, MVC architecture, auth, UI, Docker, workflow |
-| `database/` | 8 SQL files (`01` to `08`), the address catalogue in `database/address/`, and `init.sh` for Docker |
+| `database/` | 10 SQL files (`01` to `10`), the address catalogue in `database/address/`, and `init.sh` for Docker |
 | `docs/design.md` | Page, permission and UI specification |
 | `docs/mockups/static-mockups/` | Static UI build kept as a visual reference |
 | `CcmWeb.sln` | Solution (classic format) |
@@ -20,9 +20,11 @@ database-first) on SQL Server.
 
 ## Build the database
 
-Run `database/01` -> `02` -> `03` -> `04` -> `05` -> `06` -> `07` -> `08` in order using SSMS or `sqlcmd` (needs
+Run `database/01` -> `02` -> `03` -> `04` -> `05` -> `06` -> `07` -> `08` -> `09` -> `10` in order using SSMS or `sqlcmd` (needs
 `-I -f 65001`, add `-C` in dev). File 01 drops and recreates the DB; files 05 (address catalogue),
-06 (portal chat) and 07 (care enhancement) are safe to rerun on an existing DB.
+06 (portal chat), 07 (care enhancement), 08 (care operations), 09 (global search) and 10 (working-hour
+SLA) are safe to rerun on an existing DB. File 10 must run after 07 because it re-creates the feedback
+trigger and view.
 
 Or let Docker do it: see "Run everything with Docker" below.
 
@@ -66,7 +68,7 @@ Open <http://localhost:8080/login>. Three services run:
 | Service | Job | Port |
 |---|---|---|
 | `db` | SQL Server 2022, data in the `sqldata` volume | 1433 (dev only, remove in production) |
-| `db-init` | Runs once: loads `database/01`-`03` **only if the database does not exist**, then always ensures the `app_ccm` login (file 04), refreshes the address catalogue (file 05), the chat objects (file 06), the care enhancement objects (file 07), the care operations objects (file 08) and the global search procedure (file 09) | none |
+| `db-init` | Runs once: loads `database/01`-`03` **only if the database does not exist**, then always ensures the `app_ccm` login (file 04), refreshes the address catalogue (file 05), the chat objects (file 06), the care enhancement objects (file 07), the care operations objects (file 08), the global search procedure (file 09) and the working-hour SLA objects (file 10) | none |
 | `web` | The ASP.NET Core MVC application, connecting as `app_ccm` (never `sa`) | 8080 |
 
 Things worth knowing:
@@ -100,7 +102,7 @@ dotnet test tests\CcmWeb.Tests\CcmWeb.Tests.csproj
 ```
 
 The tests need the local SQL Server (`.\\SQLEXPRESS`; override with the `CCM_TEST_SERVER`
-environment variable). They rebuild `CustomerCareDB_Test` from `database/01`-`03` and never write to
+environment variable). They rebuild `CustomerCareDB_Test` from `database/01`-`10` and never write to
 the application database.
 
 Demo accounts (password `123456`): `john`, `susan` (Manager), `mary`, `kevin` (Sales),

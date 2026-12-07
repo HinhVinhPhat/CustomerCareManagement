@@ -393,6 +393,7 @@ card is hidden when nobody has a birthday this month.
   - Add a note
 - Rule to tell the user: you cannot move to "In progress", "Resolved" or "Closed" before a staff member is assigned (error code 50004).
 - New feedback form: Customer*, Type* (Complaint, Suggestion, Comment, Compliment), Content, Priority level, Due date.
+- **Due date and first-response deadline count working hours only (M18)**: the timetable in `WORKING_HOUR` (Monday-Friday 08:00-17:00 by default) and the days in `HOLIDAY` are skipped. A blank due date is filled by `fn_AddWorkingHours` from `SLA_POLICY`, so a ticket opened on Friday afternoon is not overdue over the weekend. The Manager edits the timetable/holidays with SQL, like `SLA_POLICY`.
 
 ### 6.12. Service requests `/service-requests`
 Requests a customer sends from the portal, handled by staff.
