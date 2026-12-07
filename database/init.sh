@@ -84,4 +84,9 @@ run -i /database/07_CareEnhancement.sql
 echo "Running 08_CareOperations.sql"
 run -i /database/08_CareOperations.sql
 
-echo "OK: app_ccm user, address data, chat objects, care enhancement and care operations objects are ready"
+# File 09 (global search: sp_GlobalSearch behind the topbar box) only re-creates one procedure that
+# reads the tables and views 01-07 built. It is safe to run every time and must come last.
+echo "Running 09_GlobalSearch.sql"
+run -i /database/09_GlobalSearch.sql
+
+echo "OK: app_ccm user, address data, chat objects, care enhancement, care operations and search objects are ready"

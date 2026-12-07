@@ -356,3 +356,17 @@ daily snapshot, so EF Core may write `CONTRACT_FILE` directly (no `OUTPUT` probl
 `CHK_CarePolicy_Days` (7..730), `CHK_Sla_Priority` (1..3), `CHK_Sla_Hours`
 (`ResolveHours >= FirstResponseHours > 0`).
 
+## Global search (file 09)
+
+File 09 needs files 01-03 and 07 (it reads `vw_ContractInfo` and the care tables). It adds no table and
+no trigger; it only re-creates one procedure, so it is safe to run every time.
+
+| Object | Notes |
+|---|---|
+| sp_GlobalSearch | `@Keyword NVARCHAR(100)`, `@Role NVARCHAR(20)`, `@Take INT = 5` (clamped 1..20). One resultset: `Section`, `RefID`, `Title`, `Line1`, `Line2`, `Code`, `CodeGroup`, `EventDate`, `TotalRows`. Sections in order: `Customer` (name/email/phone), `Contract` (customer name, note, contract number), `Feedback` (content, customer name, service-request title, every status), `Care` (content, customer name, phone, every status). `TotalRows` = all matches of that section, counted before `@Take` caps the rows. A keyword shorter than 2 characters returns the same columns with zero rows |
+| Role filter | Inside the procedure, not on the screen: `Support` never receives a `Contract` row; `Manager` and `Sales` receive all four sections |
+| GRANT | `EXECUTE` to `role_Sales` and `role_Support`; `role_Manager` already has it through the schema grant |
+
+The page `/search?q=` calls it once and draws at most `WorkConstants.Search.PerSectionRows` (5) rows per
+section, with a "see all" link to the filtered list when `TotalRows` is larger.
+

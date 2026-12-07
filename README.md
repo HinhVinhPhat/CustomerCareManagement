@@ -66,7 +66,7 @@ Open <http://localhost:8080/login>. Three services run:
 | Service | Job | Port |
 |---|---|---|
 | `db` | SQL Server 2022, data in the `sqldata` volume | 1433 (dev only, remove in production) |
-| `db-init` | Runs once: loads `database/01`-`03` **only if the database does not exist**, then always ensures the `app_ccm` login (file 04), refreshes the address catalogue (file 05), the chat objects (file 06), the care enhancement objects (file 07) and the care operations objects (file 08) | none |
+| `db-init` | Runs once: loads `database/01`-`03` **only if the database does not exist**, then always ensures the `app_ccm` login (file 04), refreshes the address catalogue (file 05), the chat objects (file 06), the care enhancement objects (file 07), the care operations objects (file 08) and the global search procedure (file 09) | none |
 | `web` | The ASP.NET Core MVC application, connecting as `app_ccm` (never `sa`) | 8080 |
 
 Things worth knowing:
