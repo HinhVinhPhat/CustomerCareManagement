@@ -218,8 +218,9 @@ Rules for the dark theme:
 ```
 /login
 /                       → Dashboard
-├── /customers                      List
+├── /customers                      List (bulk actions for Manager/Sales)
 │   ├── /customers/create             Create
+│   ├── /customers/import             Import from CSV (Manager/Sales)
 │   ├── /customers/{id}             Detail (tabs)
 │   └── /customers/{id}/edit         Edit
 ├── /contracts                        List
@@ -309,7 +310,9 @@ Displayed by role: Sales sees more contract and revenue blocks; Support sees mor
 ### 6.3. Customer list `/customers`
 - **Filters**: search box (name/email/phone), Customer tier, Assigned staff, "Include inactive customers" toggle, "My customers" toggle (filters by `OwnerEmployeeID` = the logged-in user).
 - **Table**: Name (with an individual/business icon), Email, Phone, Tier (badge), Assigned staff, Total value, Created date, Actions (View, Edit).
-- **Primary button**: "+ Add customer" (Manager, Sales).
+- **Primary button**: "+ Add customer" (Manager, Sales), next to "Import CSV" (M17).
+- **Bulk actions (M17, Manager/Sales)**: a checkbox per row and a "select the whole page" checkbox feed a toolbar inside the list form. The toolbar changes the owner, or deactivates/reactivates every selected customer; the maximum is 100 customers per submission. The owner change writes `CUSTOMER.OwnerEmployeeID` inside one transaction; deactivate/reactivate calls `sp_SetCustomerStatus` per id in the same transaction. Support sees no checkbox, and the POST endpoint is protected by `[Authorize(Roles=...)]`. Deactivate/reactivate asks for confirmation through the shared dialog.
+- **CSV import `/customers/import` (M17, Manager/Sales)**: a `.csv` file up to 2 MB and 500 data rows, a default owner, and a downloadable sample. Each row is validated with the same `CustomerFormViewModel` rules as the add form; a bad row is reported with its line number and reason and does not stop the good rows. Valid columns: `CustomerName` (required), `CustomerType`, `Email`, `Phone`, `Gender`, `DateOfBirth`, `Address`, `Source`, `OwnerUsername`.
 - **Data**: `sp_SearchCustomer(@Keyword, @Tier, @OwnerEmployeeID, @ActiveOnly)`.
 
 ### 6.4. Add / edit customer

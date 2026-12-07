@@ -9,15 +9,18 @@
     // next to its own input by the form.
     var messageKey = TempData["MessageKey"] as string;
     var messageOk = TempData["MessageOk"] as bool? ?? false;
+    // Some sentences carry a count (M17: "Đã cập nhật {0} khách hàng."). The format still lives in
+    // the resource file; TempData only carries the value.
+    var messageArg = TempData["MessageArg"] as string;
 }
 @if (messageKey is not null && messageOk)
 {
-    <div data-toast data-toast-type="ok" data-toast-message="@L[messageKey]" hidden></div>
+    <div data-toast data-toast-type="ok" data-toast-message="@(messageArg is null ? L[messageKey] : L[messageKey, messageArg])" hidden></div>
 }
 else if (messageKey is not null)
 {
     <div class="card p-3 mb-4 text-sm alert alert-err" role="alert">
         <i class="fa-solid fa-circle-exclamation alert-icon" aria-hidden="true"></i>
-        <span>@L[messageKey]</span>
+        <span>@(messageArg is null ? L[messageKey] : L[messageKey, messageArg])</span>
     </div>
 }

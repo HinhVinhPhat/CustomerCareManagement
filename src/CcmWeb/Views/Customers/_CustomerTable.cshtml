@@ -21,6 +21,13 @@
         <thead>
             <tr>
                 @{
+                    if (User.IsInRole(WorkConstants.Roles.Manager) || User.IsInRole(WorkConstants.Roles.Sales))
+                    {
+                        <th class="w-10">
+                            <input type="checkbox" id="bulkAll" class="checkbox"
+                                   aria-label="@L["Customer_BulkSelectAll"]" />
+                        </th>
+                    }
                     SortHeader(CustomerFilter.SortByName, "Customer_Field_Name");
                     <th>@L["Customer_Field_Contact"]</th>
                     <th>@L["Customer_Field_Tier"]</th>

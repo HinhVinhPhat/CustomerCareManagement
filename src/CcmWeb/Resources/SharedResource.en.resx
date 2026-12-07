@@ -1341,4 +1341,43 @@
   <data name="Search_DueDate" xml:space="preserve"><value>Due {0}</value></data>
   <data name="Search_NoContent" xml:space="preserve"><value>(no content)</value></data>
   <data name="Search_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Customer_Bulk" xml:space="preserve"><value>Bulk actions</value></data>
+  <data name="Customer_BulkSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="Customer_BulkAction" xml:space="preserve"><value>Choose an action</value></data>
+  <data name="Customer_BulkAssign" xml:space="preserve"><value>Change owner</value></data>
+  <data name="Customer_BulkDeactivate" xml:space="preserve"><value>Stop caring</value></data>
+  <data name="Customer_BulkActivate" xml:space="preserve"><value>Resume caring</value></data>
+  <data name="Customer_BulkOwner" xml:space="preserve"><value>New owner</value></data>
+  <data name="Customer_BulkApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Customer_BulkSelectAll" xml:space="preserve"><value>Select every customer on this page</value></data>
+  <data name="Customer_BulkDone" xml:space="preserve"><value>Updated {0} customers.</value></data>
+  <data name="Customer_BulkDeactivateTitle" xml:space="preserve"><value>Stop caring for the selected customers?</value></data>
+  <data name="Customer_BulkDeactivateBody" xml:space="preserve"><value>They leave the active list and can be resumed later.</value></data>
+  <data name="Customer_BulkActivateTitle" xml:space="preserve"><value>Resume caring for the selected customers?</value></data>
+  <data name="Customer_BulkActivateBody" xml:space="preserve"><value>They return to the active list.</value></data>
+  <data name="Customer_BulkNothing" xml:space="preserve"><value>Select at least one customer.</value></data>
+  <data name="Customer_Import" xml:space="preserve"><value>Import CSV</value></data>
+  <data name="Customer_ImportTitle" xml:space="preserve"><value>Import customers from CSV</value></data>
+  <data name="Customer_ImportIntro" xml:space="preserve"><value>Upload a CSV file to add many customers at once.</value></data>
+  <data name="Customer_ImportFile" xml:space="preserve"><value>CSV file</value></data>
+  <data name="Customer_ImportOwner" xml:space="preserve"><value>Default owner</value></data>
+  <data name="Customer_ImportSubmit" xml:space="preserve"><value>Import</value></data>
+  <data name="Customer_ImportTemplate" xml:space="preserve"><value>Download the sample</value></data>
+  <data name="Customer_ImportHint" xml:space="preserve"><value>Up to 2 MB and 500 rows. Required column: CustomerName; the rest may be empty.</value></data>
+  <data name="Customer_ImportDone" xml:space="preserve"><value>Imported {0} customers.</value></data>
+  <data name="Customer_ImportSummary" xml:space="preserve"><value>Import result</value></data>
+  <data name="Customer_ImportResult" xml:space="preserve"><value>Added {0} customers, {1} rows failed.</value></data>
+  <data name="Customer_ImportErrors" xml:space="preserve"><value>Failed rows</value></data>
+  <data name="Customer_ImportLine" xml:space="preserve"><value>Line</value></data>
+  <data name="Customer_ImportName" xml:space="preserve"><value>Customer</value></data>
+  <data name="Customer_ImportReason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Customer_ImportBack" xml:space="preserve"><value>Back to the list</value></data>
+  <data name="Validation_ImportHeader" xml:space="preserve"><value>The file has no valid header (the CustomerName column is required).</value></data>
+  <data name="Validation_ImportTooLarge" xml:space="preserve"><value>The file is larger than 2 MB.</value></data>
+  <data name="Validation_ImportTooManyRows" xml:space="preserve"><value>The file has more than 500 data rows.</value></data>
+  <data name="Validation_ImportFileType" xml:space="preserve"><value>Only a .csv file is accepted.</value></data>
+  <data name="Validation_ImportEmpty" xml:space="preserve"><value>The file has no data rows.</value></data>
+  <data name="Error_ImportOwnerUnknown" xml:space="preserve"><value>No account matches the owner username.</value></data>
+  <data name="Error_ImportDuplicateEmail" xml:space="preserve"><value>The email already exists or repeats inside the file.</value></data>
+  <data name="Error_ImportDateInvalid" xml:space="preserve"><value>The date of birth is invalid (dd/MM/yyyy or yyyy-MM-dd).</value></data>
 </root>

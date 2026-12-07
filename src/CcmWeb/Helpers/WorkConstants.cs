@@ -176,6 +176,29 @@ public static class WorkConstants
             [Birthday, ContractActivated, ContractExpiring, FeedbackResolved, NoRecentCare];
     }
 
+    /// <summary>Giới hạn của thao tác hàng loạt và import khách hàng (M17).</summary>
+    public static class Customers
+    {
+        /// <summary>Số khách tối đa một lần thao tác hàng loạt.</summary>
+        public const int BulkMax = 100;
+
+        /// <summary>Số dòng dữ liệu tối đa của một tệp CSV.</summary>
+        public const int ImportMaxRows = 500;
+
+        /// <summary>Kích thước tệp CSV tối đa (2 MB).</summary>
+        public const int ImportMaxBytes = 2 * 1024 * 1024;
+
+        /// <summary>Hành động hàng loạt mà endpoint nhận; giá trị lạ bị từ chối.</summary>
+        public static class BulkActions
+        {
+            public const string Assign = "Assign";
+            public const string Deactivate = "Deactivate";
+            public const string Activate = "Activate";
+
+            public static readonly string[] All = [Assign, Deactivate, Activate];
+        }
+    }
+
     /// <summary>Values of <c>CUSTOMER.CustomerType</c> (<c>CHK_Customer_Type</c>).</summary>
     public static class CustomerTypes
     {

@@ -265,9 +265,11 @@
             var reasonWrap = confirmDialog.querySelector('[data-confirm-reason-wrap]');
             var reasonBox = confirmDialog.querySelector('[data-confirm-reason-input]');
 
-            document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+            document.querySelectorAll('form[data-confirm], form[data-confirm-dynamic]').forEach(function (form) {
                 form.addEventListener('submit', function (event) {
                     if (form.dataset.confirmAccepted === '1') { return; }
+                    // A dynamic form asks only when its script marked the chosen action dangerous.
+                    if (form.hasAttribute('data-confirm-dynamic') && form.dataset.confirmActive !== '1') { return; }
                     event.preventDefault();
                     pendingForm = form;
                     if (titleBox) { titleBox.textContent = form.getAttribute('data-confirm-title') || ''; }
@@ -503,4 +505,59 @@
             }
         }
 
+})();
+
+// ---------------------------------------------------------------- bulk customer actions (M17)
+(function () {
+    'use strict';
+    var form = document.getElementById('bulkForm');
+    if (!form) { return; }
+
+    var rows = Array.prototype.slice.call(form.querySelectorAll('.bulk-row'));
+    var all = document.getElementById('bulkAll');
+    var action = document.getElementById('bulkAction');
+    var ownerWrap = document.getElementById('bulkOwnerWrap');
+    var owner = document.getElementById('bulkOwner');
+    var apply = document.getElementById('bulkApply');
+    var counter = form.querySelector('[data-bulk-count]');
+
+    if (rows.length === 0) { return; }
+
+    function selected() {
+        return rows.filter(function (box) { return box.checked; });
+    }
+
+    function refresh() {
+        var picked = selected().length;
+        if (counter) { counter.textContent = picked; }
+        if (all) {
+            all.checked = picked > 0 && picked === rows.length;
+            all.indeterminate = picked > 0 && picked < rows.length;
+        }
+        if (apply) { apply.disabled = picked === 0 || !action || !action.value; }
+        if (ownerWrap) { ownerWrap.classList.toggle('hidden', !action || action.value !== 'Assign'); }
+        if (owner) { owner.required = !!action && action.value === 'Assign'; }
+        updateConfirm();
+    }
+
+    function updateConfirm() {
+        var option = action && action.options[action.selectedIndex];
+        var dangerous = option && option.hasAttribute('data-confirm-title');
+        form.dataset.confirmActive = dangerous ? '1' : '0';
+        if (dangerous) {
+            form.setAttribute('data-confirm-title', option.getAttribute('data-confirm-title') || '');
+            form.setAttribute('data-confirm-body', option.getAttribute('data-confirm-body') || '');
+        }
+    }
+
+    if (all) {
+        all.addEventListener('change', function () {
+            rows.forEach(function (box) { box.checked = all.checked; });
+            refresh();
+        });
+    }
+
+    rows.forEach(function (box) { box.addEventListener('change', refresh); });
+    if (action) { action.addEventListener('change', refresh); }
+    refresh();
 })();

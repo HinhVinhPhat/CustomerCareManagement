@@ -5,7 +5,9 @@ using CcmWeb.Models.ViewModels;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Globalization;
 
 namespace CcmWeb.Services;
 
@@ -299,6 +301,258 @@ public sealed class CustomerService(
             // 50006 when the customer is not there (the procedure checks before it updates).
             throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
         }
+    }
+
+    public async Task<int> BulkAsync(
+        string action, IReadOnlyList<int> ids, int? ownerId, CancellationToken ct = default)
+    {
+        if (!WorkConstants.Customers.BulkActions.All.Contains(action))
+        {
+            throw new BusinessException("Error_Unexpected");
+        }
+
+        var selected = (ids ?? [])
+            .Where(id => id > 0)
+            .Distinct()
+            .Take(WorkConstants.Customers.BulkMax)
+            .ToList();
+
+        if (selected.Count == 0)
+        {
+            throw new BusinessException("Customer_BulkNothing");
+        }
+
+        try
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+
+            var customers = await db.Customers
+                .Where(customer => selected.Contains(customer.CustomerId))
+                .ToListAsync(ct);
+
+            if (customers.Count == 0)
+            {
+                throw new BusinessException("Error_CustomerNotFound");
+            }
+
+            if (action == WorkConstants.Customers.BulkActions.Assign)
+            {
+                if (ownerId is null
+                    || !await db.Employees.AnyAsync(employee => employee.EmployeeId == ownerId, ct))
+                {
+                    throw new BusinessException("Validation_CustomerOwnerInvalid");
+                }
+
+                // OwnerEmployeeID is not owned by a trigger, so EF may write it directly; Tier and
+                // TotalValue are never touched (AGENTS.md 4).
+                foreach (var customer in customers)
+                {
+                    customer.OwnerEmployeeId = ownerId;
+                }
+
+                await SaveAsync(ct);
+            }
+            else
+            {
+                var isActive = action == WorkConstants.Customers.BulkActions.Activate;
+
+                foreach (var customer in customers)
+                {
+                    await db.Database.ExecuteSqlRawAsync(
+                        "EXEC dbo.sp_SetCustomerStatus @CustomerID = {0}, @IsActive = {1}",
+                        [customer.CustomerId, isActive],
+                        ct);
+                }
+            }
+
+            await transaction.CommitAsync(ct);
+
+            return customers.Count;
+        }
+        catch (BusinessException)
+        {
+            throw;
+        }
+        catch (Exception ex) when (ex is SqlException or DbUpdateException)
+        {
+            logger.LogWarning(ex, "A bulk customer action failed.");
+            throw new BusinessException(Utils.TranslateSqlError(ex) ?? "Error_Unexpected", inner: ex);
+        }
+    }
+
+    public async Task<CustomerImportResult> ImportAsync(
+        IReadOnlyList<CustomerImportRow> rows, int? defaultOwnerId, CancellationToken ct = default)
+    {
+        if (rows.Count > WorkConstants.Customers.ImportMaxRows)
+        {
+            throw new BusinessException("Validation_ImportTooManyRows");
+        }
+
+        var owners = await GetOwnersAsync(ct);
+        var ownerByName = await db.Accounts
+            .AsNoTracking()
+            .Select(account => new { account.Username, account.EmployeeId })
+            .ToListAsync(ct);
+
+        var accounts = ownerByName
+            .GroupBy(account => account.Username, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.First().EmployeeId, StringComparer.OrdinalIgnoreCase);
+
+        var knownEmails = await db.Customers
+            .AsNoTracking()
+            .Where(customer => customer.Email != null)
+            .Select(customer => customer.Email!)
+            .ToListAsync(ct);
+
+        var emails = new HashSet<string>(knownEmails, StringComparer.OrdinalIgnoreCase);
+        var errors = new List<CustomerImportError>();
+        var added = new List<Customer>();
+
+        foreach (var row in rows)
+        {
+            var errorKey = BuildImportForm(row, defaultOwnerId, owners, accounts, out var form);
+
+            if (errorKey is not null)
+            {
+                errors.Add(new CustomerImportError(row.LineNumber, row.CustomerName, errorKey));
+                continue;
+            }
+
+            if (form!.Email is not null && emails.Contains(form.Email))
+            {
+                errors.Add(new CustomerImportError(row.LineNumber, row.CustomerName, "Error_ImportDuplicateEmail"));
+                continue;
+            }
+
+            var customer = new Customer();
+            Apply(form, customer);
+            added.Add(customer);
+
+            if (form.Email is not null)
+            {
+                emails.Add(form.Email);
+            }
+        }
+
+        if (added.Count > 0)
+        {
+            db.Customers.AddRange(added);
+            await SaveAsync(ct);
+        }
+
+        return new CustomerImportResult { Imported = added.Count, Errors = errors };
+    }
+
+    /// <summary>
+    /// Turns one CSV row into the same form the add screen posts and validates it there, so the rules
+    /// cannot drift. Null means the row is good; otherwise the resource key of the first problem.
+    /// </summary>
+    private string? BuildImportForm(
+        CustomerImportRow row,
+        int? defaultOwnerId,
+        IReadOnlyList<EmployeeOption> owners,
+        IReadOnlyDictionary<string, int> accounts,
+        out CustomerFormViewModel? form)
+    {
+        form = null;
+
+        var type = MapCode(row.CustomerType, WorkConstants.CustomerTypes.All,
+            ("Cá nhân", WorkConstants.CustomerTypes.Individual),
+            ("Doanh nghiệp", WorkConstants.CustomerTypes.Business));
+
+        if (row.CustomerType is not null && type is null)
+        {
+            return "Validation_CustomerTypeInvalid";
+        }
+
+        var gender = MapCode(row.Gender, WorkConstants.CustomerGenders.All,
+            ("Nam", WorkConstants.CustomerGenders.Male),
+            ("Nữ", WorkConstants.CustomerGenders.Female),
+            ("Khác", WorkConstants.CustomerGenders.Other));
+
+        if (row.Gender is not null && gender is null)
+        {
+            return "Validation_CustomerGenderInvalid";
+        }
+
+        DateOnly? dateOfBirth = null;
+
+        if (row.DateOfBirth is not null)
+        {
+            if (!TryParseDate(row.DateOfBirth, out var parsed))
+            {
+                return "Error_ImportDateInvalid";
+            }
+
+            dateOfBirth = parsed;
+        }
+
+        int? ownerId = defaultOwnerId;
+
+        if (!string.IsNullOrWhiteSpace(row.OwnerUsername))
+        {
+            if (!accounts.TryGetValue(row.OwnerUsername.Trim(), out var employeeId))
+            {
+                return "Error_ImportOwnerUnknown";
+            }
+
+            ownerId = employeeId;
+        }
+
+        form = new CustomerFormViewModel
+        {
+            CustomerName = row.CustomerName,
+            CustomerType = type ?? WorkConstants.CustomerTypes.Individual,
+            Email = row.Email,
+            Phone = row.Phone,
+            Gender = gender,
+            DateOfBirth = dateOfBirth,
+            Address = row.Address,
+            Source = row.Source,
+            OwnerEmployeeId = ownerId,
+            Owners = owners
+        };
+
+        var results = new List<ValidationResult>();
+        if (!Validator.TryValidateObject(form, new ValidationContext(form), results, validateAllProperties: true))
+        {
+            return results.FirstOrDefault()?.ErrorMessage ?? "Error_Unexpected";
+        }
+
+        return null;
+    }
+
+    private static string? MapCode(string? value, string[] codes, params (string Label, string Code)[] aliases)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        var text = value.Trim();
+
+        if (codes.Contains(text, StringComparer.OrdinalIgnoreCase))
+        {
+            return codes.First(code => string.Equals(code, text, StringComparison.OrdinalIgnoreCase));
+        }
+
+        foreach (var (label, code) in aliases)
+        {
+            if (string.Equals(label, text, StringComparison.OrdinalIgnoreCase))
+            {
+                return code;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool TryParseDate(string value, out DateOnly date)
+    {
+        var formats = new[] { "dd/MM/yyyy", "d/M/yyyy", "yyyy-MM-dd" };
+
+        return DateOnly.TryParseExact(
+            value.Trim(), formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
     }
 
     public async Task<IReadOnlyList<EmployeeOption>> GetOwnersAsync(CancellationToken ct = default) =>

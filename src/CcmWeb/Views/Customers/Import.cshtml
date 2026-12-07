@@ -1,0 +1,22 @@
+@model CustomerImportViewModel
+@{
+    ViewData["Title"] = L["Customer_ImportTitle"];
+    ViewData["PageKey"] = "customers";
+}
+
+<header class="flex items-center justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">@L["Customer_ImportTitle"]</h1>
+        <p class="text-sm text-muted">@L["Customer_ImportIntro"]</p>
+    </div>
+    <a href="/customers" class="btn">
+        <i class="fa-solid fa-arrow-left"></i> @L["Customer_ImportBack"]
+    </a>
+</header>
+
+<partial name="_ImportForm" model="Model" />
+
+@if (Model.Result is not null)
+{
+    <partial name="_ImportResult" model="Model.Result" />
+}

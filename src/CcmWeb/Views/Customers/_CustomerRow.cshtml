@@ -6,6 +6,13 @@
 @* One customer. On a phone the same table becomes a card list (see .tbl-cards in site.css), which is
    why every cell carries the label it is shown under. *@
 <tr>
+    @if (canEdit)
+    {
+        <td data-label="@L["Common_Actions"]">
+            <input type="checkbox" class="bulk-row" name="ids" value="@Model.CustomerId"
+                   aria-label="@Model.CustomerName" />
+        </td>
+    }
     <td data-label="@L["Customer_Field_Name"]">
         <a href="/customers/@Model.CustomerId" class="font-semibold hover:text-primary">
             @Model.CustomerName

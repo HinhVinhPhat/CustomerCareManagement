@@ -3,6 +3,8 @@ using CcmWeb.Models.ViewModels;
 using CcmWeb.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Globalization;
+using System.Text;
 
 namespace CcmWeb.Controllers;
 
@@ -234,6 +236,141 @@ public class CustomersController(
 
         return RedirectToAction(nameof(Details), new { id });
     }
+
+    // ------------------------------------------------------------------ bulk actions and CSV import (M17)
+
+    /// <summary>
+    /// One action on many customers. The ids travel in the form, never inside a SQL string; the
+    /// service opens a single transaction, so a failure leaves every row as it was.
+    /// </summary>
+    [HttpPost("/customers/bulk")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> Bulk(
+        List<int>? ids, string? action, int? ownerId, string? returnUrl, CancellationToken ct)
+    {
+        // Back to exactly the list the user was reading; a foreign returnUrl is ignored.
+        var target = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+            ? returnUrl
+            : "/customers";
+
+        try
+        {
+            var affected = await customers.BulkAsync(action ?? string.Empty, ids ?? [], ownerId, ct);
+            logger.LogInformation("Employee {EmployeeID} applied {Action} to {Count} customers.",
+                User.GetEmployeeID(), action, affected);
+
+            TempData["MessageKey"] = "Customer_BulkDone";
+            TempData["MessageArg"] = affected.ToString(CultureInfo.InvariantCulture);
+            TempData["MessageOk"] = true;
+        }
+        catch (BusinessException ex)
+        {
+            logger.LogWarning(ex, "A bulk customer action failed.");
+            TempData["MessageKey"] = ex.MessageKey;
+            TempData["MessageOk"] = false;
+        }
+
+        return Redirect(target);
+    }
+
+    [HttpGet("/customers/import")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> Import(CancellationToken ct) =>
+        View(new CustomerImportViewModel
+        {
+            Owners = await customers.GetOwnersAsync(ct),
+            OwnerEmployeeId = User.GetEmployeeID()
+        });
+
+    /// <summary>The sample file, UTF-8 with BOM so Excel on Windows reads the Vietnamese names.</summary>
+    [HttpGet("/customers/import/template")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public IActionResult ImportTemplate() =>
+        File(
+            CsvWriter.ToUtf8WithBom(CustomerCsv.Template()),
+            "text/csv; charset=utf-8",
+            "mau-khach-hang.csv");
+
+    [HttpPost("/customers/import")]
+    [Authorize(Roles = $"{WorkConstants.Roles.Manager},{WorkConstants.Roles.Sales}")]
+    public async Task<IActionResult> Import(IFormFile? file, int? ownerId, CancellationToken ct)
+    {
+        var model = new CustomerImportViewModel
+        {
+            Owners = await customers.GetOwnersAsync(ct),
+            OwnerEmployeeId = ownerId ?? User.GetEmployeeID()
+        };
+
+        if (file is null || file.Length == 0)
+        {
+            model = WithError(model, "Validation_ImportEmpty");
+            return View(model);
+        }
+
+        if (!Path.GetExtension(file.FileName).Equals(".csv", StringComparison.OrdinalIgnoreCase))
+        {
+            model = WithError(model, "Validation_ImportFileType");
+            return View(model);
+        }
+
+        if (file.Length > WorkConstants.Customers.ImportMaxBytes)
+        {
+            model = WithError(model, "Validation_ImportTooLarge");
+            return View(model);
+        }
+
+        string text;
+
+        await using (var stream = file.OpenReadStream())
+        using (var reader = new StreamReader(stream, Encoding.UTF8))
+        {
+            text = await reader.ReadToEndAsync(ct);
+        }
+
+        try
+        {
+            var rows = CustomerCsv.Read(text);
+
+            if (rows.Count == 0)
+            {
+                return View(WithError(model, "Validation_ImportEmpty"));
+            }
+
+            var result = await customers.ImportAsync(rows, model.OwnerEmployeeId, ct);
+
+            if (!result.HasErrors)
+            {
+                logger.LogInformation("Employee {EmployeeID} imported {Count} customers.",
+                    User.GetEmployeeID(), result.Imported);
+
+                TempData["MessageKey"] = "Customer_ImportDone";
+                TempData["MessageArg"] = result.Imported.ToString(CultureInfo.InvariantCulture);
+                TempData["MessageOk"] = true;
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(new CustomerImportViewModel
+            {
+                Owners = model.Owners,
+                OwnerEmployeeId = model.OwnerEmployeeId,
+                Result = result
+            });
+        }
+        catch (BusinessException ex)
+        {
+            logger.LogWarning(ex, "Reading an imported customer file failed.");
+            return View(WithError(model, ex.MessageKey));
+        }
+    }
+
+    private static CustomerImportViewModel WithError(CustomerImportViewModel model, string errorKey) =>
+        new()
+        {
+            Owners = model.Owners,
+            OwnerEmployeeId = model.OwnerEmployeeId,
+            ErrorKey = errorKey
+        };
 
     // ------------------------------------------------------------------ contact persons (file 07)
 

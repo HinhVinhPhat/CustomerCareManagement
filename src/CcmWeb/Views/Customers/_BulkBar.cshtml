@@ -1,0 +1,39 @@
+@model CustomerListViewModel
+@* The toolbar of the bulk actions (M17). It lives inside #bulkForm, so its controls post together with
+   the row checkboxes. The confirmation sentences travel in data attributes; site.js copies them onto
+   the form only when the chosen action is dangerous. *@
+<div id="bulkBar" class="flex flex-wrap items-center gap-3 px-4 py-3 border-b border-line bg-soft">
+    <span class="text-sm font-medium">
+        @L["Customer_BulkSelected"]
+        <span data-bulk-count class="badge b-neutral ml-1">0</span>
+    </span>
+
+    <select id="bulkAction" name="action" class="input !w-auto">
+        <option value="">@L["Customer_BulkAction"]</option>
+        <option value="@WorkConstants.Customers.BulkActions.Assign">@L["Customer_BulkAssign"]</option>
+        <option value="@WorkConstants.Customers.BulkActions.Deactivate"
+                data-confirm-title="@L["Customer_BulkDeactivateTitle"]"
+                data-confirm-body="@L["Customer_BulkDeactivateBody"]">
+            @L["Customer_BulkDeactivate"]
+        </option>
+        <option value="@WorkConstants.Customers.BulkActions.Activate"
+                data-confirm-title="@L["Customer_BulkActivateTitle"]"
+                data-confirm-body="@L["Customer_BulkActivateBody"]">
+            @L["Customer_BulkActivate"]
+        </option>
+    </select>
+
+    <span id="bulkOwnerWrap" class="hidden">
+        <select id="bulkOwner" name="ownerId" class="input !w-auto" aria-label="@L["Customer_BulkOwner"]">
+            <option value="">@L["Customer_BulkOwner"]</option>
+            @foreach (var owner in Model.Owners)
+            {
+                <option value="@owner.EmployeeId">@owner.FullName</option>
+            }
+        </select>
+    </span>
+
+    <button type="submit" id="bulkApply" class="btn btn-primary" disabled>
+        <i class="fa-solid fa-check"></i> @L["Customer_BulkApply"]
+    </button>
+</div>

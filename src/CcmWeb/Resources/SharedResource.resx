@@ -1341,4 +1341,43 @@
   <data name="Search_DueDate" xml:space="preserve"><value>Hạn {0}</value></data>
   <data name="Search_NoContent" xml:space="preserve"><value>(không có nội dung)</value></data>
   <data name="Search_AllStatuses" xml:space="preserve"><value>Tất cả trạng thái</value></data>
+  <data name="Customer_Bulk" xml:space="preserve"><value>Thao tác hàng loạt</value></data>
+  <data name="Customer_BulkSelected" xml:space="preserve"><value>Đã chọn</value></data>
+  <data name="Customer_BulkAction" xml:space="preserve"><value>Chọn thao tác</value></data>
+  <data name="Customer_BulkAssign" xml:space="preserve"><value>Đổi người phụ trách</value></data>
+  <data name="Customer_BulkDeactivate" xml:space="preserve"><value>Ngừng chăm sóc</value></data>
+  <data name="Customer_BulkActivate" xml:space="preserve"><value>Chăm sóc lại</value></data>
+  <data name="Customer_BulkOwner" xml:space="preserve"><value>Người phụ trách mới</value></data>
+  <data name="Customer_BulkApply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Customer_BulkSelectAll" xml:space="preserve"><value>Chọn tất cả khách hàng trên trang</value></data>
+  <data name="Customer_BulkDone" xml:space="preserve"><value>Đã cập nhật {0} khách hàng.</value></data>
+  <data name="Customer_BulkDeactivateTitle" xml:space="preserve"><value>Ngừng chăm sóc các khách hàng đã chọn?</value></data>
+  <data name="Customer_BulkDeactivateBody" xml:space="preserve"><value>Các khách hàng này sẽ rời danh sách đang chăm sóc. Có thể chăm sóc lại sau.</value></data>
+  <data name="Customer_BulkActivateTitle" xml:space="preserve"><value>Chăm sóc lại các khách hàng đã chọn?</value></data>
+  <data name="Customer_BulkActivateBody" xml:space="preserve"><value>Các khách hàng này sẽ trở lại danh sách đang chăm sóc.</value></data>
+  <data name="Customer_BulkNothing" xml:space="preserve"><value>Hãy chọn ít nhất một khách hàng.</value></data>
+  <data name="Customer_Import" xml:space="preserve"><value>Nhập từ CSV</value></data>
+  <data name="Customer_ImportTitle" xml:space="preserve"><value>Nhập khách hàng từ CSV</value></data>
+  <data name="Customer_ImportIntro" xml:space="preserve"><value>Tải lên tệp CSV để thêm nhiều khách hàng trong một lần.</value></data>
+  <data name="Customer_ImportFile" xml:space="preserve"><value>Tệp CSV</value></data>
+  <data name="Customer_ImportOwner" xml:space="preserve"><value>Người phụ trách mặc định</value></data>
+  <data name="Customer_ImportSubmit" xml:space="preserve"><value>Nhập</value></data>
+  <data name="Customer_ImportTemplate" xml:space="preserve"><value>Tải tệp mẫu</value></data>
+  <data name="Customer_ImportHint" xml:space="preserve"><value>Tối đa 2 MB và 500 dòng. Cột bắt buộc: CustomerName; các cột còn lại có thể để trống.</value></data>
+  <data name="Customer_ImportDone" xml:space="preserve"><value>Đã nhập {0} khách hàng.</value></data>
+  <data name="Customer_ImportSummary" xml:space="preserve"><value>Kết quả nhập</value></data>
+  <data name="Customer_ImportResult" xml:space="preserve"><value>Đã thêm {0} khách hàng, {1} dòng bị lỗi.</value></data>
+  <data name="Customer_ImportErrors" xml:space="preserve"><value>Các dòng bị lỗi</value></data>
+  <data name="Customer_ImportLine" xml:space="preserve"><value>Dòng</value></data>
+  <data name="Customer_ImportName" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Customer_ImportReason" xml:space="preserve"><value>Lý do</value></data>
+  <data name="Customer_ImportBack" xml:space="preserve"><value>Về danh sách</value></data>
+  <data name="Validation_ImportHeader" xml:space="preserve"><value>Tệp không có dòng tiêu đề hợp lệ (cần cột CustomerName).</value></data>
+  <data name="Validation_ImportTooLarge" xml:space="preserve"><value>Tệp vượt quá 2 MB.</value></data>
+  <data name="Validation_ImportTooManyRows" xml:space="preserve"><value>Tệp có nhiều hơn 500 dòng dữ liệu.</value></data>
+  <data name="Validation_ImportFileType" xml:space="preserve"><value>Chỉ nhận tệp .csv.</value></data>
+  <data name="Validation_ImportEmpty" xml:space="preserve"><value>Tệp không có dòng dữ liệu nào.</value></data>
+  <data name="Error_ImportOwnerUnknown" xml:space="preserve"><value>Không tìm thấy tài khoản người phụ trách.</value></data>
+  <data name="Error_ImportDuplicateEmail" xml:space="preserve"><value>Email đã có trong hệ thống hoặc trùng trong tệp.</value></data>
+  <data name="Error_ImportDateInvalid" xml:space="preserve"><value>Ngày sinh không hợp lệ (dd/MM/yyyy hoặc yyyy-MM-dd).</value></data>
 </root>

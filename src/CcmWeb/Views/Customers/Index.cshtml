@@ -13,9 +13,14 @@
 
     @if (canEdit)
     {
-        <a href="/customers/create" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> @L["Customer_Add"]
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="/customers/import" class="btn">
+                <i class="fa-solid fa-file-import"></i> @L["Customer_Import"]
+            </a>
+            <a href="/customers/create" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> @L["Customer_Add"]
+            </a>
+        </div>
     }
 </header>
 
@@ -36,8 +41,18 @@ else if (Model.Rows.Count == 0)
 }
 else
 {
-    <section class="card overflow-hidden">
-        <partial name="_CustomerTable" model="Model" />
-        <partial name="_Pager" model="Model" />
-    </section>
+    <form id="bulkForm" method="post" action="/customers/bulk" data-confirm-dynamic>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl"
+               value="@(Context.Request.Path + Context.Request.QueryString)" />
+
+        <section class="card overflow-hidden">
+            @if (canEdit)
+            {
+                <partial name="_BulkBar" model="Model" />
+            }
+            <partial name="_CustomerTable" model="Model" />
+            <partial name="_Pager" model="Model" />
+        </section>
+    </form>
 }

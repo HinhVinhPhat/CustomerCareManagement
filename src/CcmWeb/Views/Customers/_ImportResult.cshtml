@@ -1,0 +1,36 @@
+@model CustomerImportResult
+@* The outcome of an import that had at least one bad row: how many were added, and exactly which line
+   failed and why. The reason is a resource key, never the text SQL Server produced. *@
+<section class="card mb-4">
+    <div class="p-4 border-b border-line">
+        <h2 class="font-semibold">@L["Customer_ImportSummary"]</h2>
+        <p class="text-sm mt-1">
+            @string.Format(L["Customer_ImportResult"].Value, Model.Imported, Model.Errors.Count)
+        </p>
+    </div>
+
+    @if (Model.HasErrors)
+    {
+        <div class="overflow-x-auto">
+            <table class="tbl tbl-cards">
+                <thead>
+                    <tr>
+                        <th>@L["Customer_ImportLine"]</th>
+                        <th>@L["Customer_ImportName"]</th>
+                        <th>@L["Customer_ImportReason"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var error in Model.Errors)
+                    {
+                        <tr>
+                            <td data-label="@L["Customer_ImportLine"]">@error.LineNumber</td>
+                            <td data-label="@L["Customer_ImportName"]">@error.CustomerName</td>
+                            <td data-label="@L["Customer_ImportReason"]">@L[error.ErrorKey]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

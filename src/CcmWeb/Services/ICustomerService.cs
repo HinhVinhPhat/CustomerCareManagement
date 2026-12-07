@@ -34,6 +34,21 @@ public interface ICustomerService
     /// <summary>Deactivates or reactivates through <c>sp_SetCustomerStatus</c>; never a delete.</summary>
     Task SetStatusAsync(int customerId, bool isActive, CancellationToken ct = default);
 
+    /// <summary>
+    /// Applies one action to up to <c>WorkConstants.Customers.BulkMax</c> customers in a single
+    /// transaction and returns how many rows actually changed. Unknown ids are skipped; a bad action
+    /// or owner is a business error.
+    /// </summary>
+    Task<int> BulkAsync(
+        string action, IReadOnlyList<int> ids, int? ownerId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Validates every row the way the add form does, then inserts the valid ones in one save. A bad
+    /// row never stops the others; it comes back with its line number and a resource key.
+    /// </summary>
+    Task<CustomerImportResult> ImportAsync(
+        IReadOnlyList<CustomerImportRow> rows, int? defaultOwnerId, CancellationToken ct = default);
+
     /// <summary>The employees the owner filter and the owner dropdown offer.</summary>
     Task<IReadOnlyList<EmployeeOption>> GetOwnersAsync(CancellationToken ct = default);
 

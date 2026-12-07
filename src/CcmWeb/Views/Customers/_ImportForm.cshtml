@@ -1,0 +1,40 @@
+@model CustomerImportViewModel
+@* The upload form (M17). The file is read as UTF-8 and checked row by row; a file-level problem is an
+   alert above the form, a row-level problem is listed by _ImportResult. *@
+@if (Model.ErrorKey is not null)
+{
+    <div class="card p-3 mb-4 text-sm alert alert-err" role="alert">
+        <i class="fa-solid fa-circle-exclamation alert-icon" aria-hidden="true"></i>
+        <span>@L[Model.ErrorKey]</span>
+    </div>
+}
+
+<form method="post" action="/customers/import" enctype="multipart/form-data" class="card p-4 mb-4 grid gap-3 md:grid-cols-12 items-end">
+    @Html.AntiForgeryToken()
+
+    <div class="md:col-span-5">
+        <label class="block text-sm font-semibold mb-1" for="file">@L["Customer_ImportFile"]</label>
+        <input id="file" name="file" type="file" class="input" accept=".csv,text/csv" required />
+    </div>
+
+    <div class="md:col-span-4">
+        <label class="block text-sm font-semibold mb-1" for="ownerId">@L["Customer_ImportOwner"]</label>
+        <select id="ownerId" name="ownerId" class="input">
+            @foreach (var owner in Model.Owners)
+            {
+                <option value="@owner.EmployeeId" selected="@(owner.EmployeeId == Model.OwnerEmployeeId)">@owner.FullName</option>
+            }
+        </select>
+    </div>
+
+    <div class="md:col-span-3 flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-file-import"></i> @L["Customer_ImportSubmit"]
+        </button>
+        <a href="/customers/import/template" class="btn">
+            <i class="fa-solid fa-download"></i> @L["Customer_ImportTemplate"]
+        </a>
+    </div>
+
+    <p class="md:col-span-12 text-xs text-muted">@L["Customer_ImportHint"]</p>
+</form>
