@@ -34,7 +34,8 @@ public sealed class TestDatabase : IAsyncLifetime
                      "05_AddressData.sql",
                      "06_PortalChat.sql",
                      "07_CareEnhancement.sql",
-                     "08_CareOperations.sql"
+                     "08_CareOperations.sql",
+                     "09_GlobalSearch.sql"
                  })
         {
             var script = await File.ReadAllTextAsync(Path.Combine(databaseFolder, file));

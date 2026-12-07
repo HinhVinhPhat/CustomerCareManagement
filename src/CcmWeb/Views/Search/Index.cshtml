@@ -1,0 +1,47 @@
+@model GlobalSearchViewModel
+@{
+    ViewData["Title"] = L["Search_Title"];
+    ViewData["PageKey"] = "search";
+}
+
+<header class="mb-5">
+    <h1 class="text-2xl font-bold">@L["Search_Title"]</h1>
+    <p class="text-sm text-muted">@L["Search_Subtitle"]</p>
+</header>
+
+@if (Model.ErrorKey is not null)
+{
+    <section class="card mb-4">
+        <partial name="_BlockError" model="Model.ErrorKey" />
+    </section>
+}
+else if (!Model.HasKeyword)
+{
+    <partial name="~/Views/Search/_SearchEmpty.cshtml"
+             model="@(new SearchEmptyModel(L["Search_NoKeyword"].Value, L["Search_Hint"].Value))" />
+}
+else if (Model.TooShort)
+{
+    <partial name="~/Views/Search/_SearchEmpty.cshtml"
+             model="@(new SearchEmptyModel(
+                         string.Format(L["Search_TooShort"].Value, WorkConstants.Search.MinKeywordLength),
+                         L["Search_Hint"].Value))" />
+}
+else if (!Model.HasResults)
+{
+    <partial name="~/Views/Search/_SearchEmpty.cshtml"
+             model="@(new SearchEmptyModel(
+                         string.Format(L["Search_Empty"].Value, Model.Keyword),
+                         L["Search_Hint"].Value))" />
+}
+else
+{
+    <p class="text-sm text-muted mb-4">
+        @string.Format(L["Search_Summary"].Value, Model.TotalResults, Model.Keyword)
+    </p>
+
+    @foreach (var group in Model.Groups)
+    {
+        <partial name="~/Views/Search/_SearchSection.cshtml" model="group" />
+    }
+}

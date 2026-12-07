@@ -128,7 +128,7 @@
   <data name="Care_Score" xml:space="preserve"><value>Satisfaction score</value></data>
   <data name="Care_ScoreHint" xml:space="preserve"><value>Survey only, from 1 to 5.</value></data>
   <data name="Care_SearchLabel" xml:space="preserve"><value>Customer</value></data>
-  <data name="Care_SearchPlaceholder" xml:space="preserve"><value>Search by customer name</value></data>
+  <data name="Care_SearchPlaceholder" xml:space="preserve"><value>Customer name or content</value></data>
   <data name="Care_Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="Care_Status_Done" xml:space="preserve"><value>Done</value></data>
   <data name="Care_Status_Planned" xml:space="preserve"><value>Planned</value></data>
@@ -380,7 +380,7 @@
   <data name="Contract_RenewBody" xml:space="preserve"><value>Choose the new end date. The contract returns to Active.</value></data>
   <data name="Contract_Renewed" xml:space="preserve"><value>The contract was renewed.</value></data>
   <data name="Contract_RenewTitle" xml:space="preserve"><value>Renew this contract?</value></data>
-  <data name="Contract_SearchPlaceholder" xml:space="preserve"><value>Customer name</value></data>
+  <data name="Contract_SearchPlaceholder" xml:space="preserve"><value>Customer name or note</value></data>
   <data name="Contract_Send" xml:space="preserve"><value>Send to customer</value></data>
   <data name="Contract_SendBody" xml:space="preserve"><value>The contract becomes "Sent" so the customer can accept or reject it in the customer portal.</value></data>
   <data name="Contract_SendTitle" xml:space="preserve"><value>Send this contract to the customer?</value></data>
@@ -729,7 +729,7 @@
   <data name="Feedback_Reassign" xml:space="preserve"><value>Reassign</value></data>
   <data name="Feedback_ResolvedDate" xml:space="preserve"><value>Resolved date</value></data>
   <data name="Feedback_SearchLabel" xml:space="preserve"><value>Customer</value></data>
-  <data name="Feedback_SearchPlaceholder" xml:space="preserve"><value>Search by customer name</value></data>
+  <data name="Feedback_SearchPlaceholder" xml:space="preserve"><value>Customer name or content</value></data>
   <data name="Feedback_Sla" xml:space="preserve"><value>Service level (SLA)</value></data>
   <data name="Feedback_SlaClosed" xml:space="preserve"><value>The item is closed, so no deadline applies.</value></data>
   <data name="Feedback_Status" xml:space="preserve"><value>Status</value></data>
@@ -1171,8 +1171,8 @@
   <data name="Tier_Standard" xml:space="preserve"><value>Standard</value></data>
   <data name="Topbar_Language" xml:space="preserve"><value>Language</value></data>
   <data name="Topbar_OpenMenu" xml:space="preserve"><value>Open menu</value></data>
-  <data name="Topbar_SearchLabel" xml:space="preserve"><value>Search customers</value></data>
-  <data name="Topbar_SearchPlaceholder" xml:space="preserve"><value>Search customers by name, email or phone</value></data>
+  <data name="Topbar_SearchLabel" xml:space="preserve"><value>Search</value></data>
+  <data name="Topbar_SearchPlaceholder" xml:space="preserve"><value>Search customers, contracts, feedback…</value></data>
   <data name="Topbar_SignOut" xml:space="preserve"><value>Sign out</value></data>
   <data name="Topbar_Theme" xml:space="preserve"><value>Appearance</value></data>
   <data name="Validation_CareCustomerRequired" xml:space="preserve"><value>Select a customer.</value></data>
@@ -1323,4 +1323,22 @@
   <data name="ContractFile_Uploaded" xml:space="preserve"><value>The file was uploaded to the contract.</value></data>
   <data name="ContractFile_Deleted" xml:space="preserve"><value>The attachment was deleted.</value></data>
   <data name="Portal_ContractFilesHint" xml:space="preserve"><value>Attachments of this contract.</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Search</value></data>
+  <data name="Search_Subtitle" xml:space="preserve"><value>Customers, contracts, feedback and care tasks.</value></data>
+  <data name="Search_Summary" xml:space="preserve"><value>{0} results for “{1}”.</value></data>
+  <data name="Search_NoKeyword" xml:space="preserve"><value>Type a keyword to search.</value></data>
+  <data name="Search_TooShort" xml:space="preserve"><value>Type at least {0} characters.</value></data>
+  <data name="Search_Empty" xml:space="preserve"><value>No results for “{0}”.</value></data>
+  <data name="Search_Hint" xml:space="preserve"><value>Try another keyword, such as a customer name or phone number.</value></data>
+  <data name="Search_Group_Customer" xml:space="preserve"><value>Customers</value></data>
+  <data name="Search_Group_Contract" xml:space="preserve"><value>Contracts</value></data>
+  <data name="Search_Group_Feedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Search_Group_Care" xml:space="preserve"><value>Care tasks</value></data>
+  <data name="Search_ViewAll" xml:space="preserve"><value>View all {0} results</value></data>
+  <data name="Search_SeeAll" xml:space="preserve"><value>View all results</value></data>
+  <data name="Search_ContractRef" xml:space="preserve"><value>Contract #{0}</value></data>
+  <data name="Search_EndDate" xml:space="preserve"><value>Ends {0}</value></data>
+  <data name="Search_DueDate" xml:space="preserve"><value>Due {0}</value></data>
+  <data name="Search_NoContent" xml:space="preserve"><value>(no content)</value></data>
+  <data name="Search_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
 </root>

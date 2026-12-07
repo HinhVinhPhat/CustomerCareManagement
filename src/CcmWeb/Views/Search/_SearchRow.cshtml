@@ -1,0 +1,23 @@
+@model GlobalSearchResult
+@* One result row. Title and subtitle are escaped by Razor - the keyword the user typed never reaches the
+   page as markup. The status carries a label next to its colour, never colour alone. *@
+<li class="px-4 py-3 flex items-start justify-between gap-3">
+    <div class="min-w-0">
+        <a class="font-medium hover:text-primary" href="@Model.Url">
+            @if (Model.RefLabel is not null)
+            {
+                <span class="text-muted">@Model.RefLabel</span><span class="text-muted"> · </span>
+            }
+            <span class="line-clamp-2">@Model.Title</span>
+        </a>
+        @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+        {
+            <p class="text-xs text-muted mt-1 line-clamp-1">@Model.Subtitle</p>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Code))
+    {
+        <partial name="_Badge" model="@(new BadgeModel(Model.CodeGroup, Model.Code, Model.BadgeClass))" />
+    }
+</li>

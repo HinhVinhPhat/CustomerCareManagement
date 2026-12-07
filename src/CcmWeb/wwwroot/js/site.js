@@ -129,7 +129,19 @@
             var activeIndex = -1;
             var currentItems = [];
 
-            var renderSuggestions = function (items) {
+            // "See all results" closes the dropdown and opens /search with the same keyword (M16).
+            var appendAllLink = function (term) {
+                var label = searchBox.getAttribute('data-all-label');
+                var baseUrl = searchBox.getAttribute('data-all-url');
+                if (!label || !baseUrl || !term) { return; }
+                var link = document.createElement('a');
+                link.className = 'suggest-all';
+                link.href = baseUrl + encodeURIComponent(term);
+                link.textContent = label;
+                searchSuggestions.appendChild(link);
+            };
+
+            var renderSuggestions = function (term, items) {
                 currentItems = items || [];
                 activeIndex = -1;
                 searchSuggestions.innerHTML = '';
@@ -138,6 +150,7 @@
                     empty.className = 'suggest-empty';
                     empty.textContent = searchBox.getAttribute('data-empty') || '';
                     searchSuggestions.appendChild(empty);
+                    appendAllLink(term);
                     searchSuggestions.classList.remove('hidden');
                     return;
                 }
@@ -162,6 +175,7 @@
                     list.appendChild(li);
                 });
                 searchSuggestions.appendChild(list);
+                appendAllLink(term);
                 searchSuggestions.classList.remove('hidden');
             };
 
@@ -177,7 +191,7 @@
                 var url = '/customers/suggest?q=' + encodeURIComponent(term);
                 fetch(url, { headers: { 'Accept': 'application/json' } })
                     .then(function (response) { return response.ok ? response.json() : []; })
-                    .then(function (data) { renderSuggestions(Array.isArray(data) ? data : []); })
+                    .then(function (data) { renderSuggestions(term, Array.isArray(data) ? data : []); })
                     .catch(function () { hideSuggestions(); });
             };
 

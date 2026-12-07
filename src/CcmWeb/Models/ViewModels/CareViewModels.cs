@@ -76,6 +76,13 @@ public sealed class CareFilter
     public string? Q { get; init; }
     public int? Staff { get; init; }
     public string? CareType { get; init; }
+
+    /// <summary>
+    /// Care status of the log rows. Null keeps the log as it was (Done only, history); "All" is what the
+    /// global search links to, so a planned task found there is also in the list (M16).
+    /// </summary>
+    public string? Status { get; init; }
+
     public DateOnly? From { get; init; }
     public DateOnly? To { get; init; }
 
@@ -87,7 +94,7 @@ public sealed class CareFilter
 
     public bool HasFilters =>
         !string.IsNullOrWhiteSpace(Q) || Staff is not null || CareType is not null
-        || From is not null || To is not null;
+        || Status is not null || From is not null || To is not null;
 
     public string SortQuery(string field) =>
         Build(field, Sort == field ? !Desc : field == SortByCareDate, 1, PageSize);
@@ -113,6 +120,11 @@ public sealed class CareFilter
         if (CareType is not null)
         {
             parameters.Add($"type={Uri.EscapeDataString(CareType)}");
+        }
+
+        if (Status is not null)
+        {
+            parameters.Add($"status={Uri.EscapeDataString(Status)}");
         }
 
         if (From is { } from)

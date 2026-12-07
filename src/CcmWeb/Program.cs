@@ -62,6 +62,7 @@ builder.Services.AddScoped<ICustomerPortalService, CustomerPortalService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<ISettingService, SettingsService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<ISearchService, SearchService>();
 builder.Services.AddScoped<IContractService, ContractService>();
 builder.Services.AddScoped<IContractFileService, ContractFileService>();
 builder.Services.AddScoped<IPaymentSettingsService, PaymentSettingsService>();

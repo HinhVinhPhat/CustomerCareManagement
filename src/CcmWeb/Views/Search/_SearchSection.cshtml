@@ -1,0 +1,25 @@
+@model GlobalSearchGroup
+@* One group of the result page: heading with the icon and the number of matches, the rows, and the
+   link to the list that shows the rest. A group with no match is never rendered (the service drops it). *@
+<section class="card mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+        <h2 class="font-semibold">
+            <i class="fa-solid @Model.IconClass text-muted mr-2" aria-hidden="true"></i>@L[Model.TitleKey]
+            <span class="badge b-neutral ml-1">@Model.Total</span>
+        </h2>
+        @if (Model.MoreUrl is not null)
+        {
+            <a class="text-sm font-medium text-primary hover:underline" href="@Model.MoreUrl">
+                @string.Format(L["Search_ViewAll"].Value, Model.Total)
+                <i class="fa-solid fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
+            </a>
+        }
+    </div>
+
+    <ul class="mt-2 divide-y divide-line">
+        @foreach (var row in Model.Rows)
+        {
+            <partial name="~/Views/Search/_SearchRow.cshtml" model="row" />
+        }
+    </ul>
+</section>

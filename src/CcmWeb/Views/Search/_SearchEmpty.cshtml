@@ -1,0 +1,8 @@
+@model SearchEmptyModel
+@* A quiet state for "no keyword", "too short" and "nothing matched". The message carries the keyword
+   when there is one, so the reader sees exactly what was searched. *@
+<section class="card p-8 text-center">
+    <i class="fa-solid fa-magnifying-glass text-2xl text-muted" aria-hidden="true"></i>
+    <p class="mt-3 font-semibold">@Model.Message</p>
+    <p class="text-sm text-muted mt-1">@Model.Hint</p>
+</section>

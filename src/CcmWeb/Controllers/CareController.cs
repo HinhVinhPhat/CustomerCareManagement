@@ -34,6 +34,7 @@ public class CareController(
         string? q = null,
         int? staff = null,
         string? type = null,
+        string? status = null,
         DateOnly? from = null,
         DateOnly? to = null,
         string? sort = null,
@@ -100,6 +101,16 @@ public class CareController(
                 Q = string.IsNullOrWhiteSpace(q) ? null : q.Trim(),
                 Staff = staff,
                 CareType = string.IsNullOrWhiteSpace(type) ? null : type.Trim(),
+                // Only a known value may narrow the log; anything else falls back to the default,
+                // which is Done only (M16).
+                Status = status switch
+                {
+                    WorkConstants.CareStatus.Planned => WorkConstants.CareStatus.Planned,
+                    WorkConstants.CareStatus.Done => WorkConstants.CareStatus.Done,
+                    WorkConstants.CareStatus.Cancelled => WorkConstants.CareStatus.Cancelled,
+                    WorkConstants.CareStatus.FilterAll => WorkConstants.CareStatus.FilterAll,
+                    _ => null
+                },
                 From = from,
                 To = to,
                 Sort = Utils.SanitiseSort(sort, CareFilter.SortFields, CareFilter.SortByCareDate),

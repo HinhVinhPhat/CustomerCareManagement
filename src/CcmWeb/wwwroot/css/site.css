@@ -272,6 +272,13 @@ body {
 .suggest-name { font-weight: 600; }
 .suggest-type { font-size: 12px; color: var(--text-muted); }
 .suggest-empty, .suggest-loading { padding: 8px 10px; color: var(--text-muted); font-size: 13px; }
+/* M16: the global-search entry that always sits under the customer suggestions. */
+.suggest-all {
+    display: block; margin-top: 4px; padding: 8px 10px;
+    border-top: 1px solid var(--border); border-radius: 8px;
+    font-size: 13px; font-weight: 600; color: var(--primary);
+}
+.suggest-all:hover { background: var(--bg-soft); }
 
 /* ---------------------------------------------------------------- chat (M12) */
 /* The thread scrolls inside a fixed box, so the reply form stays reachable on a phone.

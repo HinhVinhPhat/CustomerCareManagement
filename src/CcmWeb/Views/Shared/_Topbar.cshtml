@@ -7,14 +7,16 @@
         <i class="fa-solid fa-bars"></i>
     </button>
 
-    @* Quick search: the keyword goes to the customer list, which is where a customer is found. The
-       live suggestions arrive with the dashboard refresh. *@
-    @* Ô tìm nhanh: gõ ít nhất 2 ký tự thì gợi ý khách hàng hiện ra; Enter hoặc bấm một gợi ý thì đi tới danh sách khách hàng. *@
-    <form id="quickSearch" method="get" action="/customers" class="flex-1 min-w-0 max-w-md relative" role="search">
+    @* Quick search: the keyword goes to the global search page (M16), which groups customers,
+       contracts, feedback and care tasks. The dropdown still suggests customers first. *@
+    @* Ô tìm nhanh: từ khoá đi tới trang tìm kiếm toàn cục (M16); danh sách gợi ý vẫn là khách hàng. *@
+    <form id="quickSearch" method="get" action="/search" class="flex-1 min-w-0 max-w-md relative" role="search">
         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-muted"></i>
         <input id="searchBox" name="q" class="input pl-9" placeholder="@L["Topbar_SearchPlaceholder"]"
                aria-label="@L["Topbar_SearchLabel"]" autocomplete="off"
-               data-empty="@L["Search_NoResults"]" data-min="@WorkConstants.Search.MinKeywordLength" />
+               value="@(Context.Request.Query["q"].ToString())"
+               data-empty="@L["Search_NoResults"]" data-min="@WorkConstants.Search.MinKeywordLength"
+               data-all-label="@L["Search_SeeAll"]" data-all-url="/search?q=" />
         <div id="searchSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 card p-2 text-sm shadow-lg z-40"
              role="listbox" aria-label="@L["Topbar_SearchLabel"]"></div>
     </form>

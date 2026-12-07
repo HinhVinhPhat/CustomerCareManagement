@@ -37,6 +37,27 @@
     </div>
 
     <div class="md:col-span-2">
+        <label class="block text-sm font-semibold mb-1" for="status">@L["Common_Status"]</label>
+        <select id="status" name="status" class="input">
+            @foreach (var value in new[]
+                      {
+                          WorkConstants.CareStatus.Done,
+                          WorkConstants.CareStatus.Planned,
+                          WorkConstants.CareStatus.Cancelled,
+                          WorkConstants.CareStatus.FilterAll
+                      })
+            {
+                var statusLabel = value == WorkConstants.CareStatus.FilterAll
+                    ? L["Search_AllStatuses"]
+                    : L.Label("Care_Status", value);
+                <option value="@value" selected="@(value == (filter.Status ?? WorkConstants.CareStatus.Done))">
+                    @(statusLabel.ResourceNotFound ? value : statusLabel.Value)
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="md:col-span-2">
         <label class="block text-sm font-semibold mb-1" for="from">@L["Common_FromDate"]</label>
         <input id="from" name="from" type="date" class="input"
                value="@(filter.From?.ToString("yyyy-MM-dd"))" />

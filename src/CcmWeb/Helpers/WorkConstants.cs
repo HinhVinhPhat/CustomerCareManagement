@@ -102,6 +102,12 @@ public static class WorkConstants
         public const string Cancelled = "Cancelled";
 
         public static readonly string[] All = [Planned, Done, Cancelled];
+
+        /// <summary>
+        /// The log filter that means "every status". Not a value stored in the table; the list of the
+        /// global search opens with it (M16).
+        /// </summary>
+        public const string FilterAll = "All";
     }
 
     /// <summary>Values of <c>CONTACT.Direction</c> (<c>CHK_Contact_Direction</c>).</summary>
@@ -459,6 +465,18 @@ public static class WorkConstants
 
         /// <summary>Gõ ít hơn số ký tự này thì chưa gọi cơ sở dữ liệu.</summary>
         public const int MinKeywordLength = 2;
+
+        /// <summary>Tối đa bao nhiêu dòng mỗi nhóm trên trang <c>/search</c> (M16).</summary>
+        public const int PerSectionRows = 5;
+
+        /// <summary>Tên nhóm do <c>sp_GlobalSearch</c> trả về, khớp cột <c>Section</c>.</summary>
+        public static class Sections
+        {
+            public const string Customer = "Customer";
+            public const string Contract = "Contract";
+            public const string Feedback = "Feedback";
+            public const string Care = "Care";
+        }
     }
 
     /// <summary>

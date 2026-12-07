@@ -22,8 +22,11 @@ public sealed class ContractService(ApplicationDbContext db, ILogger<ContractSer
 
         if (!string.IsNullOrWhiteSpace(filter.Q))
         {
+            // The list is where "see all" of the global search lands (M16), so it matches the note as
+            // well as the customer name; a contract number typed alone still matches nothing here.
             var q = filter.Q.Trim();
-            query = query.Where(v => v.CustomerName.Contains(q, StringComparison.OrdinalIgnoreCase));
+            query = query.Where(v => v.CustomerName.Contains(q, StringComparison.OrdinalIgnoreCase)
+                                  || (v.Note != null && v.Note.Contains(q, StringComparison.OrdinalIgnoreCase)));
         }
 
         if (!string.IsNullOrWhiteSpace(filter.Status))

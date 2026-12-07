@@ -33,8 +33,10 @@ public sealed class FeedbackService(ApplicationDbContext db, ILogger<FeedbackSer
 
         if (!string.IsNullOrWhiteSpace(filter.Q))
         {
+            // Customer name or the feedback text: "see all" of the global search lands here (M16).
             var q = filter.Q.Trim();
-            query = query.Where(v => v.CustomerName.Contains(q));
+            query = query.Where(v => v.CustomerName.Contains(q)
+                                  || (v.Content != null && v.Content.Contains(q)));
         }
 
         if (filter.Priority is { } priority)
@@ -111,8 +113,10 @@ public sealed class FeedbackService(ApplicationDbContext db, ILogger<FeedbackSer
 
         if (!string.IsNullOrWhiteSpace(filter.Q))
         {
+            // Same rule as the open list: customer name or the feedback text (M16).
             var q = filter.Q.Trim();
-            query = query.Where(f => f.Customer.CustomerName.Contains(q));
+            query = query.Where(f => f.Customer.CustomerName.Contains(q)
+                                  || (f.Content != null && f.Content.Contains(q)));
         }
 
         if (filter.Priority is { } priority)

@@ -86,14 +86,25 @@ public sealed class CareService(ApplicationDbContext db, ILogger<CareService> lo
     public async Task<CareSearchResult> SearchLogAsync(
         CareFilter filter, CancellationToken ct = default)
     {
-        // A Planned row has no CareDate and no performing employee; it is not history yet.
-        var query = db.Cares.AsNoTracking()
-            .Where(c => c.Status == WorkConstants.CareStatus.Done);
+        // A Planned row has no CareDate and no performing employee; it is not history yet. The log is
+        // Done only unless the reader asks for another status - the global search links here with
+        // status=All so a task found there can be opened from the list too (M16).
+        var query = db.Cares.AsNoTracking();
+
+        if (filter.Status is null)
+        {
+            query = query.Where(c => c.Status == WorkConstants.CareStatus.Done);
+        }
+        else if (filter.Status != WorkConstants.CareStatus.FilterAll)
+        {
+            query = query.Where(c => c.Status == filter.Status);
+        }
 
         if (!string.IsNullOrWhiteSpace(filter.Q))
         {
             var q = filter.Q.Trim();
-            query = query.Where(c => c.Customer.CustomerName.Contains(q));
+            query = query.Where(c => c.Customer.CustomerName.Contains(q)
+                                  || (c.Content != null && c.Content.Contains(q)));
         }
 
         if (filter.Staff is { } staff)
