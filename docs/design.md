@@ -170,7 +170,8 @@ Rules for the dark theme:
 - The controls on it keep the card colour and take their outline from `--topbar-line`, so a chip stays
   visible on the bar in both themes.
 - Sidebar collapse/expand button.
-- **Quick search box** by customer name, email or phone (calls `sp_SearchCustomer`), showing up to 8 suggestions once you finish typing.
+- **Quick search box** for customers, contracts, feedback and care tasks (`sp_GlobalSearch`), showing
+  up to 8 customer suggestions once you finish typing; Enter or "view all results" opens `/search?q=`.
 - **Notification bell** showing the total count; clicking it opens a grouped list:
   - Contracts about to expire (`vw_ExpiringContract`)
   - Overdue feedback (`vw_OpenFeedback` with `IsOverdue = 1`)
@@ -531,6 +532,7 @@ The "Role" column: **MG** Manager, **SL** Sales, **SP** Support.
 | GET | `/dashboard/revenue?year=` | MG, SL | `sp_MonthlyRevenue` |
 | GET | `/dashboard/top-customers?limit=5` | MG, SL | `vw_CustomerRevenue` |
 | GET | `/notifications` | All roles | Counts from `vw_ExpiringContract`, `vw_OpenFeedback`, `vw_CareSchedule` |
+| GET | `/search?q=` | All roles | `sp_GlobalSearch` (contracts only for MG, SL) |
 
 **Customers**
 
